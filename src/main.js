@@ -11,6 +11,7 @@ import { setupAct04AudioToneThree } from "./scenes/act04-audio-tone-three.js";
 import { setupAct05HorizontalReel } from "./scenes/act05-reel-multi.js";
 import { setupAct06SimplexGPU } from "./scenes/act06-simplex-gpu.js";
 import { setupAct07Ledger } from "./data/catalog.js";
+import { setupDocumentationRouter } from "./docs/doc-engine.js";
 
 function initPortfolio() {
   setupAct00Hero();
@@ -22,6 +23,7 @@ function initPortfolio() {
   setupAct06SimplexGPU();
   setupAct07Ledger(() => requestAnimationFrame(computeMetrics));
   bootRuntime();
+  setupDocumentationRouter();
 }
 
 if (document.readyState === "loading") {

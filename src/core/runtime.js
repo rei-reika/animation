@@ -39,6 +39,7 @@ export const studioState = {
   pointerClientX: -100,
   pointerClientY: -100,
   pointerActive: false,
+  docOpen: false,
   lenis: null,
   gsap,
   ScrollTrigger
@@ -202,11 +203,13 @@ export function bootRuntime() {
     if (e.key === "Escape" && drawer?.classList.contains("is-open")) setDrawer(false);
   });
 
-  // Smooth anchor jumps via Lenis (and close mobile drawer if open)
+  // Smooth anchor jumps via Lenis (skip #/docs/ router links!)
   document.addEventListener("click", (e) => {
     const link = e.target?.closest?.('a[href^="#"]');
     if (!link) return;
-    const target = document.querySelector(link.getAttribute("href"));
+    const href = link.getAttribute("href") || "";
+    if (href.startsWith("#/")) return;
+    const target = document.querySelector(href);
     if (target) {
       e.preventDefault();
       if (drawer?.classList.contains("is-open")) setDrawer(false);
@@ -379,6 +382,8 @@ export function bootRuntime() {
     for (const dLink of drawerLinks) {
       dLink.classList.toggle("is-active", dLink.getAttribute("data-act") === activeId);
     }
+
+    if (studioState.docOpen) return;
 
     for (const s of scenes) {
       if (s.el && !s.inited && visibleMap.get(s.el)) {

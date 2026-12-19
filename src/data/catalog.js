@@ -42,7 +42,7 @@ export function setupAct07Ledger(onLayoutChange) {
       const rowsHtml = matchedItems.map((it) => {
         const { base, studio } = parseProbPair(it.prob);
         return `
-        <tr>
+        <tr data-doc-id="${escapeHtml(it.id)}" data-cursor="OPEN DOC">
           <td data-label="#">${escapeHtml(it.id)}</td>
           <td class="td-name" data-label="Type">${escapeHtml(it.name)}</td>
           <td data-label="Spec">${escapeHtml(it.spec)}</td>
@@ -57,6 +57,7 @@ export function setupAct07Ledger(onLayoutChange) {
           </td>
           <td data-label="HW"><span class="hw-tag">${escapeHtml(it.hw)}</span></td>
           <td data-label="Stack">${escapeHtml(it.stack)}</td>
+          <td data-label="Docs"><a href="#/docs/${escapeHtml(it.id)}" class="doc-open-pill" data-doc-id="${escapeHtml(it.id)}">DOCS &rarr;</a></td>
         </tr>`;
       }).join("");
 
@@ -72,7 +73,7 @@ export function setupAct07Ledger(onLayoutChange) {
           </button>
           <div class="ledger-panel">
             <table class="sub-table">
-              <thead><tr><th>#</th><th>Animation Type</th><th>Technical Specification</th><th>Reliability</th><th>HW (Min/Rec)</th><th>CLI / API Stack</th></tr></thead>
+              <thead><tr><th>#</th><th>Animation Type</th><th>Technical Specification</th><th>Reliability</th><th>HW (Min/Rec)</th><th>CLI / API Stack</th><th>Guide</th></tr></thead>
               <tbody>${rowsHtml}</tbody>
             </table>
           </div>
