@@ -51,7 +51,7 @@ const io = new IntersectionObserver(
   (entries) => {
     for (const entry of entries) visibleMap.set(entry.target, entry.isIntersecting);
   },
-  { rootMargin: "60px 0px 60px 0px", threshold: 0 }
+  { rootMargin: "320px 0px 320px 0px", threshold: 0 }
 );
 
 export function createSafeWebGLRenderer(canvas, opts = {}) {
@@ -89,7 +89,8 @@ export function registerScene(cfg) {
   scenes.push(entry);
   if (entry.el) {
     io.observe(entry.el);
-    visibleMap.set(entry.el, true);
+    // Only act-00 starts eagerly visible; others lazy-init as they approach viewport
+    visibleMap.set(entry.el, entry.id === "act-00");
   }
   return entry;
 }
@@ -104,25 +105,44 @@ function formatTimecode(docProg) {
   return `00:${pad(mm)}:${pad(ss)}:${pad(ff)}`;
 }
 
+function sizeSceneCanvas(s) {
+  if (s.canvas && !s.useThree) {
+    const cw = Math.max(1, Math.floor(s.canvas.clientWidth * studioState.dpr));
+    const ch = Math.max(1, Math.floor(s.canvas.clientHeight * studioState.dpr));
+    if (s.canvas.width !== cw || s.canvas.height !== ch) {
+      s.canvas.width = cw;
+      s.canvas.height = ch;
+    }
+    s.width = cw;
+    s.heightPx = ch;
+  } else if (s.canvas && s.useThree) {
+    s.width = Math.max(1, s.canvas.clientWidth);
+    s.heightPx = Math.max(1, s.canvas.clientHeight);
+  }
+}
+
+function ensureSceneInit(s) {
+  if (s.inited || s.failed) return;
+  try {
+    sizeSceneCanvas(s);
+    if (s.init) s.init(s, studioState);
+    s.inited = true;
+    sizeSceneCanvas(s);
+    if (s.resize) s.resize(s, studioState);
+  } catch (err) {
+    s.failed = true;
+    console.warn(`[KINETIC] Scene ${s.id} init skipped:`, err);
+  }
+}
+
 export function computeMetrics() {
   studioState.vw = window.innerWidth;
   studioState.vh = window.innerHeight;
   studioState.dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   for (const s of scenes) {
-    if (s.canvas && !s.useThree) {
-      const cw = Math.max(1, Math.floor(s.canvas.clientWidth * studioState.dpr));
-      const ch = Math.max(1, Math.floor(s.canvas.clientHeight * studioState.dpr));
-      if (s.canvas.width !== cw || s.canvas.height !== ch) {
-        s.canvas.width = cw;
-        s.canvas.height = ch;
-      }
-      s.width = cw;
-      s.heightPx = ch;
-    } else if (s.canvas && s.useThree) {
-      s.width = Math.max(1, s.canvas.clientWidth);
-      s.heightPx = Math.max(1, s.canvas.clientHeight);
-    }
+    if (!s.inited) continue;
+    sizeSceneCanvas(s);
     if (s.resize) s.resize(s, studioState);
   }
   ScrollTrigger.refresh();
@@ -211,7 +231,7 @@ export function bootRuntime() {
     });
   }
 
-  // 4. Create GSAP ScrollTrigger progress trackers for every registered act
+  // 4. Create GSAP ScrollTrigger progress trackers; eagerly init ONLY Hero (act-00) for instant First Paint
   for (const s of scenes) {
     if (s.el) {
       ScrollTrigger.create({
@@ -223,9 +243,8 @@ export function bootRuntime() {
         }
       });
     }
-    if (!s.inited && s.init) {
-      s.init(s, studioState);
-      s.inited = true;
+    if (s.id === "act-00") {
+      ensureSceneInit(s);
     }
   }
 
@@ -322,7 +341,15 @@ export function bootRuntime() {
 
     for (const s of scenes) {
       if (s.el && visibleMap.get(s.el) === false) continue;
-      if (s.render) s.render(s, studioState);
+      if (!s.inited) ensureSceneInit(s);
+      if (s.inited && !s.failed && s.render) {
+        try {
+          s.render(s, studioState);
+        } catch (err) {
+          s.failed = true;
+          console.warn(`[KINETIC] Scene ${s.id} render error:`, err);
+        }
+      }
     }
   });
 
