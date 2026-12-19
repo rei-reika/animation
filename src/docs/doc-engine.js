@@ -7,6 +7,7 @@
    ========================================================================== */
 import { CATEGORIES } from "../data/catalog.js";
 import { studioState } from "../core/runtime.js";
+import { getExampleForItem } from "./examples-registry.js";
 
 const HW_SPECS = {
   H1: {
@@ -679,6 +680,7 @@ export function setupDocumentationRouter() {
     const tools = matchTools(item.stack);
     const catMeta = CATEGORY_META[cat.num] || CATEGORY_META[1];
     const snippet = buildStarterSnippet(item, cat);
+    const ex = getExampleForItem(item, cat);
 
     if (crumbEl) {
       crumbEl.innerHTML = `<span>CAT ${cat.code}</span><i>/</i><strong>${escapeHtml(item.id)} · ${escapeHtml(item.name)}</strong>`;
@@ -721,13 +723,25 @@ export function setupDocumentationRouter() {
       )
       .join("");
 
+    const refsHtml = ex.refs
+      .map(
+        (r) => `
+        <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="doc-ref-card">
+          <span class="doc-ref-card__kind">${escapeHtml(r.kind)}</span>
+          <strong>${escapeHtml(r.label)}</strong>
+          <em>OPEN SOURCE &nearr;</em>
+        </a>`
+      )
+      .join("");
+
     contentEl.innerHTML = `
       <div class="doc-layout">
         <!-- Left Desktop TOC & Sibling Navigator -->
         <aside class="doc-sidebar">
           <div class="doc-sidebar__section">
             <span class="doc-k">ON THIS PAGE</span>
-            <a href="#doc-sec-overview" class="doc-toc-link">01 · Overview &amp; Specs</a>
+            <a href="#doc-sec-overview" class="doc-toc-link">01 · Overview &amp; Real Example</a>
+            <a href="#doc-sec-refs" class="doc-toc-link">01B · Live Demos &amp; Sources</a>
             <a href="#doc-sec-hw" class="doc-toc-link">02 · Hardware Matrix (${hwMinCode}–${hwRecCode})</a>
             <a href="#doc-sec-stack" class="doc-toc-link">03 · Software &amp; CLI Stack</a>
             <a href="#doc-sec-pipeline" class="doc-toc-link">04 · 6-Stage Production Pipeline</a>
@@ -756,9 +770,18 @@ export function setupDocumentationRouter() {
                 <h1 class="doc-title">${escapeHtml(item.name)}</h1>
                 <p class="doc-spec-lead">${escapeHtml(item.spec)}</p>
               </div>
-              <div class="doc-preview-box">
-                <canvas id="doc-preview-canvas" width="440" height="240"></canvas>
-                <span class="doc-preview-tag">LIVE PROCEDURAL STUDY · #${escapeHtml(item.id)}</span>
+              <div class="doc-stage-shell">
+                <div class="doc-preview-box" id="doc-preview-box">
+                  <img id="doc-real-gif" class="doc-real-gif" src="${escapeHtml(ex.gif.url)}" alt="${escapeHtml(ex.gif.title)}" referrerpolicy="no-referrer" />
+                  <canvas id="doc-preview-canvas" width="440" height="240" style="display:none"></canvas>
+                  <div id="doc-iframe-slot" class="doc-iframe-slot" style="display:none"></div>
+                  <span class="doc-preview-tag" id="doc-preview-tag">REAL EXAMPLE · ${escapeHtml(ex.gif.title)}</span>
+                </div>
+                <div class="doc-stage-tabs" id="doc-stage-tabs">
+                  <button type="button" class="doc-stage-tab is-active" data-mode="gif">REAL GIF</button>
+                  ${ex.live ? `<button type="button" class="doc-stage-tab" data-mode="live">&blacktriangleright; LIVE INTERACTIVE</button>` : ""}
+                  <button type="button" class="doc-stage-tab" data-mode="canvas">PROCEDURAL</button>
+                </div>
               </div>
             </div>
 
@@ -780,6 +803,12 @@ export function setupDocumentationRouter() {
               </div>
             </div>
           </header>
+
+          <!-- 01B Verified Real Examples & Live Interactive Demos -->
+          <section class="doc-section" id="doc-sec-refs">
+            <div class="doc-sec-head"><span>01B</span><h2>Contoh Animasi Nyata &amp; Sumber Resmi (Tanpa Render Ulang)</h2></div>
+            <div class="doc-refs-grid">${refsHtml}</div>
+          </section>
 
           <!-- 02 Hardware Requirements -->
           <section class="doc-section" id="doc-sec-hw">
@@ -888,7 +917,52 @@ export function setupDocumentationRouter() {
     }
 
     const seed = index * 13 + cat.num * 7;
-    startPreviewLoop(cat.num, seed);
+
+    // Wire 3-mode example stage switcher (REAL GIF / LIVE INTERACTIVE IFRAME / PROCEDURAL CANVAS)
+    const gifEl = document.getElementById("doc-real-gif");
+    const cvEl = document.getElementById("doc-preview-canvas");
+    const iframeSlot = document.getElementById("doc-iframe-slot");
+    const tagEl = document.getElementById("doc-preview-tag");
+    const tabsWrap = document.getElementById("doc-stage-tabs");
+
+    function setStageMode(mode) {
+      if (!tabsWrap) return;
+      tabsWrap.querySelectorAll(".doc-stage-tab").forEach((b) =>
+        b.classList.toggle("is-active", b.getAttribute("data-mode") === mode)
+      );
+      if (mode === "gif") {
+        stopPreviewLoop();
+        if (iframeSlot) { iframeSlot.innerHTML = ""; iframeSlot.style.display = "none"; }
+        if (cvEl) cvEl.style.display = "none";
+        if (gifEl) gifEl.style.display = "block";
+        if (tagEl) tagEl.textContent = `REAL EXAMPLE · ${ex.gif.title}`;
+      } else if (mode === "live" && ex.live) {
+        stopPreviewLoop();
+        if (gifEl) gifEl.style.display = "none";
+        if (cvEl) cvEl.style.display = "none";
+        if (iframeSlot) {
+          iframeSlot.style.display = "block";
+          iframeSlot.innerHTML = `<iframe src="${escapeHtml(ex.live.url)}" title="${escapeHtml(ex.live.label)}" loading="lazy" allow="webgl; autoplay" sandbox="allow-scripts allow-same-origin"></iframe>`;
+        }
+        if (tagEl) tagEl.textContent = `LIVE DEMO · ${ex.live.label}`;
+      } else {
+        if (iframeSlot) { iframeSlot.innerHTML = ""; iframeSlot.style.display = "none"; }
+        if (gifEl) gifEl.style.display = "none";
+        if (cvEl) cvEl.style.display = "block";
+        if (tagEl) tagEl.textContent = `PROCEDURAL FALLBACK · #${item.id}`;
+        startPreviewLoop(cat.num, seed);
+      }
+    }
+
+    tabsWrap?.addEventListener("click", (ev) => {
+      const b = ev.target?.closest?.(".doc-stage-tab");
+      if (!b) return;
+      setStageMode(b.getAttribute("data-mode") || "gif");
+    });
+
+    // Seamless automatic fallback to procedural canvas if user is offline or image fails
+    gifEl?.addEventListener("error", () => setStageMode("canvas"));
+    stopPreviewLoop();
   }
 
   // Event delegation for opening any doc link anywhere on the page or inside the overlay
