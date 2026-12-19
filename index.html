@@ -55,8 +55,8 @@
   </header>
 
   <!-- Mobile / Tablet Editorial Chapter Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-    <div class="mobile-drawer__inner">
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch>
+    <div class="mobile-drawer__inner" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch>
       <div class="mobile-drawer__head">
         <span>CHAPTER DIRECTORY / 00–08</span>
         <button type="button" class="mobile-drawer__close" id="mobile-drawer-close">CLOSE &times;</button>
@@ -648,13 +648,13 @@
   <!-- =====================================================================
        DEDICATED 171-PAGE TECHNICAL DOCUMENTATION VIEW (#/docs/<id>)
        ===================================================================== -->
-  <div class="doc-overlay" id="doc-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Animation Technical Documentation">
+  <div class="doc-overlay" id="doc-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Animation Technical Documentation" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch>
     <div class="doc-topbar">
       <button type="button" class="doc-back-btn" id="doc-close-btn" data-cursor="BACK">&larr; BACK TO PORTFOLIO</button>
       <div class="doc-breadcrumb" id="doc-breadcrumb"></div>
       <button type="button" class="doc-copy-btn" id="doc-copy-url" data-cursor="COPY">COPY LINK</button>
     </div>
-    <div class="doc-scroll" id="doc-scroll">
+    <div class="doc-scroll" id="doc-scroll" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch>
       <div class="doc-content" id="doc-content"></div>
     </div>
   </div>

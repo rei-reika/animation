@@ -181,6 +181,9 @@ button, input { font: inherit; color: inherit; }
   padding: 18px var(--pad-x) calc(22px + env(safe-area-inset-bottom, 0px));
   display: flex; flex-direction: column; justify-content: space-between;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 .mobile-drawer__head {
   display: flex; justify-content: space-between; align-items: center;
@@ -767,15 +770,18 @@ button, input { font: inherit; color: inherit; }
 }
 
 .doc-overlay {
-  position: fixed; inset: 0; z-index: 1200;
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  height: 100vh; height: 100dvh;
+  z-index: 1200;
   background: var(--paper); color: var(--ink-black);
   display: flex; flex-direction: column;
   opacity: 0; pointer-events: none;
   transform: translateY(14px);
   transition: opacity 0.24s ease, transform 0.28s var(--ease-out-expo);
+  overscroll-behavior: contain;
 }
 .doc-overlay.is-open {
-  opacity: 1; pointer-events: auto; transform: translateY(0);
+  opacity: 1; pointer-events: auto; transform: none;
 }
 
 .doc-topbar {
@@ -805,7 +811,14 @@ button, input { font: inherit; color: inherit; }
 .doc-breadcrumb strong { font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
 
 .doc-scroll {
-  flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: calc(100dvh - var(--hud-h));
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
 }
 .doc-content {
   max-width: 1420px; margin: 0 auto;
