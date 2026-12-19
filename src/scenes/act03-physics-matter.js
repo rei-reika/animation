@@ -42,8 +42,10 @@ export function setupAct03PhysicsMatter() {
       const engine = Matter.Engine.create({ gravity: { x: 0, y: 1.0 } });
       const world = engine.world;
 
-      const W = Math.max(600, canvas.clientWidth || 1280);
-      const H = Math.max(400, canvas.clientHeight || 800);
+      const W = Math.max(320, canvas.clientWidth || 1280);
+      const H = Math.max(360, canvas.clientHeight || 800);
+      const mobileScale = clamp(W / 960, 0.56, 1.0);
+      const isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
 
       // Arena bounding walls (rebuilt on resize)
       const walls = [];
@@ -66,13 +68,13 @@ export function setupAct03PhysicsMatter() {
       let wordIdx = 0;
 
       function spawnPiece(x, y, isSphere) {
-        if (dynBodies.length > 42) {
+        if (dynBodies.length > (W < 640 ? 24 : 42)) {
           const old = dynBodies.shift();
           Matter.World.remove(world, old);
         }
         let body;
         if (isSphere) {
-          const r = 20 + (wordIdx % 3) * 8;
+          const r = Math.round((20 + (wordIdx % 3) * 8) * mobileScale);
           body = Matter.Bodies.circle(x, y, r, {
             restitution: 0.72,
             friction: 0.15,
@@ -80,8 +82,8 @@ export function setupAct03PhysicsMatter() {
           });
           body.renderMeta = { kind: "sphere", r, accent: wordIdx % 2 === 0 };
         } else {
-          const bw = 96 + (wordIdx % 3) * 28;
-          const bh = 42 + (wordIdx % 2) * 10;
+          const bw = Math.round((96 + (wordIdx % 3) * 28) * mobileScale);
+          const bh = Math.round((42 + (wordIdx % 2) * 10) * mobileScale);
           body = Matter.Bodies.rectangle(x, y, bw, bh, {
             restitution: 0.45,
             friction: 0.3,
@@ -100,22 +102,26 @@ export function setupAct03PhysicsMatter() {
         Matter.World.add(world, body);
       }
 
-      // Seed 18 initial architectural blocks + vermilion spheres
-      for (let i = 0; i < 18; i++) {
-        const px = W * (0.24 + (i % 6) * 0.11);
-        const py = H * (0.28 + Math.floor(i / 6) * 0.14);
+      // Seed initial architectural blocks + vermilion spheres (scaled for mobile)
+      const seedCount = W < 640 ? 12 : 18;
+      for (let i = 0; i < seedCount; i++) {
+        const cols = W < 640 ? 4 : 6;
+        const px = W * (0.18 + (i % cols) * (0.64 / Math.max(1, cols - 1)));
+        const py = H * (0.34 + Math.floor(i / cols) * 0.12);
         spawnPiece(px, py, i % 3 === 0);
       }
 
       // Hanging constrained architectural chain pendulum on right side
-      const anchorX = W * 0.74, anchorY = H * 0.18;
+      const anchorX = W * (W < 640 ? 0.78 : 0.74), anchorY = H * 0.18;
       const chainNodes = [];
+      const linkLen = Math.round(40 * mobileScale);
       for (let i = 0; i < 5; i++) {
-        const c = Matter.Bodies.circle(anchorX + i * 28, anchorY + i * 32, i === 4 ? 26 : 9, {
+        const rad = Math.round((i === 4 ? 26 : 9) * mobileScale);
+        const c = Matter.Bodies.circle(anchorX + i * linkLen * 0.6, anchorY + i * linkLen * 0.75, rad, {
           restitution: 0.85,
           density: i === 4 ? 0.012 : 0.002
         });
-        c.renderMeta = { kind: "pendulum", r: i === 4 ? 26 : 9, bob: i === 4 };
+        c.renderMeta = { kind: "pendulum", r: rad, bob: i === 4 };
         chainNodes.push(c);
         Matter.World.add(world, c);
         const prev = i === 0 ? null : chainNodes[i - 1];
@@ -125,24 +131,25 @@ export function setupAct03PhysicsMatter() {
             pointA: i === 0 ? { x: anchorX, y: anchorY } : undefined,
             bodyA: prev || undefined,
             bodyB: c,
-            length: 40,
+            length: linkLen,
             stiffness: 0.85
           })
         );
       }
 
-      // Pointer MouseConstraint so user can grab and fling bodies directly!
-      const mouse = Matter.Mouse.create(canvas);
-      mouse.pixelRatio = 1; // We use CSS coords for Matter world
-      // Do not hijack page wheel scrolling!
-      mouse.element.removeEventListener("wheel", mouse.mousewheel);
-      mouse.element.removeEventListener("DOMMouseScroll", mouse.mousewheel);
+      // Pointer MouseConstraint on desktop only (prevents touch-scroll hijack on phones!)
+      if (!isTouch) {
+        const mouse = Matter.Mouse.create(canvas);
+        mouse.pixelRatio = 1;
+        mouse.element.removeEventListener("wheel", mouse.mousewheel);
+        mouse.element.removeEventListener("DOMMouseScroll", mouse.mousewheel);
 
-      const mouseConstraint = Matter.MouseConstraint.create(engine, {
-        mouse,
-        constraint: { stiffness: 0.22, render: { visible: false } }
-      });
-      Matter.World.add(world, mouseConstraint);
+        const mouseConstraint = Matter.MouseConstraint.create(engine, {
+          mouse,
+          constraint: { stiffness: 0.22, render: { visible: false } }
+        });
+        Matter.World.add(world, mouseConstraint);
+      }
 
       // Interactive stage buttons
       let zeroGPulse = 0;

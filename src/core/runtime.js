@@ -180,14 +180,37 @@ export function bootRuntime() {
     ScrollTrigger.update();
   });
 
-  // Smooth anchor jumps via Lenis
+  // Mobile Editorial Chapter Drawer
+  const menuBtn = document.getElementById("hud-menu-btn");
+  const drawer = document.getElementById("mobile-drawer");
+  const drawerClose = document.getElementById("mobile-drawer-close");
+  const drawerLinks = Array.from(document.querySelectorAll(".mobile-drawer__link"));
+
+  function setDrawer(open) {
+    if (!drawer) return;
+    drawer.classList.toggle("is-open", open);
+    drawer.setAttribute("aria-hidden", String(!open));
+    document.body.classList.toggle("drawer-open", open);
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", String(open));
+    if (open) lenis.stop();
+    else lenis.start();
+  }
+
+  menuBtn?.addEventListener("click", () => setDrawer(!drawer?.classList.contains("is-open")));
+  drawerClose?.addEventListener("click", () => setDrawer(false));
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && drawer?.classList.contains("is-open")) setDrawer(false);
+  });
+
+  // Smooth anchor jumps via Lenis (and close mobile drawer if open)
   document.addEventListener("click", (e) => {
     const link = e.target?.closest?.('a[href^="#"]');
     if (!link) return;
     const target = document.querySelector(link.getAttribute("href"));
     if (target) {
       e.preventDefault();
-      lenis.scrollTo(target, { duration: reducedMotion ? 0 : 1.35 });
+      if (drawer?.classList.contains("is-open")) setDrawer(false);
+      lenis.scrollTo(target, { duration: reducedMotion ? 0 : 1.25 });
     }
   });
 
@@ -352,6 +375,9 @@ export function bootRuntime() {
     if (hudTop) hudTop.classList.toggle("is-light", activeTheme === "light");
     for (const item of navItems) {
       item.classList.toggle("is-active", item.getAttribute("data-act") === activeId);
+    }
+    for (const dLink of drawerLinks) {
+      dLink.classList.toggle("is-active", dLink.getAttribute("data-act") === activeId);
     }
 
     for (const s of scenes) {

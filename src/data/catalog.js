@@ -5,6 +5,13 @@ function escapeHtml(s) {
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
+function parseProbPair(probStr) {
+  const nums = String(probStr).match(/\d+/g) || [];
+  const base = Math.min(100, Number(nums[0] || 80));
+  const studio = Math.min(100, Number(nums[1] || base));
+  return { base, studio };
+}
+
 export function setupAct07Ledger(onLayoutChange) {
   const listEl = document.getElementById("ledger-list");
   const filterBar = document.getElementById("filter-bar");
@@ -32,15 +39,26 @@ export function setupAct07Ledger(onLayoutChange) {
       visibleItems += matchedItems.length;
       const isOpen = openSet.has(cat.num) || Boolean(q);
 
-      const rowsHtml = matchedItems.map((it) => `
+      const rowsHtml = matchedItems.map((it) => {
+        const { base, studio } = parseProbPair(it.prob);
+        return `
         <tr>
-          <td>${escapeHtml(it.id)}</td>
-          <td class="td-name">${escapeHtml(it.name)}</td>
-          <td>${escapeHtml(it.spec)}</td>
-          <td class="td-mono">${escapeHtml(it.prob)}</td>
-          <td><span class="hw-tag">${escapeHtml(it.hw)}</span></td>
-          <td>${escapeHtml(it.stack)}</td>
-        </tr>`).join("");
+          <td data-label="#">${escapeHtml(it.id)}</td>
+          <td class="td-name" data-label="Type">${escapeHtml(it.name)}</td>
+          <td data-label="Spec">${escapeHtml(it.spec)}</td>
+          <td class="td-mono" data-label="Reliability">
+            <div class="rel-cell">
+              <span>${escapeHtml(it.prob)}</span>
+              <div class="rel-meter" aria-hidden="true">
+                <span class="rel-meter__studio" style="width:${studio}%"></span>
+                <span class="rel-meter__base" style="width:${base}%"></span>
+              </div>
+            </div>
+          </td>
+          <td data-label="HW"><span class="hw-tag">${escapeHtml(it.hw)}</span></td>
+          <td data-label="Stack">${escapeHtml(it.stack)}</td>
+        </tr>`;
+      }).join("");
 
       htmlParts.push(`
         <div class="ledger-row${isOpen ? " is-open" : ""}" data-cat="${cat.num}">

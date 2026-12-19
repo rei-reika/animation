@@ -118,8 +118,10 @@ export function setupAct06SimplexGPU() {
     },
     resize(s) {
       if (!s.user.renderer) return;
+      const aspect = s.width / Math.max(1, s.heightPx);
+      s.user.aspect = aspect;
       s.user.renderer.setSize(s.width, s.heightPx, false);
-      s.user.camera.aspect = s.width / Math.max(1, s.heightPx);
+      s.user.camera.aspect = aspect;
       s.user.camera.updateProjectionMatrix();
     },
     render(s, st) {
@@ -164,7 +166,8 @@ export function setupAct06SimplexGPU() {
 
       points.rotation.y = t * 0.45 + p * 1.9 + (st.smoothPX - 0.5) * 0.85;
       points.rotation.x = Math.sin(t * 0.5) * 0.18 + (st.smoothPY - 0.5) * 0.65;
-      camera.position.z = lerp(7.4, 6.2, gridMix);
+      const zScale = (s.user.aspect || 1.6) < 1 ? 1.38 : 1.0;
+      camera.position.z = lerp(7.4, 6.2, gridMix) * zScale;
       renderer.render(scene, camera);
     }
   });

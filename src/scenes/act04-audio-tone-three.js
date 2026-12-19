@@ -150,8 +150,11 @@ export function setupAct04AudioToneThree() {
         canvas2d.height = ch;
       }
       if (s.user.threePack) {
+        const aspect = s.width / Math.max(1, s.heightPx);
+        s.user.threePack.aspect = aspect;
         s.user.threePack.renderer.setSize(s.width, s.heightPx, false);
-        s.user.threePack.camera.aspect = s.width / Math.max(1, s.heightPx);
+        s.user.threePack.camera.aspect = aspect;
+        s.user.threePack.camera.position.z = aspect < 1 ? 9.6 : 6.4;
         s.user.threePack.camera.updateProjectionMatrix();
       }
     },

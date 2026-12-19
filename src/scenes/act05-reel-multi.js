@@ -187,6 +187,8 @@ export function setupAct05HorizontalReel() {
   const el = document.getElementById("act-05");
   const track = document.getElementById("reel-track");
   const elReelIdx = document.getElementById("reel-index");
+  const reelDotsWrap = document.getElementById("reel-dots");
+  const reelDots = reelDotsWrap ? Array.from(reelDotsWrap.querySelectorAll("i")) : [];
   if (!el || !track) return;
 
   const cards = Array.from(track.querySelectorAll(".study-card"));
@@ -363,7 +365,7 @@ export function setupAct05HorizontalReel() {
     });
     d3ModeText = svg.append("text")
       .attr("x", 18).attr("y", 28).attr("fill", "#e6391a")
-      .attr("font-family", "IBM Plex Mono, monospace").attr("font-size", 11).attr("letter-spacing", "0.1em")
+      .attr("font-family", "IBM Plex Mono, monospace").attr("font-size", 10).attr("letter-spacing", "0.08em")
       .text("D3 RELIABILITY: CPU BASELINE (H1–H2)");
 
     const rows = svg.selectAll("g.d3-row").data(D3_DATA).enter()
@@ -625,9 +627,12 @@ export function setupAct05HorizontalReel() {
       }
 
       const idx = Math.min(7, Math.max(1, Math.round(1 + p * 6)));
-      if (idx !== lastReelIdx && elReelIdx) {
+      if (idx !== lastReelIdx) {
         lastReelIdx = idx;
-        elReelIdx.textContent = `0${idx} / 07`;
+        if (elReelIdx) elReelIdx.textContent = `0${idx} / 07`;
+        for (let di = 0; di < reelDots.length; di++) {
+          reelDots[di].classList.toggle("is-active", di === idx - 1);
+        }
       }
 
       const isVisible = (i) => {

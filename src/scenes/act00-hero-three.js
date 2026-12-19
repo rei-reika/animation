@@ -148,24 +148,33 @@ export function setupAct00Hero() {
     },
     resize(s) {
       if (!s.user.renderer) return;
+      const aspect = s.width / Math.max(1, s.heightPx);
+      s.user.aspect = aspect;
       s.user.renderer.setSize(s.width, s.heightPx, false);
-      s.user.camera.aspect = s.width / Math.max(1, s.heightPx);
+      s.user.camera.aspect = aspect;
       s.user.camera.updateProjectionMatrix();
-      s.user.rig.position.x = s.width > 900 ? 1.05 : 0;
+      if (aspect < 0.85) {
+        s.user.rig.position.set(0, 0.22, -0.4);
+      } else {
+        s.user.rig.position.set(s.width > 900 ? 1.05 : 0.35, 0.04, -0.35);
+      }
     },
     render(s, st) {
       if (!s.user.renderer) return;
       const { renderer, scene, camera, rig, knot, shell, haloMat, ringA, ringB, bead, dust } = s.user;
       const p = s.progress;
       const t = st.time;
+      const isPortrait = (s.user.aspect || 1.6) < 0.85;
 
       haloMat.uniforms.uTime.value = t;
       haloMat.uniforms.uScroll.value = p;
 
-      camera.position.z = lerp(6.6, 3.6, p);
-      camera.position.x = lerp(s.width > 900 ? -0.55 : 0, 0.25, p) + (st.smoothPX - 0.5) * 0.65;
-      camera.position.y = (0.5 - st.smoothPY) * 0.5 + p * 0.25;
-      camera.lookAt(rig.position.x * (1 - p * 0.55), 0, -0.35);
+      const zStart = isPortrait ? 8.3 : 6.6;
+      const zEnd = isPortrait ? 4.9 : 3.6;
+      camera.position.z = lerp(zStart, zEnd, p);
+      camera.position.x = lerp(isPortrait ? 0 : (s.width > 900 ? -0.55 : -0.15), isPortrait ? 0 : 0.25, p) + (st.smoothPX - 0.5) * (isPortrait ? 0.35 : 0.65);
+      camera.position.y = (0.5 - st.smoothPY) * 0.45 + p * 0.25;
+      camera.lookAt(rig.position.x * (1 - p * 0.55), rig.position.y, -0.35);
 
       const velBoost = clamp(st.smoothVel * 0.035, -1.0, 1.0);
       knot.rotation.x = t * 0.24 + p * 2.6;

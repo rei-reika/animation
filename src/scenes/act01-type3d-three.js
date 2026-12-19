@@ -84,7 +84,11 @@ export function setupAct01Type3D() {
       rim.position.set(-5, -2, -4);
       scene.add(rim);
 
-      scene.add(new THREE.AmbientLight(0xefeae0, 0.35));
+      const accentPoint = new THREE.PointLight(0xe6391a, 16, 16, 1.4);
+      accentPoint.position.set(2.5, 1.5, 3.5);
+      scene.add(accentPoint);
+
+      scene.add(new THREE.AmbientLight(0xefeae0, 0.38));
 
       const matHero = new THREE.MeshStandardMaterial({ color: 0xefeae0, roughness: 0.32, metalness: 0.25 });
       const matAccent = new THREE.MeshStandardMaterial({
@@ -126,18 +130,22 @@ export function setupAct01Type3D() {
       grid.position.y = -2.2;
       scene.add(grid);
 
-      s.user = { renderer, scene, camera, wForm, wDepth, wTempo, spiral, grid };
+      s.user = { renderer, scene, camera, wForm, wDepth, wTempo, spiral, grid, accentPoint, aspect: 1.6 };
     },
     resize(s) {
       if (!s.user.renderer) return;
+      const aspect = s.width / Math.max(1, s.heightPx);
+      s.user.aspect = aspect;
       s.user.renderer.setSize(s.width, s.heightPx, false);
-      s.user.camera.aspect = s.width / Math.max(1, s.heightPx);
+      s.user.camera.aspect = aspect;
       s.user.camera.updateProjectionMatrix();
     },
     render(s, st) {
       if (!s.user.renderer) return;
-      const { renderer, scene, camera, wForm, wDepth, wTempo, spiral, grid } = s.user;
+      const { renderer, scene, camera, wForm, wDepth, wTempo, spiral, grid, accentPoint } = s.user;
       const p = s.progress;
+      const aspect = s.user.aspect || 1.6;
+      const aspectZoom = aspect < 1 ? Math.min(2.05, 0.94 / Math.max(0.44, aspect)) : 1;
 
       if (progBar) progBar.style.transform = `scaleX(${p.toFixed(4)})`;
       if (pctLabel) pctLabel.textContent = `${String(Math.round(p * 100)).padStart(2, "0")}%`;
@@ -148,11 +156,15 @@ export function setupAct01Type3D() {
         else phaseLabel.textContent = "04 / PINWHEEL VORTEX";
       }
 
-      // 6-DOF Camera Choreography
-      camera.position.x = Math.sin(p * Math.PI * 2.2) * 1.15 + (st.smoothPX - 0.5) * 1.4;
-      camera.position.y = Math.cos(p * Math.PI * 1.4) * 0.45 + (0.5 - st.smoothPY) * 0.9;
-      camera.position.z = lerp(6.8, 5.1, Math.sin(p * Math.PI));
+      // 6-DOF Portrait-Aware Camera Choreography
+      camera.position.x = Math.sin(p * Math.PI * 2.2) * (aspect < 1 ? 0.65 : 1.15) + (st.smoothPX - 0.5) * 1.2;
+      camera.position.y = Math.cos(p * Math.PI * 1.4) * 0.42 + (0.5 - st.smoothPY) * 0.75;
+      camera.position.z = lerp(6.8, 5.1, Math.sin(p * Math.PI)) * aspectZoom;
       camera.lookAt(0, 0, 0);
+
+      if (accentPoint) {
+        accentPoint.position.set(Math.cos(p * 6 + st.time) * 3.5, Math.sin(p * 4) * 1.8, 3.6);
+      }
 
       grid.position.z = (p * 6) % 1.5;
 

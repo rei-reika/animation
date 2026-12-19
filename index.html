@@ -47,8 +47,36 @@
         <span class="telemetry-pill__k">FPS</span>
         <span class="telemetry-pill__v" id="hud-fps">60</span>
       </div>
+      <button type="button" class="hud-menu-btn" id="hud-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open chapters menu">
+        <span class="hud-menu-btn__label">INDEX</span>
+        <span class="hud-menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
     </div>
   </header>
+
+  <!-- Mobile / Tablet Editorial Chapter Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__inner">
+      <div class="mobile-drawer__head">
+        <span>CHAPTER DIRECTORY / 00–08</span>
+        <button type="button" class="mobile-drawer__close" id="mobile-drawer-close">CLOSE &times;</button>
+      </div>
+      <nav class="mobile-drawer__nav" aria-label="Mobile Showreel Chapters">
+        <a href="#act-00" class="mobile-drawer__link" data-act="act-00"><span>00</span><strong>Hero · WebGL2 PBR Sculpture</strong><em>THREE.JS</em></a>
+        <a href="#act-01" class="mobile-drawer__link" data-act="act-01"><span>01</span><strong>Spatial 3D Kinetic Type</strong><em>3D + GSAP</em></a>
+        <a href="#act-02" class="mobile-drawer__link" data-act="act-02"><span>02</span><strong>Fourier Epicycles &amp; Voronoi</strong><em>D3.JS + DFT</em></a>
+        <a href="#act-03" class="mobile-drawer__link" data-act="act-03"><span>03</span><strong>Rigid Body &amp; 2-Bone IK</strong><em>MATTER.JS</em></a>
+        <a href="#act-04" class="mobile-drawer__link" data-act="act-04"><span>04</span><strong>Signal, Cymatics &amp; 3D GLSL</strong><em>TONE.JS</em></a>
+        <a href="#act-05" class="mobile-drawer__link" data-act="act-05"><span>05</span><strong>Horizontal Showreel &times;7</strong><em>LOTTIE · D3</em></a>
+        <a href="#act-06" class="mobile-drawer__link" data-act="act-06"><span>06</span><strong>3D Simplex Curl to Lattice</strong><em>GPU POINTS</em></a>
+        <a href="#act-07" class="mobile-drawer__link" data-act="act-07"><span>07</span><strong>Complete 171-Type Ledger</strong><em>H1–H5 SPEC</em></a>
+      </nav>
+      <div class="mobile-drawer__foot">
+        <span>KINETIC.INDEX STUDIO v2</span>
+        <span>60 FPS MOBILE READY</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Right-Edge Scrub Progress Rail -->
   <aside class="scrub-rail" aria-hidden="true">
@@ -72,12 +100,13 @@
             <div class="eyebrow">
               <span class="eyebrow__num">ACT 00</span>
               <span class="eyebrow__sep">—</span>
-              <span>THREE.JS PBR · GSAP SCROLLTRIGGER · LENIS · MATTER.JS · D3 · LOTTIE · TONE.JS</span>
+              <span class="hide-xs">THREE.JS PBR · GSAP · LENIS · MATTER.JS · D3 · LOTTIE · TONE.JS</span>
+              <span class="show-xs">MOTION ENGINEERING STUDIO</span>
             </div>
             <div class="eyebrow eyebrow--right">
               <span id="hero-engine-badge">WEBGL2 PBR + GLSL</span>
-              <span class="eyebrow__sep">/</span>
-              <span id="hero-vel-readout">VEL +00.0</span>
+              <span class="eyebrow__sep hide-xs">/</span>
+              <span id="hero-vel-readout" class="hide-xs">VEL +00.0</span>
             </div>
           </div>
 
@@ -100,17 +129,17 @@
               <strong>14 disciplines &amp; 171 animation systems</strong>.
             </p>
 
-            <div class="hero-cue">
+            <a href="#act-01" class="hero-cue" data-cursor="START">
               <div class="hero-cue__meta">
-                <span>LENIS INERTIAL SCRUB</span>
-                <span class="hero-cue__sub">8 PRODUCTION LIBRARIES · 60 FPS</span>
+                <span>SCROLL TO SCRUB</span>
+                <span class="hero-cue__sub">8 LIVE LIBRARIES · 60 FPS</span>
               </div>
               <div class="hero-cue__arrow" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                  <path d="M14 4V24M14 24L6 16M14 24L22 16" stroke="currentColor" stroke-width="1.5"/>
+                <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                  <path d="M14 4V24M14 24L6 16M14 24L22 16" stroke="currentColor" stroke-width="1.6"/>
                 </svg>
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </div>
@@ -346,10 +375,13 @@
           <div class="eyebrow">
             <span class="eyebrow__num">ACT 05</span>
             <span class="eyebrow__sep">—</span>
-            <span>GSAP SCROLLTRIGGER VELOCITY-SKEWED REEL (7 LIVE ENGINES)</span>
+            <span class="hide-xs">MULTI-ENGINE SHOWREEL FILMSTRIP (7 LIVE ENGINES)</span>
+            <span class="show-xs">SHOWREEL &times;7</span>
           </div>
           <div class="reel-header__right">
-            <span class="mono-dim">HORIZONTAL SCRUB</span>
+            <div class="reel-dots" id="reel-dots" aria-hidden="true">
+              <i class="is-active"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
             <strong class="mono-bright" id="reel-index">01 / 07</strong>
           </div>
         </div>
