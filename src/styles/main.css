@@ -204,8 +204,8 @@ button, input { font: inherit; color: inherit; }
 }
 .hero-headline-wrap { margin: auto 0; padding: 12px 0; }
 .hero-title {
-  font-family: var(--font-display); font-size: clamp(2.5rem, 8.2vw, 8.4rem);
-  line-height: 0.88; letter-spacing: -0.045em; font-weight: 800;
+  font-family: var(--font-display); font-size: clamp(2.2rem, 6.8vw, 7.2rem);
+  line-height: 0.9; letter-spacing: -0.045em; font-weight: 800;
   color: var(--paper); text-transform: uppercase; will-change: transform;
 }
 .hero-title__line { display: block; overflow: hidden; }

@@ -15,7 +15,10 @@ import * as d3 from "d3";
 import lottie from "lottie-web/build/player/lottie_light";
 import { registerScene, clamp } from "../core/runtime.js";
 
-// Lightweight pure-transform Bodymovin Lottie JSON (GPU SVG matrix transforms, zero TrimPath CPU tessellation)
+// 100% Spec-Compliant Bodymovin v5.7 JSON (proper i/o tangents, concentric Swiss dial + rotating squares + orbiting dot)
+const EASE_1D = { i: { x: [0.667], y: [1] }, o: { x: [0.333], y: [0] } };
+const EASE_3D = { i: { x: [0.667, 0.667, 0.667], y: [1, 1, 1] }, o: { x: [0.333, 0.333, 0.333], y: [0, 0, 0] } };
+
 const KINETIC_LOTTIE_JSON = {
   v: "5.7.4",
   fr: 60,
@@ -31,7 +34,7 @@ const KINETIC_LOTTIE_JSON = {
       ddd: 0, ind: 1, ty: 4, nm: "OuterDialRing", sr: 1,
       ks: {
         o: { a: 0, k: 100 },
-        r: { a: 1, k: [{ t: 0, s: [0], e: [360] }, { t: 120, s: [360] }] },
+        r: { a: 1, k: [{ t: 0, s: [0], ...EASE_1D }, { t: 120, s: [360] }] },
         p: { a: 0, k: [200, 200, 0] },
         a: { a: 0, k: [0, 0, 0] },
         s: { a: 0, k: [100, 100, 100] }
@@ -40,56 +43,22 @@ const KINETIC_LOTTIE_JSON = {
         {
           ty: "gr", nm: "DialGrp",
           it: [
-            { ty: "el", d: 1, s: { a: 0, k: [286, 286] }, p: { a: 0, k: [0, 0] } },
+            { ty: "el", d: 1, s: { a: 0, k: [272, 272] }, p: { a: 0, k: [0, 0] } },
             {
               ty: "st",
               c: { a: 0, k: [0.937, 0.918, 0.878, 1] },
-              o: { a: 0, k: 88 },
-              w: { a: 0, k: 3 },
+              o: { a: 0, k: 85 },
+              w: { a: 0, k: 2.5 },
               lc: 1, lj: 1,
-              d: [{ n: "d", nm: "dash", v: { a: 0, k: 24 } }, { n: "g", nm: "gap", v: { a: 0, k: 14 } }]
+              d: [{ n: "d", nm: "dash", v: { a: 0, k: 22 } }, { n: "g", nm: "gap", v: { a: 0, k: 14 } }]
             },
             { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }
           ]
-        }
-      ],
-      ip: 0, op: 120, st: 0
-    },
-    {
-      ddd: 0, ind: 2, ty: 4, nm: "VermilionFrame", sr: 1,
-      ks: {
-        o: { a: 0, k: 100 },
-        r: { a: 1, k: [{ t: 0, s: [0], e: [-270] }, { t: 120, s: [-270] }] },
-        p: { a: 0, k: [200, 200, 0] },
-        a: { a: 0, k: [0, 0, 0] },
-        s: { a: 1, k: [{ t: 0, s: [76, 76, 100], e: [116, 116, 100] }, { t: 60, s: [116, 116, 100], e: [76, 76, 100] }, { t: 120, s: [76, 76, 100] }] }
-      },
-      shapes: [
+        },
         {
-          ty: "gr", nm: "FrameGrp",
+          ty: "gr", nm: "OrbitBead",
           it: [
-            { ty: "rc", d: 1, s: { a: 0, k: [164, 164] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 } },
-            { ty: "st", c: { a: 0, k: [0.902, 0.224, 0.102, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 4.5 }, lc: 1, lj: 1 },
-            { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }
-          ]
-        }
-      ],
-      ip: 0, op: 120, st: 0
-    },
-    {
-      ddd: 0, ind: 3, ty: 4, nm: "InnerCrosshair", sr: 1,
-      ks: {
-        o: { a: 0, k: 100 },
-        r: { a: 1, k: [{ t: 0, s: [45], e: [405] }, { t: 120, s: [405] }] },
-        p: { a: 0, k: [200, 200, 0] },
-        a: { a: 0, k: [0, 0, 0] },
-        s: { a: 1, k: [{ t: 0, s: [100, 100, 100], e: [48, 48, 100] }, { t: 60, s: [48, 48, 100], e: [100, 100, 100] }, { t: 120, s: [100, 100, 100] }] }
-      },
-      shapes: [
-        {
-          ty: "gr", nm: "CoreGrp",
-          it: [
-            { ty: "rc", d: 1, s: { a: 0, k: [66, 66] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 } },
+            { ty: "el", d: 1, s: { a: 0, k: [18, 18] }, p: { a: 0, k: [136, 0] } },
             { ty: "fl", c: { a: 0, k: [0.902, 0.224, 0.102, 1] }, o: { a: 0, k: 100 } },
             { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }
           ]
@@ -98,20 +67,62 @@ const KINETIC_LOTTIE_JSON = {
       ip: 0, op: 120, st: 0
     },
     {
-      ddd: 0, ind: 4, ty: 4, nm: "CenterDot", sr: 1,
+      ddd: 0, ind: 2, ty: 4, nm: "VermilionSquare", sr: 1,
+      ks: {
+        o: { a: 0, k: 100 },
+        r: { a: 1, k: [{ t: 0, s: [0], ...EASE_1D }, { t: 120, s: [-270] }] },
+        p: { a: 0, k: [200, 200, 0] },
+        a: { a: 0, k: [0, 0, 0] },
+        s: { a: 1, k: [{ t: 0, s: [82, 82, 100], ...EASE_3D }, { t: 60, s: [112, 112, 100], ...EASE_3D }, { t: 120, s: [82, 82, 100] }] }
+      },
+      shapes: [
+        {
+          ty: "gr", nm: "FrameGrp",
+          it: [
+            { ty: "rc", d: 1, s: { a: 0, k: [152, 152] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 4 } },
+            { ty: "st", c: { a: 0, k: [0.902, 0.224, 0.102, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 4 }, lc: 1, lj: 1 },
+            { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }
+          ]
+        }
+      ],
+      ip: 0, op: 120, st: 0
+    },
+    {
+      ddd: 0, ind: 3, ty: 4, nm: "PaperDiamond", sr: 1,
+      ks: {
+        o: { a: 0, k: 100 },
+        r: { a: 1, k: [{ t: 0, s: [45], ...EASE_1D }, { t: 120, s: [405] }] },
+        p: { a: 0, k: [200, 200, 0] },
+        a: { a: 0, k: [0, 0, 0] },
+        s: { a: 1, k: [{ t: 0, s: [100, 100, 100], ...EASE_3D }, { t: 60, s: [64, 64, 100], ...EASE_3D }, { t: 120, s: [100, 100, 100] }] }
+      },
+      shapes: [
+        {
+          ty: "gr", nm: "CoreGrp",
+          it: [
+            { ty: "rc", d: 1, s: { a: 0, k: [88, 88] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 } },
+            { ty: "st", c: { a: 0, k: [0.937, 0.918, 0.878, 1] }, o: { a: 0, k: 95 }, w: { a: 0, k: 3 }, lc: 1, lj: 1 },
+            { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }
+          ]
+        }
+      ],
+      ip: 0, op: 120, st: 0
+    },
+    {
+      ddd: 0, ind: 4, ty: 4, nm: "CenterPulse", sr: 1,
       ks: {
         o: { a: 0, k: 100 },
         r: { a: 0, k: 0 },
         p: { a: 0, k: [200, 200, 0] },
         a: { a: 0, k: [0, 0, 0] },
-        s: { a: 1, k: [{ t: 0, s: [60, 60, 100], e: [130, 130, 100] }, { t: 60, s: [130, 130, 100], e: [60, 60, 100] }, { t: 120, s: [60, 60, 100] }] }
+        s: { a: 1, k: [{ t: 0, s: [75, 75, 100], ...EASE_3D }, { t: 60, s: [135, 135, 100], ...EASE_3D }, { t: 120, s: [75, 75, 100] }] }
       },
       shapes: [
         {
           ty: "gr", nm: "DotGrp",
           it: [
-            { ty: "el", d: 1, s: { a: 0, k: [18, 18] }, p: { a: 0, k: [0, 0] } },
-            { ty: "fl", c: { a: 0, k: [0.937, 0.918, 0.878, 1] }, o: { a: 0, k: 100 } },
+            { ty: "el", d: 1, s: { a: 0, k: [24, 24] }, p: { a: 0, k: [0, 0] } },
+            { ty: "fl", c: { a: 0, k: [0.902, 0.224, 0.102, 1] }, o: { a: 0, k: 100 } },
             { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }
           ]
         }
@@ -123,8 +134,8 @@ const KINETIC_LOTTIE_JSON = {
 
 const rgba32 = (r, g, b) => (255 << 24) | (b << 16) | (g << 8) | r;
 
-// Build box vertices & quad faces for Three.js Matrix4 orthographic 3D CAD rendering (ZERO WebGL context stall!)
-function makeCadBox(w, h, d, yBase, colorTop, colorSideA, colorSideB, stroke) {
+// Build true 3D solid prism (box or octagonal cylinder) with outward face normals for Lambert shading!
+function makeSolidBox(w, h, d, yBase, baseRgb, stroke) {
   const hw = w * 0.5, hh = h * 0.5, hd = d * 0.5;
   const verts = [
     new THREE.Vector3(-hw, -hh, -hd), new THREE.Vector3(hw, -hh, -hd),
@@ -132,15 +143,44 @@ function makeCadBox(w, h, d, yBase, colorTop, colorSideA, colorSideB, stroke) {
     new THREE.Vector3(-hw, -hh, hd),  new THREE.Vector3(hw, -hh, hd),
     new THREE.Vector3(hw, hh, hd),    new THREE.Vector3(-hw, hh, hd)
   ];
+  // Strictly counter-clockwise outward-facing winding for every face
   const faces = [
-    { idx: [3, 2, 6, 7], col: colorTop },   // +Y top
-    { idx: [0, 1, 5, 4], col: colorSideB }, // -Y bottom
-    { idx: [4, 5, 6, 7], col: colorSideA }, // +Z front
-    { idx: [1, 0, 3, 2], col: colorSideB }, // -Z back
-    { idx: [1, 5, 6, 2], col: colorSideA }, // +X right
-    { idx: [0, 4, 7, 3], col: colorSideB }  // -X left
+    { idx: [3, 7, 6, 2], n: new THREE.Vector3(0, 1, 0) },  // +Y top
+    { idx: [0, 1, 5, 4], n: new THREE.Vector3(0, -1, 0) }, // -Y bottom
+    { idx: [4, 5, 6, 7], n: new THREE.Vector3(0, 0, 1) },  // +Z front
+    { idx: [1, 0, 3, 2], n: new THREE.Vector3(0, 0, -1) }, // -Z back
+    { idx: [5, 1, 2, 6], n: new THREE.Vector3(1, 0, 0) },  // +X right
+    { idx: [0, 4, 7, 3], n: new THREE.Vector3(-1, 0, 0) }  // -X left
   ];
-  return { verts, faces, yBase, stroke };
+  return { verts, faces, yBase, baseRgb, stroke };
+}
+
+function makeSolidCylinder(radius, h, segs, yBase, baseRgb, stroke) {
+  const hh = h * 0.5;
+  const verts = [];
+  for (let i = 0; i < segs; i++) {
+    const a = (i / segs) * Math.PI * 2;
+    verts.push(new THREE.Vector3(Math.cos(a) * radius, -hh, Math.sin(a) * radius));
+  }
+  for (let i = 0; i < segs; i++) {
+    const a = (i / segs) * Math.PI * 2;
+    verts.push(new THREE.Vector3(Math.cos(a) * radius, hh, Math.sin(a) * radius));
+  }
+  const faces = [];
+  const topIdx = [], botIdx = [];
+  for (let i = 0; i < segs; i++) {
+    const j = (i + 1) % segs;
+    const midA = ((i + 0.5) / segs) * Math.PI * 2;
+    faces.push({
+      idx: [i, j, segs + j, segs + i],
+      n: new THREE.Vector3(Math.cos(midA), 0, Math.sin(midA))
+    });
+    topIdx.push(segs + (segs - 1 - i));
+    botIdx.push(i);
+  }
+  faces.push({ idx: topIdx, n: new THREE.Vector3(0, 1, 0) });
+  faces.push({ idx: botIdx, n: new THREE.Vector3(0, -1, 0) });
+  return { verts, faces, yBase, baseRgb, stroke };
 }
 
 export function setupAct05HorizontalReel() {
@@ -188,20 +228,24 @@ export function setupAct05HorizontalReel() {
   }
 
   // ------------------------------------------------------------------------
-  // STUDY 02: THREE.JS MATRIX4 ORTHOGRAPHIC 3D CAD (ZERO WebGL context stall!)
+  // STUDY 02: THREE.JS SOLID 3D CAD WITH TRUE LAMBERTIAN DIRECTIONAL SHADING
   // ------------------------------------------------------------------------
   let isoCtx = null;
   const isoParts = [
-    makeCadBox(2.05, 0.30, 1.48, -1.05, "#262421", "#181715", "#111110", "rgba(239,234,224,0.34)"),
-    makeCadBox(1.72, 0.14, 1.18, -0.32, "#e6391a", "#a82812", "#751a0b", "#efeae0"),
-    makeCadBox(1.94, 0.26, 1.38,  0.34, "#3b3832", "#24221f", "#181715", "rgba(239,234,224,0.45)"),
-    makeCadBox(1.16, 0.28, 1.16,  0.96, "#efeae0", "#b8b2a5", "#8a857a", "#080807"),
-    makeCadBox(0.76, 0.14, 0.76,  1.38, "#161614", "#e6391a", "#9e2510", "#efeae0")
+    makeSolidBox(2.2, 0.36, 1.56, -1.08, [68, 66, 61], "rgba(239,234,224,0.32)"),
+    makeSolidBox(1.82, 0.16, 1.24, -0.34, [230, 57, 26], "rgba(255,220,205,0.55)"),
+    makeSolidBox(2.08, 0.34, 1.44,  0.34, [132, 127, 118], "rgba(239,234,224,0.4)"),
+    makeSolidCylinder(0.68, 0.42, 14, 1.02, [239, 234, 224], "rgba(8,8,7,0.42)"),
+    makeSolidCylinder(0.46, 0.16, 14, 1.48, [46, 44, 42], "rgba(230,57,26,0.75)")
   ];
   const tmpVec = new THREE.Vector3();
+  const tmpNrm = new THREE.Vector3();
+  const lightDir = new THREE.Vector3(0.55, 0.78, 0.62).normalize();
+  const rimDir = new THREE.Vector3(-0.7, -0.25, 0.4).normalize();
   const rotMat = new THREE.Matrix4();
-  const viewMat = new THREE.Matrix4().makeRotationX(0.62); // Classic isometric pitch (~35.5°)
+  const viewMat = new THREE.Matrix4().makeRotationX(0.58);
   const combMat = new THREE.Matrix4();
+  const nrmMat = new THREE.Matrix3();
   const eul = new THREE.Euler();
   let lastIsoKey = -1;
 
@@ -215,65 +259,80 @@ export function setupAct05HorizontalReel() {
     isoCtx.fillStyle = "#090908";
     isoCtx.fillRect(0, 0, w, h);
 
-    // Subtle CAD technical grid
-    isoCtx.strokeStyle = "rgba(239,234,224,0.06)";
+    // Subtle blueprint grid
+    isoCtx.strokeStyle = "rgba(239,234,224,0.055)";
     isoCtx.lineWidth = 1;
     for (let x = 40; x < w; x += 40) { isoCtx.beginPath(); isoCtx.moveTo(x, 0); isoCtx.lineTo(x, h); isoCtx.stroke(); }
     for (let y = 40; y < h; y += 40) { isoCtx.beginPath(); isoCtx.moveTo(0, y); isoCtx.lineTo(w, y); isoCtx.stroke(); }
 
-    // Exploded assembly datum centerline
-    isoCtx.strokeStyle = "rgba(230,57,26,0.42)";
+    // Exploded vertical axis datum
+    isoCtx.strokeStyle = "rgba(230,57,26,0.45)";
     isoCtx.setLineDash([4, 4]);
-    isoCtx.beginPath(); isoCtx.moveTo(w * 0.5, 22); isoCtx.lineTo(w * 0.5, h - 22); isoCtx.stroke();
+    isoCtx.beginPath(); isoCtx.moveTo(w * 0.5, 24); isoCtx.lineTo(w * 0.5, h - 24); isoCtx.stroke();
     isoCtx.setLineDash([]);
 
-    const ex = Math.sin(clamp(p * 1.9, 0, 1) * Math.PI) * 0.76 + 0.18;
-    eul.set(0, 0.65 + p * 2.5 + time * 0.35, 0);
+    const ex = Math.sin(clamp(p * 2.0 + 0.12, 0, 1) * Math.PI) * 0.68 + 0.22;
+    eul.set(0, 0.68 + p * 2.8 + time * 0.38, 0);
     rotMat.makeRotationFromEuler(eul);
     combMat.multiplyMatrices(viewMat, rotMat);
+    nrmMat.setFromMatrix4(combMat);
 
-    const scale = 72;
-    const cx = w * 0.5, cy = h * 0.52;
-    const quads = [];
+    const scale = 68;
+    const cx = w * 0.5, cy = h * 0.54;
+    const polys = [];
 
     for (let pi = 0; pi < isoParts.length; pi++) {
       const part = isoParts[pi];
-      const yShift = part.yBase * (0.48 + ex);
+      const yShift = part.yBase * (0.45 + ex);
       const proj = part.verts.map((v) => {
         tmpVec.set(v.x, v.y + yShift, v.z).applyMatrix4(combMat);
         return [cx + tmpVec.x * scale, cy - tmpVec.y * scale, tmpVec.z];
       });
       for (let fi = 0; fi < part.faces.length; fi++) {
         const f = part.faces[fi];
-        const a = proj[f.idx[0]], b = proj[f.idx[1]], c = proj[f.idx[2]], d = proj[f.idx[3]];
-        // Backface cull in screen space
-        const cross = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-        if (cross > 0) continue;
-        const zAvg = (a[2] + b[2] + c[2] + d[2]) * 0.25;
-        quads.push({ pts: [a, b, c, d], z: zAvg, col: f.col, stroke: part.stroke });
+        // Transform true outward 3D normal into camera space!
+        tmpNrm.copy(f.n).applyMatrix3(nrmMat).normalize();
+        if (tmpNrm.z <= 0.01) continue; // Keep ONLY genuine front-facing 3D faces!
+
+        const pts = f.idx.map((idx) => proj[idx]);
+        let zSum = 0;
+        for (let k = 0; k < pts.length; k++) zSum += pts[k][2];
+        const zAvg = zSum / pts.length;
+
+        // True Lambertian + subtle vermilion rim lighting
+        const diff = Math.max(0, tmpNrm.dot(lightDir));
+        const rim = Math.max(0, tmpNrm.dot(rimDir)) * 0.18;
+        const lit = 0.28 + diff * 0.78;
+        const r = Math.min(255, Math.round(part.baseRgb[0] * lit + rim * 230));
+        const g = Math.min(255, Math.round(part.baseRgb[1] * lit + rim * 57));
+        const b = Math.min(255, Math.round(part.baseRgb[2] * lit + rim * 26));
+
+        polys.push({ pts, z: zAvg, fill: `rgb(${r},${g},${b})`, stroke: part.stroke });
       }
     }
 
-    quads.sort((u, v) => u.z - v.z);
-    isoCtx.lineWidth = 1;
-    for (let i = 0; i < quads.length; i++) {
-      const q = quads[i];
-      isoCtx.fillStyle = q.col;
+    // Painter's depth sort (back-to-front in camera Z where +Z is toward viewer)
+    polys.sort((u, v) => u.z - v.z);
+    isoCtx.lineWidth = 0.9;
+    isoCtx.lineJoin = "round";
+    for (let i = 0; i < polys.length; i++) {
+      const q = polys[i];
+      isoCtx.fillStyle = q.fill;
       isoCtx.strokeStyle = q.stroke;
       isoCtx.beginPath();
       isoCtx.moveTo(q.pts[0][0], q.pts[0][1]);
-      isoCtx.lineTo(q.pts[1][0], q.pts[1][1]);
-      isoCtx.lineTo(q.pts[2][0], q.pts[2][1]);
-      isoCtx.lineTo(q.pts[3][0], q.pts[3][1]);
+      for (let k = 1; k < q.pts.length; k++) isoCtx.lineTo(q.pts[k][0], q.pts[k][1]);
       isoCtx.closePath();
       isoCtx.fill();
       isoCtx.stroke();
     }
 
-    // Crisp engineering telemetry HUD
+    // Precision CAD callouts
     isoCtx.font = "10px 'IBM Plex Mono', monospace";
     isoCtx.fillStyle = "rgba(239,234,224,0.68)";
-    isoCtx.fillText("THREE.MATRIX4 ORTHO CAD", 16, 22);
+    isoCtx.fillText("01 / OPTIC BARREL", 16, 46);
+    isoCtx.fillText("02 / SIGNAL PCB", 16, 158);
+    isoCtx.fillText("03 / CHASSIS", 16, 256);
     isoCtx.fillStyle = "#e6391a";
     isoCtx.fillText(`EXPLODE ${Math.round(ex * 100)}%`, w - 98, 22);
   }
@@ -579,13 +638,13 @@ export function setupAct05HorizontalReel() {
         return right > -40 && left < st.vw + 40;
       };
 
-      // Study 01: Lottie-Web Light SVG (pure scroll-scrubbed GPU matrix transforms)
+      // Study 01: Lottie-Web Light SVG (scroll-scrubbed + gentle 20fps idle pulse so always alive!)
       if (lottieAnim && isVisible(0)) {
-        const frame = Math.floor((p * 360) % 120);
+        const frame = Math.floor((p * 360 + st.time * 20) % 120);
         if (frame !== lastLottieFrame) {
           lastLottieFrame = frame;
           lottieAnim.goToAndStop(frame, true);
-          if (lottieBadge && Math.abs(frame - lastBadgeFrame) >= 3) {
+          if (lottieBadge && Math.abs(frame - lastBadgeFrame) >= 2) {
             lastBadgeFrame = frame;
             lottieBadge.textContent = `FRAME ${String(frame).padStart(3, "0")} / 120`;
           }
