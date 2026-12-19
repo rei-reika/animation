@@ -135,34 +135,42 @@ export function setupAct05HorizontalReel() {
   }
 
   // ------------------------------------------------------------------------
-  // STUDY 01: LOTTIE-WEB (Canvas renderer = 10x faster, zero SVG DOM thrash)
+  // STUDY 01: LOTTIE-WEB (Canvas dpr=1 + pure scroll scrub + 30fps cap)
   // ------------------------------------------------------------------------
   let lottieAnim = null;
   let lastLottieFrame = -1;
+  let lastLottieTs = 0;
+  let lastBadgeFrame = -1;
   if (lottieEl) {
     lottieAnim = lottie.loadAnimation({
       container: lottieEl,
       renderer: "canvas",
       loop: false,
       autoplay: false,
-      animationData: KINETIC_LOTTIE_JSON
+      animationData: KINETIC_LOTTIE_JSON,
+      rendererSettings: {
+        dpr: 1,
+        clearCanvas: true,
+        progressiveLoad: true
+      }
     });
     lottieAnim.goToAndStop(0, true);
   }
 
   // ------------------------------------------------------------------------
-  // STUDY 02: THREE.JS ORTHOGRAPHIC EXPLODED 3D CAD (Lazy-friendly, capped DPR 1)
+  // STUDY 02: THREE.JS ORTHOGRAPHIC EXPLODED 3D CAD (Lightweight 360x225, 30fps cap)
   // ------------------------------------------------------------------------
   let isoPack = null;
+  let lastIsoTs = 0;
   function ensureIsoThree() {
     if (isoPack || !cIso) return isoPack;
-    const renderer = createSafeWebGLRenderer(cIso, { maxDpr: 1, antialias: true });
+    const renderer = createSafeWebGLRenderer(cIso, { maxDpr: 1, antialias: false });
     if (!renderer) return null;
-    renderer.setSize(480, 300, false);
+    renderer.setSize(360, 225, false);
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x090908);
-    const aspect = 480 / 300;
+    const aspect = 360 / 225;
     const d = 2.6;
     const camera = new THREE.OrthographicCamera(-d * aspect, d * aspect, d, -d, 0.1, 30);
     camera.position.set(5, 4.4, 5);
@@ -179,23 +187,23 @@ export function setupAct05HorizontalReel() {
 
     const base = new THREE.Mesh(
       new THREE.BoxGeometry(2.1, 0.32, 1.5),
-      new THREE.MeshStandardMaterial({ color: 0x22211e, metalness: 0.7, roughness: 0.35 })
+      new THREE.MeshLambertMaterial({ color: 0x2a2824 })
     );
     const pcb = new THREE.Mesh(
       new THREE.BoxGeometry(1.75, 0.14, 1.2),
-      new THREE.MeshStandardMaterial({ color: 0xe6391a, metalness: 0.35, roughness: 0.35 })
+      new THREE.MeshLambertMaterial({ color: 0xe6391a })
     );
     const midShell = new THREE.Mesh(
       new THREE.BoxGeometry(2.0, 0.28, 1.42),
-      new THREE.MeshStandardMaterial({ color: 0x3b3832, metalness: 0.8, roughness: 0.25 })
+      new THREE.MeshLambertMaterial({ color: 0x4b4840 })
     );
     const opticRing = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.68, 0.72, 0.36, 28),
-      new THREE.MeshStandardMaterial({ color: 0xefeae0, metalness: 0.85, roughness: 0.18 })
+      new THREE.CylinderGeometry(0.68, 0.72, 0.36, 20),
+      new THREE.MeshLambertMaterial({ color: 0xefeae0 })
     );
     const lensGlass = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.5, 0.5, 0.12, 24),
-      new THREE.MeshStandardMaterial({ color: 0x161614, metalness: 0.9, roughness: 0.08 })
+      new THREE.CylinderGeometry(0.5, 0.5, 0.12, 18),
+      new THREE.MeshLambertMaterial({ color: 0x161614 })
     );
     rig.add(base, pcb, midShell, opticRing, lensGlass);
     isoPack = { renderer, scene, camera, rig, parts: [base, pcb, midShell, opticRing, lensGlass] };
@@ -485,7 +493,7 @@ export function setupAct05HorizontalReel() {
     }
   }
 
-  let lastSkew = 0;
+  let lastShiftPx = -9999;
   let lastReelIdx = 0;
 
   registerScene({
@@ -493,7 +501,7 @@ export function setupAct05HorizontalReel() {
     el,
     init(_, st) {
       measureTrack(st.vw);
-      // Pre-initialize Study 02 WebGL context once at load to avoid any mid-scroll hitch
+      // Pre-initialize Study 02 WebGL context once on approach (never mid-frame)
       const iso = ensureIsoThree();
       if (iso) iso.renderer.render(iso.scene, iso.camera);
       // Paint initial frame of every card once so none ever appear empty
@@ -507,16 +515,12 @@ export function setupAct05HorizontalReel() {
     },
     render(s, st) {
       const p = s.progress;
-      const shiftX = p * maxTrackShift;
-      const skew = clamp(st.smoothVel * -0.1, -3.2, 3.2);
-      const applySkew = Math.abs(skew) > 0.04 ? skew : 0;
+      const shiftX = Math.round(p * maxTrackShift);
 
-      // Single GPU transform on track (zero per-card layer thrashing!)
-      if (applySkew !== 0 || lastSkew !== 0) {
-        track.style.transform = `translate3d(${(-shiftX).toFixed(1)}px, 0, 0) skewX(${applySkew.toFixed(2)}deg)`;
-        lastSkew = applySkew;
-      } else {
-        track.style.transform = `translate3d(${(-shiftX).toFixed(1)}px, 0, 0)`;
+      // Pure axis-aligned translate3d ONLY (no skewX affine re-rasterization over WebGL/Canvas!)
+      if (shiftX !== lastShiftPx) {
+        lastShiftPx = shiftX;
+        track.style.transform = `translate3d(${-shiftX}px, 0, 0)`;
       }
 
       const idx = Math.min(7, Math.max(1, Math.round(1 + p * 6)));
@@ -531,23 +535,28 @@ export function setupAct05HorizontalReel() {
         if (!m) return true;
         const left = m.left - shiftX;
         const right = m.right - shiftX;
-        return right > -80 && left < st.vw + 80;
+        return right > -40 && left < st.vw + 40;
       };
 
-      // Study 01: Lottie-Web Canvas
-      if (lottieAnim && isVisible(0)) {
-        const frame = Math.floor((p * 240 + st.time * 16) % 120);
+      // Study 01: Lottie-Web Canvas (pure scroll-driven + 30fps cap, zero continuous DOM thrash)
+      if (lottieAnim && isVisible(0) && st.time - lastLottieTs >= 0.033) {
+        const frame = Math.floor((p * 360) % 120);
         if (frame !== lastLottieFrame) {
+          lastLottieTs = st.time;
           lastLottieFrame = frame;
           lottieAnim.goToAndStop(frame, true);
-          if (lottieBadge) lottieBadge.textContent = `FRAME ${String(frame).padStart(3, "0")} / 120`;
+          if (lottieBadge && Math.abs(frame - lastBadgeFrame) >= 3) {
+            lastBadgeFrame = frame;
+            lottieBadge.textContent = `FRAME ${String(frame).padStart(3, "0")} / 120`;
+          }
         }
       }
 
-      // Study 02: Three.js Orthographic Exploded CAD
-      if (isVisible(1)) {
+      // Study 02: Three.js Orthographic Exploded CAD (30fps cap + Lambert lightweight shaders)
+      if (isVisible(1) && st.time - lastIsoTs >= 0.033) {
         const iso = ensureIsoThree();
         if (iso) {
+          lastIsoTs = st.time;
           const ex = Math.sin(clamp(p * 1.8, 0, 1) * Math.PI) * 0.72 + 0.14;
           iso.rig.rotation.y = p * 2.4 + st.time * 0.35;
           const offsets = [-1.1, -0.35, 0.25, 0.85, 1.32];

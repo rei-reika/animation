@@ -47,11 +47,24 @@ export const studioState = {
 const scenes = [];
 const visibleMap = new Map();
 
-const io = new IntersectionObserver(
+const renderVisibleMap = new Map();
+
+// Strict 0px margin for active rendering: NEVER run two heavy full-screen acts simultaneously!
+const ioRender = new IntersectionObserver(
   (entries) => {
-    for (const entry of entries) visibleMap.set(entry.target, entry.isIntersecting);
+    for (const entry of entries) renderVisibleMap.set(entry.target, entry.isIntersecting);
   },
-  { rootMargin: "320px 0px 320px 0px", threshold: 0 }
+  { rootMargin: "0px", threshold: 0 }
+);
+
+// 280px preload margin ONLY for one-time lazy initialization before entering view
+const ioPreload = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visibleMap.set(entry.target, true);
+    }
+  },
+  { rootMargin: "280px 0px 280px 0px", threshold: 0 }
 );
 
 export function createSafeWebGLRenderer(canvas, opts = {}) {
@@ -88,9 +101,11 @@ export function registerScene(cfg) {
   };
   scenes.push(entry);
   if (entry.el) {
-    io.observe(entry.el);
+    ioRender.observe(entry.el);
+    ioPreload.observe(entry.el);
     // Only act-00 starts eagerly visible; others lazy-init as they approach viewport
     visibleMap.set(entry.el, entry.id === "act-00");
+    renderVisibleMap.set(entry.el, entry.id === "act-00");
   }
   return entry;
 }
@@ -340,7 +355,10 @@ export function bootRuntime() {
     }
 
     for (const s of scenes) {
-      if (s.el && visibleMap.get(s.el) === false) continue;
+      if (s.el && !s.inited && visibleMap.get(s.el)) {
+        ensureSceneInit(s);
+      }
+      if (s.el && renderVisibleMap.get(s.el) !== true) continue;
       if (!s.inited) ensureSceneInit(s);
       if (s.inited && !s.failed && s.render) {
         try {
