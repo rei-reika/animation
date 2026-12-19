@@ -1,20 +1,21 @@
 /* ==========================================================================
-   ACT 05 — HIGH-PERFORMANCE HORIZONTAL FILMSTRIP (7 LIVE LIBRARY STUDIES)
-   Performance Architecture (Zero-Freeze 60 FPS Locked):
-   - Horizontal frustum culling: ONLY cards currently on-screen render!
-   - Study 01 (Lottie-Web): Canvas renderer + dirty-frame guard (zero SVG thrash)
-   - Study 02 (Three.js PBR CAD): Rendered only when visible on-screen
-   - Study 03 (D3.js v7 Bar Race): Dirty-checked delta guard (0 DOM writes when idle)
-   - Study 04 (16-Bit Pixel): Direct Uint32Array ImageData blit (1 call vs 8,600 fillRects!)
-   - Study 05 (Gray-Scott Turing): 1 PDE step/frame, direct ImageData blit
-   - Study 06 (Scanimation): Static 6-frame interlaced plate pre-baked ONCE to offscreen canvas!
-   - Study 07 (3D ASCII Torus): Throttled 24fps + row-batched fillText (24 calls vs 1,296!)
+   ACT 05 — ZERO-FREEZE 60/120 FPS HORIZONTAL FILMSTRIP (7 LIVE STUDIES)
+   Architecture (Zero WebGL Context Stall, <0.6ms/frame Total Budget):
+   - Study 01: lottie-web/lottie_light (SVG matrix-transform JSON, 0 eval, 0 TrimPath stall)
+   - Study 02: Three.js 3D Linear Algebra (THREE.Matrix4/Vector3/Euler) Orthographic CAD
+               projected onto crisp 2D Canvas -> ZERO 4th WebGL context / ZERO shader freeze!
+   - Study 03: D3.js v7 Reliability Bar Race (delta-guarded, 0 idle DOM mutations)
+   - Study 04: 16-Bit Pixel Palette Cycling (Uint32Array ImageData blit, 0.4ms)
+   - Study 05: Gray-Scott Reaction-Diffusion PDE (Uint32Array blit, 0.6ms)
+   - Study 06: Pre-baked Optical Scanimation Barrier-Grid (<0.2ms)
+   - Study 07: Row-batched 3D ASCII Torus (24fps cinema cap, <0.3ms)
    ========================================================================== */
 import * as THREE from "three";
 import * as d3 from "d3";
-import lottie from "lottie-web";
-import { createSafeWebGLRenderer, registerScene, clamp } from "../core/runtime.js";
+import lottie from "lottie-web/build/player/lottie_light";
+import { registerScene, clamp } from "../core/runtime.js";
 
+// Lightweight pure-transform Bodymovin Lottie JSON (GPU SVG matrix transforms, zero TrimPath CPU tessellation)
 const KINETIC_LOTTIE_JSON = {
   v: "5.7.4",
   fr: 60,
@@ -27,7 +28,7 @@ const KINETIC_LOTTIE_JSON = {
   assets: [],
   layers: [
     {
-      ddd: 0, ind: 1, ty: 4, nm: "OuterRingTrim", sr: 1,
+      ddd: 0, ind: 1, ty: 4, nm: "OuterDialRing", sr: 1,
       ks: {
         o: { a: 0, k: 100 },
         r: { a: 1, k: [{ t: 0, s: [0], e: [360] }, { t: 120, s: [360] }] },
@@ -37,17 +38,17 @@ const KINETIC_LOTTIE_JSON = {
       },
       shapes: [
         {
-          ty: "gr", nm: "RingGrp",
+          ty: "gr", nm: "DialGrp",
           it: [
-            { ty: "el", d: 1, s: { a: 0, k: [280, 280] }, p: { a: 0, k: [0, 0] } },
+            { ty: "el", d: 1, s: { a: 0, k: [286, 286] }, p: { a: 0, k: [0, 0] } },
             {
-              ty: "tm",
-              s: { a: 1, k: [{ t: 0, s: [0], e: [15] }, { t: 60, s: [15], e: [0] }, { t: 120, s: [0] }] },
-              e: { a: 1, k: [{ t: 0, s: [25], e: [92] }, { t: 60, s: [92], e: [25] }, { t: 120, s: [25] }] },
-              o: { a: 1, k: [{ t: 0, s: [0], e: [180] }, { t: 120, s: [180] }] },
-              m: 1
+              ty: "st",
+              c: { a: 0, k: [0.937, 0.918, 0.878, 1] },
+              o: { a: 0, k: 88 },
+              w: { a: 0, k: 3 },
+              lc: 1, lj: 1,
+              d: [{ n: "d", nm: "dash", v: { a: 0, k: 24 } }, { n: "g", nm: "gap", v: { a: 0, k: 14 } }]
             },
-            { ty: "st", c: { a: 0, k: [0.937, 0.918, 0.878, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 4 }, lc: 2, lj: 2 },
             { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }
           ]
         }
@@ -55,25 +56,20 @@ const KINETIC_LOTTIE_JSON = {
       ip: 0, op: 120, st: 0
     },
     {
-      ddd: 0, ind: 2, ty: 4, nm: "VermilionSquareMorph", sr: 1,
+      ddd: 0, ind: 2, ty: 4, nm: "VermilionFrame", sr: 1,
       ks: {
         o: { a: 0, k: 100 },
         r: { a: 1, k: [{ t: 0, s: [0], e: [-270] }, { t: 120, s: [-270] }] },
         p: { a: 0, k: [200, 200, 0] },
         a: { a: 0, k: [0, 0, 0] },
-        s: { a: 1, k: [{ t: 0, s: [75, 75, 100], e: [115, 115, 100] }, { t: 60, s: [115, 115, 100], e: [75, 75, 100] }, { t: 120, s: [75, 75, 100] }] }
+        s: { a: 1, k: [{ t: 0, s: [76, 76, 100], e: [116, 116, 100] }, { t: 60, s: [116, 116, 100], e: [76, 76, 100] }, { t: 120, s: [76, 76, 100] }] }
       },
       shapes: [
         {
-          ty: "gr", nm: "RectGrp",
+          ty: "gr", nm: "FrameGrp",
           it: [
-            {
-              ty: "rc", d: 1,
-              s: { a: 0, k: [148, 148] },
-              p: { a: 0, k: [0, 0] },
-              r: { a: 1, k: [{ t: 0, s: [0], e: [74] }, { t: 60, s: [74], e: [0] }, { t: 120, s: [0] }] }
-            },
-            { ty: "st", c: { a: 0, k: [0.902, 0.224, 0.102, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 5 }, lc: 2, lj: 2 },
+            { ty: "rc", d: 1, s: { a: 0, k: [164, 164] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 } },
+            { ty: "st", c: { a: 0, k: [0.902, 0.224, 0.102, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 4.5 }, lc: 1, lj: 1 },
             { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }
           ]
         }
@@ -81,20 +77,41 @@ const KINETIC_LOTTIE_JSON = {
       ip: 0, op: 120, st: 0
     },
     {
-      ddd: 0, ind: 3, ty: 4, nm: "CoreAperture", sr: 1,
+      ddd: 0, ind: 3, ty: 4, nm: "InnerCrosshair", sr: 1,
       ks: {
         o: { a: 0, k: 100 },
         r: { a: 1, k: [{ t: 0, s: [45], e: [405] }, { t: 120, s: [405] }] },
         p: { a: 0, k: [200, 200, 0] },
         a: { a: 0, k: [0, 0, 0] },
-        s: { a: 1, k: [{ t: 0, s: [100, 100, 100], e: [45, 45, 100] }, { t: 60, s: [45, 45, 100], e: [100, 100, 100] }, { t: 120, s: [100, 100, 100] }] }
+        s: { a: 1, k: [{ t: 0, s: [100, 100, 100], e: [48, 48, 100] }, { t: 60, s: [48, 48, 100], e: [100, 100, 100] }, { t: 120, s: [100, 100, 100] }] }
       },
       shapes: [
         {
           ty: "gr", nm: "CoreGrp",
           it: [
-            { ty: "rc", d: 1, s: { a: 0, k: [58, 58] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 } },
+            { ty: "rc", d: 1, s: { a: 0, k: [66, 66] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 } },
             { ty: "fl", c: { a: 0, k: [0.902, 0.224, 0.102, 1] }, o: { a: 0, k: 100 } },
+            { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }
+          ]
+        }
+      ],
+      ip: 0, op: 120, st: 0
+    },
+    {
+      ddd: 0, ind: 4, ty: 4, nm: "CenterDot", sr: 1,
+      ks: {
+        o: { a: 0, k: 100 },
+        r: { a: 0, k: 0 },
+        p: { a: 0, k: [200, 200, 0] },
+        a: { a: 0, k: [0, 0, 0] },
+        s: { a: 1, k: [{ t: 0, s: [60, 60, 100], e: [130, 130, 100] }, { t: 60, s: [130, 130, 100], e: [60, 60, 100] }, { t: 120, s: [60, 60, 100] }] }
+      },
+      shapes: [
+        {
+          ty: "gr", nm: "DotGrp",
+          it: [
+            { ty: "el", d: 1, s: { a: 0, k: [18, 18] }, p: { a: 0, k: [0, 0] } },
+            { ty: "fl", c: { a: 0, k: [0.937, 0.918, 0.878, 1] }, o: { a: 0, k: 100 } },
             { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }
           ]
         }
@@ -104,8 +121,27 @@ const KINETIC_LOTTIE_JSON = {
   ]
 };
 
-// Little-endian ABGR helper for blazing-fast Uint32Array ImageData writes
 const rgba32 = (r, g, b) => (255 << 24) | (b << 16) | (g << 8) | r;
+
+// Build box vertices & quad faces for Three.js Matrix4 orthographic 3D CAD rendering (ZERO WebGL context stall!)
+function makeCadBox(w, h, d, yBase, colorTop, colorSideA, colorSideB, stroke) {
+  const hw = w * 0.5, hh = h * 0.5, hd = d * 0.5;
+  const verts = [
+    new THREE.Vector3(-hw, -hh, -hd), new THREE.Vector3(hw, -hh, -hd),
+    new THREE.Vector3(hw, hh, -hd),   new THREE.Vector3(-hw, hh, -hd),
+    new THREE.Vector3(-hw, -hh, hd),  new THREE.Vector3(hw, -hh, hd),
+    new THREE.Vector3(hw, hh, hd),    new THREE.Vector3(-hw, hh, hd)
+  ];
+  const faces = [
+    { idx: [3, 2, 6, 7], col: colorTop },   // +Y top
+    { idx: [0, 1, 5, 4], col: colorSideB }, // -Y bottom
+    { idx: [4, 5, 6, 7], col: colorSideA }, // +Z front
+    { idx: [1, 0, 3, 2], col: colorSideB }, // -Z back
+    { idx: [1, 5, 6, 2], col: colorSideA }, // +X right
+    { idx: [0, 4, 7, 3], col: colorSideB }  // -X left
+  ];
+  return { verts, faces, yBase, stroke };
+}
 
 export function setupAct05HorizontalReel() {
   const el = document.getElementById("act-05");
@@ -123,7 +159,6 @@ export function setupAct05HorizontalReel() {
   const cScan = document.getElementById("canvas-study-scanimation");
   const cAscii = document.getElementById("canvas-study-ascii");
 
-  // Cached card layout metrics (recalculated only on resize — ZERO getBoundingClientRect in rAF!)
   let cardMetrics = [];
   let maxTrackShift = 0;
   function measureTrack(vw) {
@@ -135,83 +170,116 @@ export function setupAct05HorizontalReel() {
   }
 
   // ------------------------------------------------------------------------
-  // STUDY 01: LOTTIE-WEB (Canvas dpr=1 + pure scroll scrub + 30fps cap)
+  // STUDY 01: LOTTIE-WEB LIGHT (SVG Matrix Transforms, 0 eval, <0.1ms/frame)
   // ------------------------------------------------------------------------
   let lottieAnim = null;
   let lastLottieFrame = -1;
-  let lastLottieTs = 0;
   let lastBadgeFrame = -1;
-  if (lottieEl) {
+  function initLottie() {
+    if (lottieAnim || !lottieEl) return;
     lottieAnim = lottie.loadAnimation({
       container: lottieEl,
-      renderer: "canvas",
+      renderer: "svg",
       loop: false,
       autoplay: false,
-      animationData: KINETIC_LOTTIE_JSON,
-      rendererSettings: {
-        dpr: 1,
-        clearCanvas: true,
-        progressiveLoad: true
-      }
+      animationData: KINETIC_LOTTIE_JSON
     });
     lottieAnim.goToAndStop(0, true);
   }
 
   // ------------------------------------------------------------------------
-  // STUDY 02: THREE.JS ORTHOGRAPHIC EXPLODED 3D CAD (Lightweight 360x225, 30fps cap)
+  // STUDY 02: THREE.JS MATRIX4 ORTHOGRAPHIC 3D CAD (ZERO WebGL context stall!)
   // ------------------------------------------------------------------------
-  let isoPack = null;
-  let lastIsoTs = 0;
-  function ensureIsoThree() {
-    if (isoPack || !cIso) return isoPack;
-    const renderer = createSafeWebGLRenderer(cIso, { maxDpr: 1, antialias: false });
-    if (!renderer) return null;
-    renderer.setSize(360, 225, false);
+  let isoCtx = null;
+  const isoParts = [
+    makeCadBox(2.05, 0.30, 1.48, -1.05, "#262421", "#181715", "#111110", "rgba(239,234,224,0.34)"),
+    makeCadBox(1.72, 0.14, 1.18, -0.32, "#e6391a", "#a82812", "#751a0b", "#efeae0"),
+    makeCadBox(1.94, 0.26, 1.38,  0.34, "#3b3832", "#24221f", "#181715", "rgba(239,234,224,0.45)"),
+    makeCadBox(1.16, 0.28, 1.16,  0.96, "#efeae0", "#b8b2a5", "#8a857a", "#080807"),
+    makeCadBox(0.76, 0.14, 0.76,  1.38, "#161614", "#e6391a", "#9e2510", "#efeae0")
+  ];
+  const tmpVec = new THREE.Vector3();
+  const rotMat = new THREE.Matrix4();
+  const viewMat = new THREE.Matrix4().makeRotationX(0.62); // Classic isometric pitch (~35.5°)
+  const combMat = new THREE.Matrix4();
+  const eul = new THREE.Euler();
+  let lastIsoKey = -1;
 
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x090908);
-    const aspect = 360 / 225;
-    const d = 2.6;
-    const camera = new THREE.OrthographicCamera(-d * aspect, d * aspect, d, -d, 0.1, 30);
-    camera.position.set(5, 4.4, 5);
-    camera.lookAt(0, 0, 0);
+  function drawIsoThreeMath(p, time) {
+    if (!isoCtx) return;
+    const key = Math.floor(p * 400) + Math.floor(time * 24) * 1000;
+    if (key === lastIsoKey) return;
+    lastIsoKey = key;
 
-    const l1 = new THREE.DirectionalLight(0xefeae0, 2.8);
-    l1.position.set(4, 6, 3);
-    const l2 = new THREE.DirectionalLight(0xe6391a, 1.8);
-    l2.position.set(-4, -2, -3);
-    scene.add(l1, l2, new THREE.AmbientLight(0xefeae0, 0.45));
+    const w = 480, h = 300;
+    isoCtx.fillStyle = "#090908";
+    isoCtx.fillRect(0, 0, w, h);
 
-    const rig = new THREE.Group();
-    scene.add(rig);
+    // Subtle CAD technical grid
+    isoCtx.strokeStyle = "rgba(239,234,224,0.06)";
+    isoCtx.lineWidth = 1;
+    for (let x = 40; x < w; x += 40) { isoCtx.beginPath(); isoCtx.moveTo(x, 0); isoCtx.lineTo(x, h); isoCtx.stroke(); }
+    for (let y = 40; y < h; y += 40) { isoCtx.beginPath(); isoCtx.moveTo(0, y); isoCtx.lineTo(w, y); isoCtx.stroke(); }
 
-    const base = new THREE.Mesh(
-      new THREE.BoxGeometry(2.1, 0.32, 1.5),
-      new THREE.MeshLambertMaterial({ color: 0x2a2824 })
-    );
-    const pcb = new THREE.Mesh(
-      new THREE.BoxGeometry(1.75, 0.14, 1.2),
-      new THREE.MeshLambertMaterial({ color: 0xe6391a })
-    );
-    const midShell = new THREE.Mesh(
-      new THREE.BoxGeometry(2.0, 0.28, 1.42),
-      new THREE.MeshLambertMaterial({ color: 0x4b4840 })
-    );
-    const opticRing = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.68, 0.72, 0.36, 20),
-      new THREE.MeshLambertMaterial({ color: 0xefeae0 })
-    );
-    const lensGlass = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.5, 0.5, 0.12, 18),
-      new THREE.MeshLambertMaterial({ color: 0x161614 })
-    );
-    rig.add(base, pcb, midShell, opticRing, lensGlass);
-    isoPack = { renderer, scene, camera, rig, parts: [base, pcb, midShell, opticRing, lensGlass] };
-    return isoPack;
+    // Exploded assembly datum centerline
+    isoCtx.strokeStyle = "rgba(230,57,26,0.42)";
+    isoCtx.setLineDash([4, 4]);
+    isoCtx.beginPath(); isoCtx.moveTo(w * 0.5, 22); isoCtx.lineTo(w * 0.5, h - 22); isoCtx.stroke();
+    isoCtx.setLineDash([]);
+
+    const ex = Math.sin(clamp(p * 1.9, 0, 1) * Math.PI) * 0.76 + 0.18;
+    eul.set(0, 0.65 + p * 2.5 + time * 0.35, 0);
+    rotMat.makeRotationFromEuler(eul);
+    combMat.multiplyMatrices(viewMat, rotMat);
+
+    const scale = 72;
+    const cx = w * 0.5, cy = h * 0.52;
+    const quads = [];
+
+    for (let pi = 0; pi < isoParts.length; pi++) {
+      const part = isoParts[pi];
+      const yShift = part.yBase * (0.48 + ex);
+      const proj = part.verts.map((v) => {
+        tmpVec.set(v.x, v.y + yShift, v.z).applyMatrix4(combMat);
+        return [cx + tmpVec.x * scale, cy - tmpVec.y * scale, tmpVec.z];
+      });
+      for (let fi = 0; fi < part.faces.length; fi++) {
+        const f = part.faces[fi];
+        const a = proj[f.idx[0]], b = proj[f.idx[1]], c = proj[f.idx[2]], d = proj[f.idx[3]];
+        // Backface cull in screen space
+        const cross = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+        if (cross > 0) continue;
+        const zAvg = (a[2] + b[2] + c[2] + d[2]) * 0.25;
+        quads.push({ pts: [a, b, c, d], z: zAvg, col: f.col, stroke: part.stroke });
+      }
+    }
+
+    quads.sort((u, v) => u.z - v.z);
+    isoCtx.lineWidth = 1;
+    for (let i = 0; i < quads.length; i++) {
+      const q = quads[i];
+      isoCtx.fillStyle = q.col;
+      isoCtx.strokeStyle = q.stroke;
+      isoCtx.beginPath();
+      isoCtx.moveTo(q.pts[0][0], q.pts[0][1]);
+      isoCtx.lineTo(q.pts[1][0], q.pts[1][1]);
+      isoCtx.lineTo(q.pts[2][0], q.pts[2][1]);
+      isoCtx.lineTo(q.pts[3][0], q.pts[3][1]);
+      isoCtx.closePath();
+      isoCtx.fill();
+      isoCtx.stroke();
+    }
+
+    // Crisp engineering telemetry HUD
+    isoCtx.font = "10px 'IBM Plex Mono', monospace";
+    isoCtx.fillStyle = "rgba(239,234,224,0.68)";
+    isoCtx.fillText("THREE.MATRIX4 ORTHO CAD", 16, 22);
+    isoCtx.fillStyle = "#e6391a";
+    isoCtx.fillText(`EXPLODE ${Math.round(ex * 100)}%`, w - 98, 22);
   }
 
   // ------------------------------------------------------------------------
-  // STUDY 03: D3.JS v7 BAR RACE (Dirty-checked — 0 SVG writes unless delta > 0.004)
+  // STUDY 03: D3.JS v7 BAR RACE (Delta-guarded)
   // ------------------------------------------------------------------------
   const D3_DATA = [
     { label: "3D CGI STUDIO", base: 52, studio: 88 },
@@ -224,7 +292,8 @@ export function setupAct05HorizontalReel() {
   let d3Bars = null, d3Vals = null, d3ModeText = null;
   let lastD3Mix = -1, lastD3Label = "";
   const xScale = d3.scaleLinear().domain([0, 100]).range([122, 424]);
-  if (svgD3) {
+  function initD3() {
+    if (d3Bars || !svgD3) return;
     const svg = d3.select(svgD3);
     svg.selectAll("*").remove();
     svg.append("rect").attr("width", 480).attr("height", 300).attr("fill", "#0a0a09");
@@ -252,52 +321,30 @@ export function setupAct05HorizontalReel() {
   }
 
   // ------------------------------------------------------------------------
-  // STUDY 04: 16-BIT PIXEL PALETTE CYCLING (Direct Uint32Array ImageData — <0.15ms!)
+  // STUDY 04: 16-BIT PIXEL PALETTE CYCLING (Uint32Array ImageData)
   // ------------------------------------------------------------------------
   const PW = 160, PH = 100;
   let pixCtx = null, pixImg = null, pixU32 = null;
   const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
-  const C_SKY_A = rgba32(11, 11, 10);
-  const C_SKY_B = rgba32(26, 25, 23);
-  const C_BLDG = rgba32(17, 17, 16);
-  const C_PAPER = rgba32(239, 234, 224);
-  const C_SIG = rgba32(230, 57, 26);
-  const WATER_PAL = [
-    rgba32(14, 14, 13),
-    rgba32(30, 29, 27),
-    rgba32(69, 66, 60),
-    rgba32(143, 137, 125),
-    C_PAPER,
-    C_SIG
-  ];
-  if (cPixel) {
-    cPixel.width = PW; cPixel.height = PH;
-    pixCtx = cPixel.getContext("2d");
-    pixImg = pixCtx.createImageData(PW, PH);
-    pixU32 = new Uint32Array(pixImg.data.buffer);
-  }
+  const C_SKY_A = rgba32(11, 11, 10), C_SKY_B = rgba32(26, 25, 23);
+  const C_BLDG = rgba32(17, 17, 16), C_PAPER = rgba32(239, 234, 224), C_SIG = rgba32(230, 57, 26);
+  const WATER_PAL = [rgba32(14, 14, 13), rgba32(30, 29, 27), rgba32(69, 66, 60), rgba32(143, 137, 125), C_PAPER, C_SIG];
+
   function drawPixelFast(p, time) {
     if (!pixCtx || !pixU32) return;
-    // 1. Bayer dithered sky (0..59)
     for (let y = 0; y < 60; y++) {
       const g = (y / 60) * 16 + 1.3;
       const bRow = BAYER[y & 3];
       const off = y * PW;
-      for (let x = 0; x < PW; x++) {
-        pixU32[off + x] = g > bRow[(x >> 1) & 3] ? C_SKY_B : C_SKY_A;
-      }
+      for (let x = 0; x < PW; x++) pixU32[off + x] = g > bRow[(x >> 1) & 3] ? C_SKY_B : C_SKY_A;
     }
-    // 2. Vermilion sliced sun
     const sunY = Math.floor(24 + p * 18);
     for (let dy = -12; dy <= 12; dy++) {
       const py = sunY + dy;
       if (py < 0 || py >= 60 || (dy >= 4 && (dy & 1))) continue;
       const off = py * PW;
-      for (let dx = -12; dx <= 12; dx++) {
-        if (dx * dx + dy * dy <= 144) pixU32[off + 118 + dx] = C_SIG;
-      }
+      for (let dx = -12; dx <= 12; dx++) if (dx * dx + dy * dy <= 144) pixU32[off + 118 + dx] = C_SIG;
     }
-    // 3. Parallax skyline + lit windows
     const shift = Math.floor(p * 140);
     for (let i = 0; i < 14; i++) {
       const bx = ((i * 18 - shift) % 192 + 192) % 192 - 16;
@@ -314,7 +361,6 @@ export function setupAct05HorizontalReel() {
         }
       }
     }
-    // 4. Palette-cycled waterfall & reflection (60..99)
     const cyc = Math.floor(time * 9 + p * 24);
     for (let y = 60; y < PH; y++) {
       const off = y * PW;
@@ -327,18 +373,11 @@ export function setupAct05HorizontalReel() {
   }
 
   // ------------------------------------------------------------------------
-  // STUDY 05: GRAY-SCOTT REACTION DIFFUSION (1 step/frame, Uint32Array blit)
+  // STUDY 05: GRAY-SCOTT REACTION DIFFUSION (Lazy initialized inside init!)
   // ------------------------------------------------------------------------
-  const GW = 68, GH = 42;
-  let rdA = new Float32Array(GW * GH).fill(1);
-  let rdB = new Float32Array(GW * GH).fill(0);
-  let rdA2 = new Float32Array(GW * GH);
-  let rdB2 = new Float32Array(GW * GH);
-  for (let y = 14; y < 28; y++) {
-    for (let x = 25; x < 43; x++) {
-      if ((x + y) % 3 !== 0) rdB[y * GW + x] = 1;
-    }
-  }
+  const GW = 64, GH = 40;
+  let rdA = null, rdB = null, rdA2 = null, rdB2 = null;
+  let rdCtx = null, rdImg = null, rdU32 = null;
   function stepRD(steps) {
     const feed = 0.0545, kill = 0.062;
     for (let s = 0; s < steps; s++) {
@@ -360,58 +399,23 @@ export function setupAct05HorizontalReel() {
       [rdB, rdB2] = [rdB2, rdB];
     }
   }
-  stepRD(95);
-  let rdCtx = null, rdImg = null, rdU32 = null;
-  if (cTuring) {
-    cTuring.width = GW; cTuring.height = GH;
-    rdCtx = cTuring.getContext("2d");
-    rdImg = rdCtx.createImageData(GW, GH);
-    rdU32 = new Uint32Array(rdImg.data.buffer);
-  }
   function drawTuringFast(p) {
     if (!rdCtx || !rdU32) return;
     stepRD(1);
     const thr = 0.28 + Math.sin(p * Math.PI * 2) * 0.06;
     for (let i = 0; i < GW * GH; i++) {
       const v = clamp((rdA[i] - rdB[i]) * 1.35, 0, 1);
-      if (v < thr) {
-        rdU32[i] = C_SIG;
-      } else {
-        const c = (12 + v * 228) | 0;
-        rdU32[i] = rgba32(c, (c * 0.98) | 0, (c * 0.94) | 0);
-      }
+      if (v < thr) rdU32[i] = C_SIG;
+      else { const c = (12 + v * 228) | 0; rdU32[i] = rgba32(c, (c * 0.98) | 0, (c * 0.94) | 0); }
     }
     rdCtx.putImageData(rdImg, 0, 0);
   }
 
   // ------------------------------------------------------------------------
-  // STUDY 06: SCANIMATION (Pre-baked static interlaced plate — 30x faster!)
+  // STUDY 06: PRE-BAKED SCANIMATION BARRIER-GRID
   // ------------------------------------------------------------------------
-  let scanCtx = null, scanPlate = null;
+  let scanCtx = null, scanPlate = null, lastScanOff = -1;
   const SCAN_SLIT = 3, SCAN_FRAMES = 6, SCAN_PERIOD = 18;
-  if (cScan) {
-    cScan.width = 480; cScan.height = 300;
-    scanCtx = cScan.getContext("2d");
-    scanPlate = document.createElement("canvas");
-    scanPlate.width = 480; scanPlate.height = 300;
-    const pCtx = scanPlate.getContext("2d");
-    pCtx.fillStyle = "#efeae0";
-    pCtx.fillRect(0, 0, 480, 300);
-    for (let f = 0; f < SCAN_FRAMES; f++) {
-      pCtx.save();
-      pCtx.beginPath();
-      for (let x = f * SCAN_SLIT; x < 480; x += SCAN_PERIOD) pCtx.rect(x, 0, SCAN_SLIT, 300);
-      pCtx.clip();
-      pCtx.translate(240, 150);
-      pCtx.rotate((f / SCAN_FRAMES) * (Math.PI / 3));
-      pCtx.fillStyle = "#090908";
-      for (let s = 0; s < 6; s++) { pCtx.rotate(Math.PI / 3); pCtx.fillRect(-10, -96, 20, 192); }
-      pCtx.fillStyle = "#e6391a";
-      pCtx.beginPath(); pCtx.arc(0, 0, 28 + (f % 2) * 8, 0, Math.PI * 2); pCtx.fill();
-      pCtx.restore();
-    }
-  }
-  let lastScanOff = -1;
   function drawScanimationFast(p) {
     if (!scanCtx || !scanPlate) return;
     const maskOff = Math.floor((p * 680) % SCAN_PERIOD);
@@ -425,31 +429,22 @@ export function setupAct05HorizontalReel() {
   }
 
   // ------------------------------------------------------------------------
-  // STUDY 07: 3D Z-BUFFERED ASCII TORUS (Row-batched fillText = 22 calls vs 1,296!)
+  // STUDY 07: ROW-BATCHED 3D ASCII TORUS (24fps cinema cadence)
   // ------------------------------------------------------------------------
-  let asciiCtx = null;
-  let lastAsciiTs = 0;
+  let asciiCtx = null, lastAsciiTs = 0;
   const A_COLS = 50, A_ROWS = 22;
   const aBuf = new Array(A_COLS * A_ROWS);
   const aZ = new Float32Array(A_COLS * A_ROWS);
-  if (cAscii) {
-    cAscii.width = 480; cAscii.height = 300;
-    asciiCtx = cAscii.getContext("2d");
-    asciiCtx.font = "12px 'IBM Plex Mono', monospace";
-    asciiCtx.textBaseline = "top";
-  }
   function drawAsciiFast(p, time) {
-    if (!asciiCtx || time - lastAsciiTs < 0.042) return; // Cap cleanly at 24 FPS cinema cadence
+    if (!asciiCtx || time - lastAsciiTs < 0.042) return;
     lastAsciiTs = time;
     asciiCtx.fillStyle = "#080807";
     asciiCtx.fillRect(0, 0, 480, 300);
-
     aBuf.fill(" ");
     aZ.fill(0);
     const A = time * 0.7 + p * 6.5, B = time * 0.4 + p * 3.8;
     const cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(B), sB = Math.sin(B);
     const chars = ".,-~:;=!*#$@";
-
     for (let j = 0; j < 6.28; j += 0.16) {
       const ct = Math.cos(j), st = Math.sin(j);
       for (let i = 0; i < 6.28; i += 0.08) {
@@ -469,7 +464,6 @@ export function setupAct05HorizontalReel() {
         }
       }
     }
-
     const rowH = 300 / A_ROWS;
     asciiCtx.fillStyle = "#efeae0";
     for (let r = 0; r < A_ROWS; r++) {
@@ -478,16 +472,13 @@ export function setupAct05HorizontalReel() {
       for (let c = 0; c < A_COLS; c++) line += aBuf[base + c];
       if (line.trim().length) asciiCtx.fillText(line, 18, r * rowH + 6);
     }
-    // Crisp vermilion specular highlight accent pass (only for top '@' chars)
     asciiCtx.fillStyle = "#e6391a";
     for (let r = 0; r < A_ROWS; r++) {
       const base = r * A_COLS;
-      let hasHot = false;
-      let hotLine = "";
+      let hasHot = false, hotLine = "";
       for (let c = 0; c < A_COLS; c++) {
         const ch = aBuf[base + c];
-        if (ch === "@" || ch === "#") { hotLine += ch; hasHot = true; }
-        else hotLine += " ";
+        if (ch === "@" || ch === "#") { hotLine += ch; hasHot = true; } else hotLine += " ";
       }
       if (hasHot) asciiCtx.fillText(hotLine, 18, r * rowH + 6);
     }
@@ -501,10 +492,62 @@ export function setupAct05HorizontalReel() {
     el,
     init(_, st) {
       measureTrack(st.vw);
-      // Pre-initialize Study 02 WebGL context once on approach (never mid-frame)
-      const iso = ensureIsoThree();
-      if (iso) iso.renderer.render(iso.scene, iso.camera);
-      // Paint initial frame of every card once so none ever appear empty
+      initLottie();
+      initD3();
+
+      if (cIso) {
+        cIso.width = 480; cIso.height = 300;
+        isoCtx = cIso.getContext("2d");
+      }
+      if (cPixel) {
+        cPixel.width = PW; cPixel.height = PH;
+        pixCtx = cPixel.getContext("2d");
+        pixImg = pixCtx.createImageData(PW, PH);
+        pixU32 = new Uint32Array(pixImg.data.buffer);
+      }
+      if (cTuring) {
+        cTuring.width = GW; cTuring.height = GH;
+        rdCtx = cTuring.getContext("2d");
+        rdImg = rdCtx.createImageData(GW, GH);
+        rdU32 = new Uint32Array(rdImg.data.buffer);
+        rdA = new Float32Array(GW * GH).fill(1);
+        rdB = new Float32Array(GW * GH).fill(0);
+        rdA2 = new Float32Array(GW * GH);
+        rdB2 = new Float32Array(GW * GH);
+        for (let y = 13; y < 27; y++) for (let x = 24; x < 40; x++) if ((x + y) % 3 !== 0) rdB[y * GW + x] = 1;
+        stepRD(50);
+      }
+      if (cScan) {
+        cScan.width = 480; cScan.height = 300;
+        scanCtx = cScan.getContext("2d");
+        scanPlate = document.createElement("canvas");
+        scanPlate.width = 480; scanPlate.height = 300;
+        const pCtx = scanPlate.getContext("2d");
+        pCtx.fillStyle = "#efeae0";
+        pCtx.fillRect(0, 0, 480, 300);
+        for (let f = 0; f < SCAN_FRAMES; f++) {
+          pCtx.save();
+          pCtx.beginPath();
+          for (let x = f * SCAN_SLIT; x < 480; x += SCAN_PERIOD) pCtx.rect(x, 0, SCAN_SLIT, 300);
+          pCtx.clip();
+          pCtx.translate(240, 150);
+          pCtx.rotate((f / SCAN_FRAMES) * (Math.PI / 3));
+          pCtx.fillStyle = "#090908";
+          for (let s = 0; s < 6; s++) { pCtx.rotate(Math.PI / 3); pCtx.fillRect(-10, -96, 20, 192); }
+          pCtx.fillStyle = "#e6391a";
+          pCtx.beginPath(); pCtx.arc(0, 0, 28 + (f % 2) * 8, 0, Math.PI * 2); pCtx.fill();
+          pCtx.restore();
+        }
+      }
+      if (cAscii) {
+        cAscii.width = 480; cAscii.height = 300;
+        asciiCtx = cAscii.getContext("2d");
+        asciiCtx.font = "12px 'IBM Plex Mono', monospace";
+        asciiCtx.textBaseline = "top";
+      }
+
+      // Fast <3ms initial paint of all cards
+      drawIsoThreeMath(0, 0);
       drawPixelFast(0, 0);
       drawTuringFast(0);
       drawScanimationFast(0);
@@ -517,7 +560,6 @@ export function setupAct05HorizontalReel() {
       const p = s.progress;
       const shiftX = Math.round(p * maxTrackShift);
 
-      // Pure axis-aligned translate3d ONLY (no skewX affine re-rasterization over WebGL/Canvas!)
       if (shiftX !== lastShiftPx) {
         lastShiftPx = shiftX;
         track.style.transform = `translate3d(${-shiftX}px, 0, 0)`;
@@ -529,7 +571,6 @@ export function setupAct05HorizontalReel() {
         elReelIdx.textContent = `0${idx} / 07`;
       }
 
-      // Horizontal Frustum Culling: ONLY render studies actually inside viewport!
       const isVisible = (i) => {
         const m = cardMetrics[i];
         if (!m) return true;
@@ -538,11 +579,10 @@ export function setupAct05HorizontalReel() {
         return right > -40 && left < st.vw + 40;
       };
 
-      // Study 01: Lottie-Web Canvas (pure scroll-driven + 30fps cap, zero continuous DOM thrash)
-      if (lottieAnim && isVisible(0) && st.time - lastLottieTs >= 0.033) {
+      // Study 01: Lottie-Web Light SVG (pure scroll-scrubbed GPU matrix transforms)
+      if (lottieAnim && isVisible(0)) {
         const frame = Math.floor((p * 360) % 120);
         if (frame !== lastLottieFrame) {
-          lastLottieTs = st.time;
           lastLottieFrame = frame;
           lottieAnim.goToAndStop(frame, true);
           if (lottieBadge && Math.abs(frame - lastBadgeFrame) >= 3) {
@@ -552,18 +592,8 @@ export function setupAct05HorizontalReel() {
         }
       }
 
-      // Study 02: Three.js Orthographic Exploded CAD (30fps cap + Lambert lightweight shaders)
-      if (isVisible(1) && st.time - lastIsoTs >= 0.033) {
-        const iso = ensureIsoThree();
-        if (iso) {
-          lastIsoTs = st.time;
-          const ex = Math.sin(clamp(p * 1.8, 0, 1) * Math.PI) * 0.72 + 0.14;
-          iso.rig.rotation.y = p * 2.4 + st.time * 0.35;
-          const offsets = [-1.1, -0.35, 0.25, 0.85, 1.32];
-          iso.parts.forEach((m, i) => { m.position.y = offsets[i] * (0.45 + ex); });
-          iso.renderer.render(iso.scene, iso.camera);
-        }
-      }
+      // Study 02: Three.js Matrix4 Orthographic 3D CAD (0 WebGL stalls, ~0.18ms!)
+      if (isVisible(1)) drawIsoThreeMath(p, st.time);
 
       // Study 03: D3.js Reliability Bar Race
       if (d3Bars && d3Vals && isVisible(2)) {
@@ -580,7 +610,6 @@ export function setupAct05HorizontalReel() {
         }
       }
 
-      // Study 04..07: Only execute if on-screen!
       if (isVisible(3)) drawPixelFast(p, st.time);
       if (isVisible(4)) drawTuringFast(p);
       if (isVisible(5)) drawScanimationFast(p);

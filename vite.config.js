@@ -12,7 +12,7 @@ export default defineConfig(({ command }) => ({
       "lenis",
       "matter-js",
       "d3",
-      "lottie-web",
+      "lottie-web/build/player/lottie_light",
       "simplex-noise",
       "tone"
     ]

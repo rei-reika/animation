@@ -101,12 +101,11 @@ button, input { font: inherit; color: inherit; }
   padding: 0 var(--pad-x); display: flex; align-items: center;
   justify-content: space-between; gap: 16px; z-index: 500;
   border-bottom: 1px solid var(--rule-dark);
-  background: rgba(8, 8, 7, 0.8);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+  background: rgba(8, 8, 7, 0.94);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 .hud-top.is-light {
-  background: rgba(239, 234, 224, 0.88); color: var(--ink-black);
+  background: rgba(239, 234, 224, 0.96); color: var(--ink-black);
   border-bottom-color: var(--rule-light);
 }
 
