@@ -70,32 +70,32 @@ export function setupAct01Type3D() {
       if (!renderer) return;
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x080807);
-      scene.fog = new THREE.Fog(0x080807, 4.5, 16);
+      scene.background = new THREE.Color(0x161513);
+      scene.fog = new THREE.Fog(0x161513, 4.5, 16);
 
       const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 40);
       camera.position.set(0, 0, 6.2);
 
-      const key = new THREE.DirectionalLight(0xefeae0, 2.8);
+      const key = new THREE.DirectionalLight(0xefe9de, 2.6);
       key.position.set(3, 5, 6);
       scene.add(key);
 
-      const rim = new THREE.DirectionalLight(0xe6391a, 2.2);
+      const rim = new THREE.DirectionalLight(0xc93218, 1.8);
       rim.position.set(-5, -2, -4);
       scene.add(rim);
 
-      const accentPoint = new THREE.PointLight(0xe6391a, 16, 16, 1.4);
+      const accentPoint = new THREE.PointLight(0xc93218, 12, 16, 1.4);
       accentPoint.position.set(2.5, 1.5, 3.5);
       scene.add(accentPoint);
 
-      scene.add(new THREE.AmbientLight(0xefeae0, 0.38));
+      scene.add(new THREE.AmbientLight(0xefe9de, 0.42));
 
-      const matHero = new THREE.MeshStandardMaterial({ color: 0xefeae0, roughness: 0.32, metalness: 0.25 });
+      const matHero = new THREE.MeshStandardMaterial({ color: 0xefe9de, roughness: 0.36, metalness: 0.2 });
       const matAccent = new THREE.MeshStandardMaterial({
-        color: 0xe6391a,
-        emissive: 0x3a0c04,
-        roughness: 0.28,
-        metalness: 0.45
+        color: 0xc93218,
+        emissive: 0x2a0903,
+        roughness: 0.34,
+        metalness: 0.35
       });
       const matGhost = new THREE.MeshBasicMaterial({ color: 0x3b3833, wireframe: true });
 
@@ -148,12 +148,12 @@ export function setupAct01Type3D() {
       const aspectZoom = aspect < 1 ? Math.min(2.05, 0.94 / Math.max(0.44, aspect)) : 1;
 
       if (progBar) progBar.style.transform = `scaleX(${p.toFixed(4)})`;
-      if (pctLabel) pctLabel.textContent = `${String(Math.round(p * 100)).padStart(2, "0")}%`;
+      if (pctLabel) pctLabel.textContent = `${Math.round(p * 100)}%`;
       if (phaseLabel) {
-        if (p < 0.28) phaseLabel.textContent = "01 / FORM EXTRUDED";
-        else if (p < 0.56) phaseLabel.textContent = "02 / DEPTH INTERSECT";
-        else if (p < 0.80) phaseLabel.textContent = "03 / TEMPO ORBIT";
-        else phaseLabel.textContent = "04 / PINWHEEL VORTEX";
+        if (p < 0.28) phaseLabel.textContent = "01 Form extruded";
+        else if (p < 0.56) phaseLabel.textContent = "02 Depth intersect";
+        else if (p < 0.80) phaseLabel.textContent = "03 Tempo orbit";
+        else phaseLabel.textContent = "04 Pinwheel vortex";
       }
 
       // 6-DOF Portrait-Aware Camera Choreography

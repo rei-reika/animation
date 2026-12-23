@@ -244,14 +244,14 @@ export function bootRuntime() {
   }
 
   // 3. GSAP Hero Title Entrance & ScrollTrigger Scrub
-  const heroLines = document.querySelectorAll(".hero-title__line > span, .hero-title__line > em");
+  const heroLines = document.querySelectorAll(".hero-title__line > span");
   if (heroLines.length && !reducedMotion) {
     gsap.from(heroLines, {
-      yPercent: 115,
+      y: 12,
       opacity: 0,
-      duration: 1.15,
-      stagger: 0.08,
-      ease: "expo.out",
+      duration: 0.45,
+      stagger: 0.05,
+      ease: "power3.out",
       clearProps: "transform"
     });
   }
@@ -259,9 +259,8 @@ export function bootRuntime() {
   const heroTitle = document.getElementById("hero-title");
   if (heroTitle) {
     gsap.to(heroTitle, {
-      y: -52,
-      scale: 0.94,
-      opacity: 0.22,
+      y: -36,
+      opacity: 0.28,
       ease: "none",
       scrollTrigger: {
         trigger: "#act-00",
@@ -304,14 +303,12 @@ export function bootRuntime() {
   const scrubFill = document.getElementById("scrub-fill");
   const scrubPct = document.getElementById("scrub-pct");
   const heroVel = document.getElementById("hero-vel-readout");
-  const tickerTrack = document.getElementById("ticker-track");
   const colophonClock = document.getElementById("colophon-clock");
   const navItems = Array.from(document.querySelectorAll(".hud-nav__item"));
   const themeSections = Array.from(document.querySelectorAll("[data-theme]"));
 
   let fpsAccum = 0;
   let fpsFrames = 0;
-  let tickerX = 0;
   let lastNow = performance.now();
 
   // Unified GSAP Ticker driving Lenis + Telemetry + All Visible Scenes
@@ -328,9 +325,9 @@ export function bootRuntime() {
     fpsFrames++;
     if (fpsAccum >= 0.4) {
       studioState.fps = Math.round(fpsFrames / fpsAccum);
-      if (hudFps) hudFps.textContent = String(studioState.fps);
+      if (hudFps) hudFps.textContent = `${studioState.fps} fps`;
       if (colophonClock) {
-        colophonClock.textContent = `${studioState.vw}×${studioState.vh} · DPR ${studioState.dpr}× · ${studioState.fps} FPS · LENIS+GSAP`;
+        colophonClock.textContent = `${studioState.vw}×${studioState.vh} · ${studioState.fps} fps`;
       }
       fpsAccum = 0;
       fpsFrames = 0;
@@ -351,17 +348,10 @@ export function bootRuntime() {
 
     if (hudTc) hudTc.textContent = formatTimecode(studioState.docProgress);
     if (scrubFill) scrubFill.style.transform = `scaleY(${studioState.docProgress.toFixed(4)})`;
-    if (scrubPct) scrubPct.textContent = String(Math.round(studioState.docProgress * 100)).padStart(3, "0") + "%";
+    if (scrubPct) scrubPct.textContent = `${Math.round(studioState.docProgress * 100)}%`;
     if (heroVel) {
       const v = clamp(studioState.smoothVel * 1.4, -99.9, 99.9);
-      heroVel.textContent = `VEL ${v >= 0 ? "+" : ""}${v.toFixed(1)}`;
-    }
-
-    if (tickerTrack) {
-      tickerX -= (42 + Math.min(Math.abs(studioState.smoothVel) * 9.5, 420)) * dt;
-      const half = tickerTrack.scrollWidth * 0.5 || 1200;
-      if (tickerX < -half) tickerX += half;
-      tickerTrack.style.transform = `translate3d(${tickerX.toFixed(1)}px, 0, 0)`;
+      heroVel.textContent = `${v >= 0 ? "+" : ""}${v.toFixed(1)} px/f`;
     }
 
     const probeY = studioState.scrollY + 72;

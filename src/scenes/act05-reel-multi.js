@@ -46,7 +46,7 @@ const KINETIC_LOTTIE_JSON = {
             { ty: "el", d: 1, s: { a: 0, k: [272, 272] }, p: { a: 0, k: [0, 0] } },
             {
               ty: "st",
-              c: { a: 0, k: [0.937, 0.918, 0.878, 1] },
+              c: { a: 0, k: [0.937, 0.914, 0.871, 1] },
               o: { a: 0, k: 85 },
               w: { a: 0, k: 2.5 },
               lc: 1, lj: 1,
@@ -59,7 +59,7 @@ const KINETIC_LOTTIE_JSON = {
           ty: "gr", nm: "OrbitBead",
           it: [
             { ty: "el", d: 1, s: { a: 0, k: [18, 18] }, p: { a: 0, k: [136, 0] } },
-            { ty: "fl", c: { a: 0, k: [0.902, 0.224, 0.102, 1] }, o: { a: 0, k: 100 } },
+            { ty: "fl", c: { a: 0, k: [0.788, 0.196, 0.094, 1] }, o: { a: 0, k: 100 } },
             { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }
           ]
         }
@@ -80,7 +80,7 @@ const KINETIC_LOTTIE_JSON = {
           ty: "gr", nm: "FrameGrp",
           it: [
             { ty: "rc", d: 1, s: { a: 0, k: [152, 152] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 4 } },
-            { ty: "st", c: { a: 0, k: [0.902, 0.224, 0.102, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 4 }, lc: 1, lj: 1 },
+            { ty: "st", c: { a: 0, k: [0.788, 0.196, 0.094, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 4 }, lc: 1, lj: 1 },
             { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }
           ]
         }
@@ -101,7 +101,7 @@ const KINETIC_LOTTIE_JSON = {
           ty: "gr", nm: "CoreGrp",
           it: [
             { ty: "rc", d: 1, s: { a: 0, k: [88, 88] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 } },
-            { ty: "st", c: { a: 0, k: [0.937, 0.918, 0.878, 1] }, o: { a: 0, k: 95 }, w: { a: 0, k: 3 }, lc: 1, lj: 1 },
+            { ty: "st", c: { a: 0, k: [0.937, 0.914, 0.871, 1] }, o: { a: 0, k: 95 }, w: { a: 0, k: 3 }, lc: 1, lj: 1 },
             { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }
           ]
         }
@@ -122,7 +122,7 @@ const KINETIC_LOTTIE_JSON = {
           ty: "gr", nm: "DotGrp",
           it: [
             { ty: "el", d: 1, s: { a: 0, k: [24, 24] }, p: { a: 0, k: [0, 0] } },
-            { ty: "fl", c: { a: 0, k: [0.902, 0.224, 0.102, 1] }, o: { a: 0, k: 100 } },
+            { ty: "fl", c: { a: 0, k: [0.788, 0.196, 0.094, 1] }, o: { a: 0, k: 100 } },
             { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }
           ]
         }
@@ -234,11 +234,11 @@ export function setupAct05HorizontalReel() {
   // ------------------------------------------------------------------------
   let isoCtx = null;
   const isoParts = [
-    makeSolidBox(2.2, 0.36, 1.56, -1.08, [68, 66, 61], "rgba(239,234,224,0.32)"),
-    makeSolidBox(1.82, 0.16, 1.24, -0.34, [230, 57, 26], "rgba(255,220,205,0.55)"),
-    makeSolidBox(2.08, 0.34, 1.44,  0.34, [132, 127, 118], "rgba(239,234,224,0.4)"),
-    makeSolidCylinder(0.68, 0.42, 14, 1.02, [239, 234, 224], "rgba(8,8,7,0.42)"),
-    makeSolidCylinder(0.46, 0.16, 14, 1.48, [46, 44, 42], "rgba(230,57,26,0.75)")
+    makeSolidBox(2.2, 0.36, 1.56, -1.08, [68, 66, 61], "rgba(239,233,222,0.32)"),
+    makeSolidBox(1.82, 0.16, 1.24, -0.34, [201, 50, 24], "rgba(255,220,205,0.52)"),
+    makeSolidBox(2.08, 0.34, 1.44,  0.34, [132, 127, 118], "rgba(239,233,222,0.38)"),
+    makeSolidCylinder(0.68, 0.42, 14, 1.02, [239, 233, 222], "rgba(18,17,15,0.42)"),
+    makeSolidCylinder(0.46, 0.16, 14, 1.48, [46, 44, 42], "rgba(201,50,24,0.72)")
   ];
   const tmpVec = new THREE.Vector3();
   const tmpNrm = new THREE.Vector3();
@@ -258,17 +258,17 @@ export function setupAct05HorizontalReel() {
     lastIsoKey = key;
 
     const w = 480, h = 300;
-    isoCtx.fillStyle = "#090908";
+    isoCtx.fillStyle = "#12110f";
     isoCtx.fillRect(0, 0, w, h);
 
     // Subtle blueprint grid
-    isoCtx.strokeStyle = "rgba(239,234,224,0.055)";
+    isoCtx.strokeStyle = "rgba(239,233,222,0.055)";
     isoCtx.lineWidth = 1;
     for (let x = 40; x < w; x += 40) { isoCtx.beginPath(); isoCtx.moveTo(x, 0); isoCtx.lineTo(x, h); isoCtx.stroke(); }
     for (let y = 40; y < h; y += 40) { isoCtx.beginPath(); isoCtx.moveTo(0, y); isoCtx.lineTo(w, y); isoCtx.stroke(); }
 
     // Exploded vertical axis datum
-    isoCtx.strokeStyle = "rgba(230,57,26,0.45)";
+    isoCtx.strokeStyle = "rgba(201,50,24,0.45)";
     isoCtx.setLineDash([4, 4]);
     isoCtx.beginPath(); isoCtx.moveTo(w * 0.5, 24); isoCtx.lineTo(w * 0.5, h - 24); isoCtx.stroke();
     isoCtx.setLineDash([]);
@@ -330,25 +330,25 @@ export function setupAct05HorizontalReel() {
     }
 
     // Precision CAD callouts
-    isoCtx.font = "10px 'IBM Plex Mono', monospace";
-    isoCtx.fillStyle = "rgba(239,234,224,0.68)";
-    isoCtx.fillText("01 / OPTIC BARREL", 16, 46);
-    isoCtx.fillText("02 / SIGNAL PCB", 16, 158);
-    isoCtx.fillText("03 / CHASSIS", 16, 256);
-    isoCtx.fillStyle = "#e6391a";
-    isoCtx.fillText(`EXPLODE ${Math.round(ex * 100)}%`, w - 98, 22);
+    isoCtx.font = "11px 'IBM Plex Mono', monospace";
+    isoCtx.fillStyle = "rgba(239,233,222,0.68)";
+    isoCtx.fillText("01 Optic barrel", 16, 46);
+    isoCtx.fillText("02 Signal PCB", 16, 158);
+    isoCtx.fillText("03 Chassis", 16, 256);
+    isoCtx.fillStyle = "#c93218";
+    isoCtx.fillText(`Explode ${Math.round(ex * 100)}%`, w - 104, 24);
   }
 
   // ------------------------------------------------------------------------
   // STUDY 03: D3.JS v7 BAR RACE (Delta-guarded)
   // ------------------------------------------------------------------------
   const D3_DATA = [
-    { label: "3D CGI STUDIO", base: 52, studio: 88 },
-    { label: "AI HYBRID 3D", base: 45, studio: 85 },
-    { label: "HOUDINI VFX", base: 68, studio: 92 },
-    { label: "2D / ANIME", base: 75, studio: 86 },
-    { label: "3D WEBGL", base: 85, studio: 95 },
-    { label: "KINETIC TYPE", base: 96, studio: 99 }
+    { label: "3D CGI studio", base: 52, studio: 88 },
+    { label: "AI hybrid 3D", base: 45, studio: 85 },
+    { label: "Houdini VFX", base: 68, studio: 92 },
+    { label: "2D / anime", base: 75, studio: 86 },
+    { label: "3D WebGL", base: 85, studio: 95 },
+    { label: "Kinetic type", base: 96, studio: 99 }
   ];
   let d3Bars = null, d3Vals = null, d3ModeText = null;
   let lastD3Mix = -1, lastD3Label = "";
@@ -357,28 +357,28 @@ export function setupAct05HorizontalReel() {
     if (d3Bars || !svgD3) return;
     const svg = d3.select(svgD3);
     svg.selectAll("*").remove();
-    svg.append("rect").attr("width", 480).attr("height", 300).attr("fill", "#0a0a09");
+    svg.append("rect").attr("width", 480).attr("height", 300).attr("fill", "#12110f");
     [25, 50, 75, 100].forEach((tick) => {
       svg.append("line")
         .attr("x1", xScale(tick)).attr("x2", xScale(tick)).attr("y1", 44).attr("y2", 268)
-        .attr("stroke", "rgba(239,234,224,0.1)").attr("stroke-dasharray", "3,3");
+        .attr("stroke", "rgba(239,233,222,0.1)").attr("stroke-dasharray", "3,3");
     });
     d3ModeText = svg.append("text")
-      .attr("x", 18).attr("y", 28).attr("fill", "#e6391a")
-      .attr("font-family", "IBM Plex Mono, monospace").attr("font-size", 10).attr("letter-spacing", "0.08em")
-      .text("D3 RELIABILITY: CPU BASELINE (H1–H2)");
+      .attr("x", 18).attr("y", 28).attr("fill", "#c93218")
+      .attr("font-family", "IBM Plex Mono, monospace").attr("font-size", 11)
+      .text("Reliability: CPU baseline (H1–H2)");
 
     const rows = svg.selectAll("g.d3-row").data(D3_DATA).enter()
       .append("g").attr("class", "d3-row").attr("transform", (_, i) => `translate(0, ${56 + i * 35})`);
-    rows.append("text").attr("x", 18).attr("y", 15).attr("fill", "rgba(239,234,224,0.75)")
-      .attr("font-family", "IBM Plex Mono, monospace").attr("font-size", 10).text((d) => d.label);
+    rows.append("text").attr("x", 18).attr("y", 15).attr("fill", "rgba(239,233,222,0.75)")
+      .attr("font-family", "IBM Plex Mono, monospace").attr("font-size", 11).text((d) => d.label);
     rows.append("rect").attr("x", 122).attr("y", 4).attr("width", 302).attr("height", 15)
-      .attr("fill", "rgba(239,234,224,0.06)");
+      .attr("fill", "rgba(239,233,222,0.06)");
     d3Bars = rows.append("rect").attr("x", 122).attr("y", 4).attr("height", 15)
-      .attr("fill", (_, i) => (i < 3 ? "#e6391a" : "#efeae0"))
+      .attr("fill", (_, i) => (i < 3 ? "#c93218" : "#efe9de"))
       .attr("width", (d) => xScale(d.base) - 122);
-    d3Vals = rows.append("text").attr("x", 434).attr("y", 15).attr("fill", "#efeae0")
-      .attr("font-family", "IBM Plex Mono, monospace").attr("font-size", 10).text((d) => `${d.base}%`);
+    d3Vals = rows.append("text").attr("x", 434).attr("y", 15).attr("fill", "#efe9de")
+      .attr("font-family", "IBM Plex Mono, monospace").attr("font-size", 11).text((d) => `${d.base}%`);
   }
 
   // ------------------------------------------------------------------------
@@ -387,9 +387,9 @@ export function setupAct05HorizontalReel() {
   const PW = 160, PH = 100;
   let pixCtx = null, pixImg = null, pixU32 = null;
   const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
-  const C_SKY_A = rgba32(11, 11, 10), C_SKY_B = rgba32(26, 25, 23);
-  const C_BLDG = rgba32(17, 17, 16), C_PAPER = rgba32(239, 234, 224), C_SIG = rgba32(230, 57, 26);
-  const WATER_PAL = [rgba32(14, 14, 13), rgba32(30, 29, 27), rgba32(69, 66, 60), rgba32(143, 137, 125), C_PAPER, C_SIG];
+  const C_SKY_A = rgba32(18, 17, 15), C_SKY_B = rgba32(34, 32, 29);
+  const C_BLDG = rgba32(22, 21, 19), C_PAPER = rgba32(239, 233, 222), C_SIG = rgba32(201, 50, 24);
+  const WATER_PAL = [rgba32(18, 17, 15), rgba32(34, 32, 29), rgba32(72, 68, 62), rgba32(143, 137, 125), C_PAPER, C_SIG];
 
   function drawPixelFast(p, time) {
     if (!pixCtx || !pixU32) return;
@@ -483,7 +483,7 @@ export function setupAct05HorizontalReel() {
     if (maskOff === lastScanOff) return;
     lastScanOff = maskOff;
     scanCtx.drawImage(scanPlate, 0, 0);
-    scanCtx.fillStyle = "#090908";
+    scanCtx.fillStyle = "#12110f";
     for (let x = -SCAN_PERIOD + maskOff; x < 480 + SCAN_PERIOD; x += SCAN_PERIOD) {
       scanCtx.fillRect(x, 0, SCAN_PERIOD - SCAN_SLIT, 300);
     }
@@ -499,7 +499,7 @@ export function setupAct05HorizontalReel() {
   function drawAsciiFast(p, time) {
     if (!asciiCtx || time - lastAsciiTs < 0.042) return;
     lastAsciiTs = time;
-    asciiCtx.fillStyle = "#080807";
+    asciiCtx.fillStyle = "#12110f";
     asciiCtx.fillRect(0, 0, 480, 300);
     aBuf.fill(" ");
     aZ.fill(0);
@@ -526,14 +526,14 @@ export function setupAct05HorizontalReel() {
       }
     }
     const rowH = 300 / A_ROWS;
-    asciiCtx.fillStyle = "#efeae0";
+    asciiCtx.fillStyle = "#efe9de";
     for (let r = 0; r < A_ROWS; r++) {
       let line = "";
       const base = r * A_COLS;
       for (let c = 0; c < A_COLS; c++) line += aBuf[base + c];
       if (line.trim().length) asciiCtx.fillText(line, 18, r * rowH + 6);
     }
-    asciiCtx.fillStyle = "#e6391a";
+    asciiCtx.fillStyle = "#c93218";
     for (let r = 0; r < A_ROWS; r++) {
       const base = r * A_COLS;
       let hasHot = false, hotLine = "";
@@ -584,7 +584,7 @@ export function setupAct05HorizontalReel() {
         scanPlate = document.createElement("canvas");
         scanPlate.width = 480; scanPlate.height = 300;
         const pCtx = scanPlate.getContext("2d");
-        pCtx.fillStyle = "#efeae0";
+        pCtx.fillStyle = "#efe9de";
         pCtx.fillRect(0, 0, 480, 300);
         for (let f = 0; f < SCAN_FRAMES; f++) {
           pCtx.save();
@@ -593,9 +593,9 @@ export function setupAct05HorizontalReel() {
           pCtx.clip();
           pCtx.translate(240, 150);
           pCtx.rotate((f / SCAN_FRAMES) * (Math.PI / 3));
-          pCtx.fillStyle = "#090908";
+          pCtx.fillStyle = "#171614";
           for (let s = 0; s < 6; s++) { pCtx.rotate(Math.PI / 3); pCtx.fillRect(-10, -96, 20, 192); }
-          pCtx.fillStyle = "#e6391a";
+          pCtx.fillStyle = "#c93218";
           pCtx.beginPath(); pCtx.arc(0, 0, 28 + (f % 2) * 8, 0, Math.PI * 2); pCtx.fill();
           pCtx.restore();
         }
@@ -629,7 +629,7 @@ export function setupAct05HorizontalReel() {
       const idx = Math.min(7, Math.max(1, Math.round(1 + p * 6)));
       if (idx !== lastReelIdx) {
         lastReelIdx = idx;
-        if (elReelIdx) elReelIdx.textContent = `0${idx} / 07`;
+        if (elReelIdx) elReelIdx.textContent = `${idx} / 7`;
         for (let di = 0; di < reelDots.length; di++) {
           reelDots[di].classList.toggle("is-active", di === idx - 1);
         }
@@ -651,7 +651,7 @@ export function setupAct05HorizontalReel() {
           lottieAnim.goToAndStop(frame, true);
           if (lottieBadge && Math.abs(frame - lastBadgeFrame) >= 2) {
             lastBadgeFrame = frame;
-            lottieBadge.textContent = `FRAME ${String(frame).padStart(3, "0")} / 120`;
+            lottieBadge.textContent = `${frame} / 120`;
           }
         }
       }
@@ -666,7 +666,7 @@ export function setupAct05HorizontalReel() {
           lastD3Mix = mix;
           d3Bars.attr("width", (d) => xScale(d.base + (d.studio - d.base) * mix) - 122);
           d3Vals.text((d) => `${Math.round(d.base + (d.studio - d.base) * mix)}%`);
-          const label = mix < 0.35 ? "D3 RELIABILITY: CPU BASELINE (H1–H2)" : mix < 0.8 ? "D3 MORPHING -> WORKSTATION UPGRADE" : "D3 RELIABILITY: FULL STUDIO (H3–H5)";
+          const label = mix < 0.35 ? "Reliability: CPU baseline (H1–H2)" : mix < 0.8 ? "Morphing to workstation" : "Reliability: Full studio (H3–H5)";
           if (label !== lastD3Label && d3ModeText) {
             lastD3Label = label;
             d3ModeText.text(label);

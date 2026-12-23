@@ -1,6 +1,7 @@
 /* ==========================================================================
-   ACT 00 — THREE.JS WEBGL2 PBR OBSIDIAN-CHROME SCULPTURE + PRECISION ORBIT RINGS
-   Clean Swiss Cinema Composition: Zero cluttered flying bars over typography.
+   ACT 00 — HERO: MATTE MACHINED 3D KINETIC OPTICAL GIMBAL INSTRUMENT
+   Unslop Pass 8: Replaces glossy chrome blob + additive glow with a real
+   anodized graphite & brushed bone-aluminum calibration instrument.
    ========================================================================== */
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -18,133 +19,139 @@ export function setupAct00Hero() {
     canvas,
     useThree: true,
     init(s) {
-      const renderer = createSafeWebGLRenderer(canvas, { maxDpr: 1.75, exposure: 1.2 });
+      const renderer = createSafeWebGLRenderer(canvas, { maxDpr: 1.75, exposure: 1.05 });
       if (!renderer) {
-        if (badge) badge.textContent = "CANVAS 2D FALLBACK";
+        if (badge) badge.textContent = "Canvas fallback";
         return;
       }
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x080807);
-      scene.fog = new THREE.FogExp2(0x080807, 0.055);
+      scene.background = new THREE.Color(0x161513);
 
-      const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 60);
-      camera.position.set(-0.6, 0.12, 6.6);
+      const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 60);
+      camera.position.set(-0.6, 0.18, 7.2);
 
-      // Studio PBR Environment Reflections via PMREM RoomEnvironment
+      // Soft matte studio reflections
       const pmrem = new THREE.PMREMGenerator(renderer);
-      const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-      scene.environment = envTex;
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.08).texture;
 
-      // Three-Point Editorial Cinema Lighting
-      const keyLight = new THREE.DirectionalLight(0xefeae0, 3.0);
-      keyLight.position.set(5, 6, 4);
+      // Neutral softbox 3-point lighting (no colored glow lights)
+      const keyLight = new THREE.DirectionalLight(0xf7f4ee, 2.4);
+      keyLight.position.set(4.5, 5.5, 5.0);
       scene.add(keyLight);
 
-      const rimLight = new THREE.PointLight(0xe6391a, 24, 18, 1.5);
-      rimLight.position.set(-3.2, -1.6, 2.0);
+      const fillLight = new THREE.DirectionalLight(0xdad3c6, 0.9);
+      fillLight.position.set(-5.0, -2.0, 3.0);
+      scene.add(fillLight);
+
+      const rimLight = new THREE.DirectionalLight(0xefe9de, 1.3);
+      rimLight.position.set(-2.5, 4.0, -5.0);
       scene.add(rimLight);
 
-      const topFill = new THREE.PointLight(0xefeae0, 9, 20, 1.5);
-      topFill.position.set(2.5, 4.5, -3.5);
-      scene.add(topFill);
+      // Matte Industrial Materials (Braun / Leica inspired)
+      const matGraphite = new THREE.MeshStandardMaterial({
+        color: 0x262421,
+        metalness: 0.32,
+        roughness: 0.62
+      });
+      const matCarbon = new THREE.MeshStandardMaterial({
+        color: 0x1a1816,
+        metalness: 0.25,
+        roughness: 0.72
+      });
+      const matAluminum = new THREE.MeshStandardMaterial({
+        color: 0xd8d1c4,
+        metalness: 0.42,
+        roughness: 0.46
+      });
+      const matEmber = new THREE.MeshStandardMaterial({
+        color: 0xc93218,
+        metalness: 0.15,
+        roughness: 0.42
+      });
 
-      // Root Sculpture Rig — positioned cleanly on right-center away from left typography
+      // Root Instrument Rig positioned cleanly on right half
       const rig = new THREE.Group();
-      rig.position.set(1.1, 0.04, -0.35);
+      rig.position.set(1.35, 0.04, 0);
       scene.add(rig);
 
-      // 1. Sculpted Iridescent Obsidian-Chrome Torus Knot (PBR Physical)
-      const knotGeo = new THREE.TorusKnotGeometry(1.12, 0.32, 200, 36, 2, 3);
-      const knotMat = new THREE.MeshPhysicalMaterial({
-        color: 0x151513,
-        metalness: 0.94,
-        roughness: 0.14,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.08,
-        iridescence: 0.68,
-        iridescenceIOR: 1.45,
-        envMapIntensity: 1.75
-      });
-      const knot = new THREE.Mesh(knotGeo, knotMat);
-      rig.add(knot);
+      // 1. Outer Anodized Graphite Gimbal Ring + 24 Calibration Degree Ticks
+      const outerGimbal = new THREE.Group();
+      const outerRing = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.085, 24, 96), matGraphite);
+      outerGimbal.add(outerRing);
 
-      // 2. Subtle Custom GLSL Fresnel Vermilion Halo (restrained editorial glow)
-      const haloMat = new THREE.ShaderMaterial({
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        uniforms: {
-          uTime: { value: 0 },
-          uScroll: { value: 0 }
-        },
-        vertexShader: `
-          uniform float uTime;
-          uniform float uScroll;
-          varying vec3 vNormal;
-          varying vec3 vViewPos;
-          void main() {
-            vec3 pos = position;
-            float wave = sin(pos.y * 3.5 + uTime * 1.8 + uScroll * 5.0) * (0.025 + uScroll * 0.06);
-            pos += normal * wave;
-            vec4 mv = modelViewMatrix * vec4(pos, 1.0);
-            vNormal = normalize(normalMatrix * normal);
-            vViewPos = -mv.xyz;
-            gl_Position = projectionMatrix * mv;
-          }
-        `,
-        fragmentShader: `
-          varying vec3 vNormal;
-          varying vec3 vViewPos;
-          void main() {
-            float fresnel = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPos))), 3.4);
-            vec3 col = mix(vec3(0.94, 0.92, 0.88), vec3(0.90, 0.22, 0.10), fresnel);
-            gl_FragColor = vec4(col, fresnel * 0.34);
-          }
-        `
-      });
-      const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(1.72, 3), haloMat);
-      rig.add(shell);
-
-      // 3. Two Ultra-Thin Precision Orbital Rings (replaces messy flying sticks!)
-      const ringA = new THREE.Mesh(
-        new THREE.TorusGeometry(2.08, 0.008, 10, 128),
-        new THREE.MeshStandardMaterial({ color: 0xe6391a, emissive: 0x3b0c04, roughness: 0.25, metalness: 0.6 })
-      );
-      ringA.rotation.set(Math.PI * 0.36, Math.PI * 0.12, 0);
-      rig.add(ringA);
-
-      const ringB = new THREE.Mesh(
-        new THREE.TorusGeometry(2.42, 0.006, 10, 128),
-        new THREE.MeshStandardMaterial({ color: 0xefeae0, roughness: 0.35, metalness: 0.85, transparent: true, opacity: 0.45 })
-      );
-      ringB.rotation.set(-Math.PI * 0.28, -Math.PI * 0.22, Math.PI * 0.15);
-      rig.add(ringB);
-
-      // Single small vermilion orbital satellite bead tracking Ring A
-      const bead = new THREE.Mesh(
-        new THREE.SphereGeometry(0.055, 16, 16),
-        new THREE.MeshStandardMaterial({ color: 0xe6391a, emissive: 0x6e1808, roughness: 0.2, metalness: 0.5 })
-      );
-      ringA.add(bead);
-
-      // 4. Restrained Deep-Background Architectural Dust Field (tiny, far behind text)
-      const dustCount = 120;
-      const dustPos = new Float32Array(dustCount * 3);
-      for (let i = 0; i < dustCount; i++) {
-        dustPos[i * 3] = (Math.random() - 0.5) * 14;
-        dustPos[i * 3 + 1] = (Math.random() - 0.5) * 8;
-        dustPos[i * 3 + 2] = -3.2 - Math.random() * 5.0; // Strictly behind sculpture
+      const tickGeo = new THREE.BoxGeometry(0.028, 0.14, 0.04);
+      const ticks = new THREE.InstancedMesh(tickGeo, matAluminum, 24);
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2;
+        dummy.position.set(Math.cos(a) * 1.92, Math.sin(a) * 1.92, 0.06);
+        dummy.rotation.set(0, 0, a - Math.PI * 0.5);
+        dummy.scale.set(1, i % 6 === 0 ? 1.55 : 0.85, 1);
+        dummy.updateMatrix();
+        ticks.setMatrixAt(i, dummy.matrix);
       }
-      const dustGeo = new THREE.BufferGeometry();
-      dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
-      const dust = new THREE.Points(
-        dustGeo,
-        new THREE.PointsMaterial({ color: 0xefeae0, size: 0.028, transparent: true, opacity: 0.28 })
-      );
-      scene.add(dust);
+      ticks.instanceMatrix.needsUpdate = true;
+      outerGimbal.add(ticks);
 
-      s.user = { renderer, scene, camera, rig, knot, shell, haloMat, ringA, ringB, bead, dust };
+      // Single calibrated ember-vermilion index pin on outer ring
+      const indexPin = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.24, 0.11), matEmber);
+      indexPin.position.set(0, 2.05, 0.04);
+      outerGimbal.add(indexPin);
+      rig.add(outerGimbal);
+
+      // 2. Inner Brushed Bone-Aluminum Gimbal Ring (orthogonal pivot)
+      const innerGimbal = new THREE.Group();
+      const innerRing = new THREE.Mesh(new THREE.TorusGeometry(1.52, 0.065, 20, 84), matAluminum);
+      innerGimbal.add(innerRing);
+
+      // Two machined pivot trunnions connecting outer -> inner gimbal
+      const pinL = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.52, 16), matAluminum);
+      pinL.rotation.z = Math.PI * 0.5;
+      pinL.position.set(-1.78, 0, 0);
+      const pinR = pinL.clone();
+      pinR.position.set(1.78, 0, 0);
+      outerGimbal.add(pinL, pinR);
+      outerGimbal.add(innerGimbal);
+
+      // 3. Central Optical Aperture Barrel + 8 Physical Mechanical Iris Blades
+      const barrel = new THREE.Group();
+      const housing = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.08, 0.44, 48, 1, true), matGraphite);
+      housing.rotation.x = Math.PI * 0.5;
+      barrel.add(housing);
+
+      const frontBezel = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.045, 18, 64), matCarbon);
+      frontBezel.position.z = 0.22;
+      barrel.add(frontBezel);
+
+      const emberRing = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.018, 14, 64), matEmber);
+      emberRing.position.z = 0.23;
+      barrel.add(emberRing);
+
+      // 8 physical shutter iris leaves that open & close cleanly as you scroll!
+      const blades = [];
+      const bladeGeo = new THREE.BoxGeometry(0.62, 0.34, 0.022);
+      for (let i = 0; i < 8; i++) {
+        const pivot = new THREE.Group();
+        const a = (i / 8) * Math.PI * 2;
+        pivot.position.set(Math.cos(a) * 0.72, Math.sin(a) * 0.72, 0.06 + (i % 2) * 0.025);
+        pivot.rotation.z = a;
+        const leaf = new THREE.Mesh(bladeGeo, i % 2 === 0 ? matCarbon : matGraphite);
+        leaf.position.set(-0.22, 0.14, 0);
+        pivot.add(leaf);
+        barrel.add(pivot);
+        blades.push({ pivot, baseA: a });
+      }
+
+      // Matte recessed optical center plate
+      const coreDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.14, 32), matCarbon);
+      coreDisc.rotation.x = Math.PI * 0.5;
+      coreDisc.position.z = -0.06;
+      barrel.add(coreDisc);
+
+      innerGimbal.add(barrel);
+
+      s.user = { renderer, scene, camera, rig, outerGimbal, innerGimbal, barrel, blades, aspect: 1.6 };
     },
     resize(s) {
       if (!s.user.renderer) return;
@@ -154,43 +161,39 @@ export function setupAct00Hero() {
       s.user.camera.aspect = aspect;
       s.user.camera.updateProjectionMatrix();
       if (aspect < 0.85) {
-        s.user.rig.position.set(0, 0.22, -0.4);
+        s.user.rig.position.set(0, 0.35, -0.4);
       } else {
-        s.user.rig.position.set(s.width > 900 ? 1.05 : 0.35, 0.04, -0.35);
+        s.user.rig.position.set(s.width > 1040 ? 1.42 : 0.75, 0.02, 0);
       }
     },
     render(s, st) {
       if (!s.user.renderer) return;
-      const { renderer, scene, camera, rig, knot, shell, haloMat, ringA, ringB, bead, dust } = s.user;
+      const { renderer, scene, camera, rig, outerGimbal, innerGimbal, barrel, blades } = s.user;
       const p = s.progress;
       const t = st.time;
       const isPortrait = (s.user.aspect || 1.6) < 0.85;
 
-      haloMat.uniforms.uTime.value = t;
-      haloMat.uniforms.uScroll.value = p;
+      // Calm, deliberate camera dolly on scroll
+      camera.position.z = lerp(isPortrait ? 8.6 : 7.0, isPortrait ? 5.6 : 4.5, p);
+      camera.position.x = lerp(isPortrait ? 0 : -0.45, 0, p) + (st.smoothPX - 0.5) * (isPortrait ? 0.22 : 0.48);
+      camera.position.y = (0.5 - st.smoothPY) * 0.35 + p * 0.18;
+      camera.lookAt(rig.position.x * (1 - p * 0.45), rig.position.y, 0);
 
-      const zStart = isPortrait ? 8.3 : 6.6;
-      const zEnd = isPortrait ? 4.9 : 3.6;
-      camera.position.z = lerp(zStart, zEnd, p);
-      camera.position.x = lerp(isPortrait ? 0 : (s.width > 900 ? -0.55 : -0.15), isPortrait ? 0 : 0.25, p) + (st.smoothPX - 0.5) * (isPortrait ? 0.35 : 0.65);
-      camera.position.y = (0.5 - st.smoothPY) * 0.45 + p * 0.25;
-      camera.lookAt(rig.position.x * (1 - p * 0.55), rig.position.y, -0.35);
+      // Precision multi-axis gimbal calibration motion
+      const velNudge = clamp(st.smoothVel * 0.02, -0.45, 0.45);
+      outerGimbal.rotation.y = -0.35 + t * 0.12 + p * 1.9 + velNudge;
+      outerGimbal.rotation.x = 0.22 + Math.sin(t * 0.2) * 0.06 + p * 0.45;
 
-      const velBoost = clamp(st.smoothVel * 0.035, -1.0, 1.0);
-      knot.rotation.x = t * 0.24 + p * 2.6;
-      knot.rotation.y = t * 0.36 + p * 3.8 + velBoost;
-      shell.rotation.y = -t * 0.18 - p * 1.8;
-      shell.scale.setScalar(1 + p * 0.22);
+      innerGimbal.rotation.x = 0.38 + p * 2.4 + Math.cos(t * 0.28) * 0.08;
+      innerGimbal.rotation.z = -t * 0.09 - p * 1.2;
 
-      ringA.rotation.z = t * 0.25 + p * 2.2;
-      ringA.rotation.x = Math.PI * 0.36 + p * 0.55;
-      const bAng = t * 0.85 + p * 4.5;
-      bead.position.set(Math.cos(bAng) * 2.08, Math.sin(bAng) * 2.08, 0);
+      barrel.rotation.z = p * Math.PI * 1.25;
 
-      ringB.rotation.z = -t * 0.16 - p * 1.6;
-      ringB.rotation.y = -Math.PI * 0.22 + p * 0.8;
-
-      dust.rotation.y = t * 0.02 + p * 0.15;
+      // Mechanical shutter iris opens smoothly as you scroll through Hero!
+      const irisAngle = lerp(0.18, 0.82, Math.sin(p * Math.PI * 0.85 + 0.15));
+      for (let i = 0; i < blades.length; i++) {
+        blades[i].pivot.rotation.z = blades[i].baseA + irisAngle;
+      }
 
       renderer.render(scene, camera);
     }

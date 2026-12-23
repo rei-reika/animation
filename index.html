@@ -3,77 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KINETIC.INDEX v2 — Full-Stack Motion Engineering Portfolio</title>
-  <meta name="description" content="Studio-grade scroll-choreographed creative frontend portfolio powered by Three.js WebGL2 PBR/GLSL, GSAP ScrollTrigger, Lenis, Matter.js, D3.js, Lottie-Web, Tone.js, and 3D Simplex Noise." />
+  <title>Kinetic Index — Motion Engineering &amp; 171-Type Animation Reference</title>
+  <meta name="description" content="Scroll-driven motion engineering portfolio and technical reference covering 14 animation disciplines and 171 production systems with hardware profiles and CLI pipelines." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
 </head>
 <body>
-  <!-- Custom Tactile Reticle Cursor -->
+  <!-- Subtle Reticle Cursor (Desktop Pointer Only) -->
   <div class="reticle" id="reticle" aria-hidden="true">
     <div class="reticle__ring"></div>
     <div class="reticle__dot"></div>
     <span class="reticle__label" id="reticle-label"></span>
   </div>
 
-  <!-- Fixed Editorial HUD Header -->
+  <!-- Fixed Quiet Navigation Bar -->
   <header class="hud-top" id="hud-top">
     <div class="hud-top__left">
-      <a href="#act-00" class="brand-mark" data-cursor="TOP">
-        <span class="brand-mark__dot"></span>
-        <span class="brand-mark__name">KINETIC.INDEX</span>
-        <span class="brand-mark__ver">/ STUDIO v2</span>
+      <a href="#act-00" class="brand-mark" data-cursor="Top">
+        <span class="brand-mark__dot" aria-hidden="true"></span>
+        <span class="brand-mark__name">Kinetic Index</span>
       </a>
     </div>
 
-    <nav class="hud-nav" aria-label="Showreel Chapters">
-      <a href="#act-01" class="hud-nav__item" data-act="act-01" data-cursor="3D TYPE"><span>01</span>THREE.TYPE</a>
-      <a href="#act-02" class="hud-nav__item" data-act="act-02" data-cursor="D3+DFT"><span>02</span>FOURIER+D3</a>
-      <a href="#act-03" class="hud-nav__item" data-act="act-03" data-cursor="MATTER"><span>03</span>PHYSICS</a>
-      <a href="#act-04" class="hud-nav__item" data-act="act-04" data-cursor="TONE.JS"><span>04</span>AUDIO 3D</a>
-      <a href="#act-05" class="hud-nav__item" data-act="act-05" data-cursor="REEL ×7"><span>05</span>REEL ×7</a>
-      <a href="#act-06" class="hud-nav__item" data-act="act-06" data-cursor="GPU 3D"><span>06</span>SIMPLEX 3D</a>
-      <a href="#act-07" class="hud-nav__item" data-act="act-07" data-cursor="INDEX"><span>07</span>171 LEDGER</a>
+    <nav class="hud-nav" aria-label="Showreel chapters">
+      <a href="#act-01" class="hud-nav__item" data-act="act-01"><span>01</span>Type 3D</a>
+      <a href="#act-02" class="hud-nav__item" data-act="act-02"><span>02</span>Fourier</a>
+      <a href="#act-03" class="hud-nav__item" data-act="act-03"><span>03</span>Physics</a>
+      <a href="#act-04" class="hud-nav__item" data-act="act-04"><span>04</span>Audio 3D</a>
+      <a href="#act-05" class="hud-nav__item" data-act="act-05"><span>05</span>Showreel</a>
+      <a href="#act-06" class="hud-nav__item" data-act="act-06"><span>06</span>Simplex</a>
+      <a href="#act-07" class="hud-nav__item" data-act="act-07"><span>07</span>171 Index</a>
     </nav>
 
     <div class="hud-top__right">
-      <div class="telemetry-pill" title="SMPTE Timecode">
-        <span class="telemetry-pill__k">TC</span>
+      <div class="telemetry-pill" title="SMPTE timecode">
         <span class="telemetry-pill__v" id="hud-tc">00:00:00:00</span>
       </div>
-      <div class="telemetry-pill telemetry-pill--hide-sm" title="Real-Time FPS">
-        <span class="telemetry-pill__k">FPS</span>
-        <span class="telemetry-pill__v" id="hud-fps">60</span>
+      <div class="telemetry-pill telemetry-pill--hide-sm" title="Live frame rate">
+        <span class="telemetry-pill__v" id="hud-fps">60 fps</span>
       </div>
       <button type="button" class="hud-menu-btn" id="hud-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open chapters menu">
-        <span class="hud-menu-btn__label">INDEX</span>
-        <span class="hud-menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+        <span>Chapters</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 5.5h11M2.5 10.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
       </button>
     </div>
   </header>
 
-  <!-- Mobile / Tablet Editorial Chapter Drawer -->
+  <!-- Mobile / Tablet Chapter Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch>
     <div class="mobile-drawer__inner" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch>
       <div class="mobile-drawer__head">
-        <span>CHAPTER DIRECTORY / 00–08</span>
-        <button type="button" class="mobile-drawer__close" id="mobile-drawer-close">CLOSE &times;</button>
+        <span>Chapters</span>
+        <button type="button" class="mobile-drawer__close" id="mobile-drawer-close" aria-label="Close chapters menu">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>Close</span>
+        </button>
       </div>
-      <nav class="mobile-drawer__nav" aria-label="Mobile Showreel Chapters">
-        <a href="#act-00" class="mobile-drawer__link" data-act="act-00"><span>00</span><strong>Hero · WebGL2 PBR Sculpture</strong><em>THREE.JS</em></a>
-        <a href="#act-01" class="mobile-drawer__link" data-act="act-01"><span>01</span><strong>Spatial 3D Kinetic Type</strong><em>3D + GSAP</em></a>
-        <a href="#act-02" class="mobile-drawer__link" data-act="act-02"><span>02</span><strong>Fourier Epicycles &amp; Voronoi</strong><em>D3.JS + DFT</em></a>
-        <a href="#act-03" class="mobile-drawer__link" data-act="act-03"><span>03</span><strong>Rigid Body &amp; 2-Bone IK</strong><em>MATTER.JS</em></a>
-        <a href="#act-04" class="mobile-drawer__link" data-act="act-04"><span>04</span><strong>Signal, Cymatics &amp; 3D GLSL</strong><em>TONE.JS</em></a>
-        <a href="#act-05" class="mobile-drawer__link" data-act="act-05"><span>05</span><strong>Horizontal Showreel &times;7</strong><em>LOTTIE · D3</em></a>
-        <a href="#act-06" class="mobile-drawer__link" data-act="act-06"><span>06</span><strong>3D Simplex Curl to Lattice</strong><em>GPU POINTS</em></a>
-        <a href="#act-07" class="mobile-drawer__link" data-act="act-07"><span>07</span><strong>Complete 171-Type Ledger</strong><em>H1–H5 SPEC</em></a>
+      <nav class="mobile-drawer__nav" aria-label="Mobile chapters">
+        <a href="#act-00" class="mobile-drawer__link" data-act="act-00"><span>00</span><strong>Optical gimbal instrument</strong><em>Three.js</em></a>
+        <a href="#act-01" class="mobile-drawer__link" data-act="act-01"><span>01</span><strong>Spatial 3D kinetic typography</strong><em>Three.js · GSAP</em></a>
+        <a href="#act-02" class="mobile-drawer__link" data-act="act-02"><span>02</span><strong>Fourier epicycles and Voronoi</strong><em>D3.js · DFT</em></a>
+        <a href="#act-03" class="mobile-drawer__link" data-act="act-03"><span>03</span><strong>Rigid-body physics and 2-bone IK</strong><em>Matter.js</em></a>
+        <a href="#act-04" class="mobile-drawer__link" data-act="act-04"><span>04</span><strong>Oscilloscope, cymatics and 3D terrain</strong><em>Tone.js · GLSL</em></a>
+        <a href="#act-05" class="mobile-drawer__link" data-act="act-05"><span>05</span><strong>Seven-engine horizontal showreel</strong><em>Lottie · D3</em></a>
+        <a href="#act-06" class="mobile-drawer__link" data-act="act-06"><span>06</span><strong>3D Simplex flow to lattice</strong><em>WebGL points</em></a>
+        <a href="#act-07" class="mobile-drawer__link" data-act="act-07"><span>07</span><strong>Complete 171-type motion ledger</strong><em>H1–H5 specs</em></a>
       </nav>
       <div class="mobile-drawer__foot">
-        <span>KINETIC.INDEX STUDIO v2</span>
-        <span>60 FPS MOBILE READY</span>
+        <span>Kinetic Index</span>
+        <span>14 disciplines · 171 systems</span>
       </div>
     </div>
   </div>
@@ -83,127 +87,111 @@
     <div class="scrub-rail__track">
       <div class="scrub-rail__fill" id="scrub-fill"></div>
     </div>
-    <div class="scrub-rail__readout" id="scrub-pct">000%</div>
+    <div class="scrub-rail__readout" id="scrub-pct">0%</div>
   </aside>
 
   <main id="main-content">
     <!-- ===================================================================
-         ACT 00 — HERO: THREE.JS WEBGL2 PBR CHROME SCULPTURE + INSTANCED MONOLITHS
+         ACT 00 — HERO: MATTE MACHINED 3D KINETIC OPTICAL INSTRUMENT
          =================================================================== -->
     <section class="act act--hero" id="act-00" data-theme="dark">
       <div class="hero-sticky">
-        <canvas id="canvas-hero" class="stage-canvas" aria-label="Three.js WebGL2 PBR Chrome-Obsidian Sculpture and Instanced Monoliths"></canvas>
-        <div class="film-grain" aria-hidden="true"></div>
+        <canvas id="canvas-hero" class="stage-canvas" aria-label="Three.js matte anodized kinetic optical gimbal instrument"></canvas>
 
         <div class="hero-grid">
           <div class="hero-meta-row">
             <div class="eyebrow">
-              <span class="eyebrow__num">ACT 00</span>
-              <span class="eyebrow__sep">—</span>
-              <span class="hide-xs">THREE.JS PBR · GSAP · LENIS · MATTER.JS · D3 · LOTTIE · TONE.JS</span>
-              <span class="show-xs">MOTION ENGINEERING STUDIO</span>
+              <span class="eyebrow__num">00</span>
+              <span>Motion engineering portfolio and reference</span>
             </div>
             <div class="eyebrow eyebrow--right">
-              <span id="hero-engine-badge">WEBGL2 PBR + GLSL</span>
-              <span class="eyebrow__sep hide-xs">/</span>
-              <span id="hero-vel-readout" class="hide-xs">VEL +00.0</span>
+              <span id="hero-engine-badge">WebGL2 matte PBR</span>
+              <span class="eyebrow__sep hide-xs">·</span>
+              <span id="hero-vel-readout" class="hide-xs">0.0 px/f</span>
             </div>
           </div>
 
           <div class="hero-headline-wrap">
             <h1 class="hero-title" id="hero-title">
-              <span class="hero-title__line"><span>REAL-TIME</span></span>
-              <span class="hero-title__line hero-title__line--indent">
-                <em class="serif-italic">studio</em> <span>CINEMA</span>
-              </span>
-              <span class="hero-title__line"><span>IN THE BROWSER.</span></span>
+              <span class="hero-title__line"><span>Scroll-driven motion,</span></span>
+              <span class="hero-title__line"><span>engineered in code</span></span>
             </h1>
+            <p class="hero-lead">
+              Seven live browser engines and a 171-type technical archive covering WebGL, physics,
+              audio DSP, data visualization, and CLI studio pipelines. Every frame on this page is computed live.
+            </p>
+            <div class="hero-actions">
+              <a href="#act-01" class="btn-primary">
+                <span>Start showreel</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 3v10m0 0l-3.5-3.5M8 13l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a href="#act-07" class="btn-link">Browse 171-type ledger</a>
+            </div>
           </div>
 
           <div class="hero-footer-row">
-            <p class="hero-lead">
-              Unrestricted creative engineering portfolio powered by <strong>Three.js WebGL2 PBR &amp; custom GLSL shaders</strong>,
-              <strong>GSAP ScrollTrigger</strong>, <strong>Lenis</strong> inertial momentum, <strong>Matter.js</strong> rigid-body physics,
-              <strong>Tone.js</strong> live polyphonic synthesis, <strong>D3.js</strong> Delaunay/data engines,
-              <strong>Lottie-Web</strong> scroll-scrubbed vectors, and <strong>3D Simplex Noise</strong>—covering all
-              <strong>14 disciplines &amp; 171 animation systems</strong>.
-            </p>
-
-            <a href="#act-01" class="hero-cue" data-cursor="START">
-              <div class="hero-cue__meta">
-                <span>SCROLL TO SCRUB</span>
-                <span class="hero-cue__sub">8 LIVE LIBRARIES · 60 FPS</span>
-              </div>
-              <div class="hero-cue__arrow" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
-                  <path d="M14 4V24M14 24L6 16M14 24L22 16" stroke="currentColor" stroke-width="1.6"/>
-                </svg>
-              </div>
-            </a>
+            <div class="hero-spec-list">
+              <div><span>Disciplines</span><strong>14</strong></div>
+              <div><span>Documented types</span><strong>171</strong></div>
+              <div><span>Live engines</span><strong>12</strong></div>
+              <div><span>Hardware tiers</span><strong>H1–H5</strong></div>
+            </div>
+            <span class="hero-hint">Scroll to scrub timeline</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Velocity-Coupled Stack Marquee -->
-    <div class="ticker-band" aria-hidden="true">
-      <div class="ticker-track" id="ticker-track">
-        <span>THREE.JS WEBGL2 PBR + GLSL</span><i>/</i>
-        <span>GSAP 3 + SCROLLTRIGGER</span><i>/</i>
-        <span>LENIS INERTIAL SCROLL</span><i>/</i>
-        <span>MATTER.JS RIGID BODY PHYSICS</span><i>/</i>
-        <span>TONE.JS POLYPHONIC SYNTH + FFT</span><i>/</i>
-        <span>D3.JS DELAUNAY + BAR RACE</span><i>/</i>
-        <span>LOTTIE-WEB SCRUBBED VECTOR</span><i>/</i>
-        <span>3D SIMPLEX CURL PARTICLES</span><i>/</i>
-        <span>THREE.JS WEBGL2 PBR + GLSL</span><i>/</i>
-        <span>GSAP 3 + SCROLLTRIGGER</span><i>/</i>
-        <span>LENIS INERTIAL SCROLL</span><i>/</i>
-        <span>MATTER.JS RIGID BODY PHYSICS</span><i>/</i>
-        <span>TONE.JS POLYPHONIC SYNTH + FFT</span><i>/</i>
-        <span>D3.JS DELAUNAY + BAR RACE</span><i>/</i>
-        <span>LOTTIE-WEB SCRUBBED VECTOR</span><i>/</i>
-        <span>3D SIMPLEX CURL PARTICLES</span><i>/</i>
+    <!-- Calm Discipline Strip -->
+    <div class="discipline-strip" aria-hidden="true">
+      <div class="discipline-strip__inner">
+        <span>Three.js WebGL2</span>
+        <span>GSAP ScrollTrigger</span>
+        <span>Lenis scroll</span>
+        <span>Matter.js physics</span>
+        <span>Tone.js DSP</span>
+        <span>D3.js Delaunay</span>
+        <span>Lottie-Web</span>
+        <span>3D Simplex noise</span>
       </div>
     </div>
 
     <!-- ===================================================================
-         ACT 01 — THREE.JS SPATIAL 3D KINETIC TYPOGRAPHY + GSAP SCROLLTRIGGER
+         ACT 01 — THREE.JS SPATIAL 3D KINETIC TYPOGRAPHY
          =================================================================== -->
     <section class="act act--tall" id="act-01" data-theme="dark">
       <div class="act-sticky">
-        <canvas id="canvas-type3d" class="stage-canvas" aria-label="Three.js Spatial 3D Kinetic Typography and Pinwheel Monolith"></canvas>
+        <canvas id="canvas-type3d" class="stage-canvas" aria-label="Three.js spatial 3D kinetic typography and pinwheel"></canvas>
 
         <div class="stage-overlay stage-overlay--corners">
           <div class="corner corner--tl">
             <div class="eyebrow">
-              <span class="eyebrow__num">ACT 01</span>
-              <span class="eyebrow__sep">—</span>
-              <span>THREE.JS 3D SCENE · GSAP SCROLLTRIGGER</span>
+              <span class="eyebrow__num">01</span>
+              <span>Kinetic typography · Three.js</span>
             </div>
-            <h2 class="act-heading">Spatial 3D<br /><em class="serif-italic">Kinetic Type</em></h2>
+            <h2 class="act-heading">Spatial 3D type</h2>
           </div>
 
           <div class="corner corner--tr mono-specs">
-            <div><span>STACK</span><strong>THREE.JS + GSAP SCRUB</strong></div>
-            <div><span>GEOMETRY</span><strong>3D EXTRUDED BOX GLYPHS + SPIRAL</strong></div>
-            <div><span>PHASE</span><strong id="type3d-phase">01 / FORM MONOLITH</strong></div>
-            <div><span>TIER / HW</span><strong>S (99%) · H2–H3</strong></div>
+            <div><span>Stack</span><strong>Three.js · GSAP</strong></div>
+            <div><span>Phase</span><strong id="type3d-phase">01 Form extruded</strong></div>
+            <div><span>Reliability</span><strong>99% · H2–H3</strong></div>
           </div>
 
           <div class="corner corner--bl stage-caption">
             <p>
-              Real 3D extruded architectural letterforms (<code>FORM</code>, <code>DEPTH</code>, <code>TEMPO</code>)
-              constructed as genuine <code>THREE.Mesh</code> volumes with dynamic directional/rim lighting,
-              choreographed through a 6-DOF <code>GSAP ScrollTrigger</code> camera dolly into a 48-blade 3D pinwheel vortex.
+              Extruded 3D letterforms (Form, Depth, Tempo) move along a 6-DOF camera path before
+              opening into a 48-blade logarithmic spiral.
             </p>
           </div>
 
           <div class="corner corner--br">
             <div class="mini-progress">
-              <span class="mini-progress__label">GSAP SCRUB</span>
+              <span class="mini-progress__label">Scrub</span>
               <div class="mini-progress__bar"><i id="prog-act-01"></i></div>
-              <span class="mini-progress__num" id="pct-act-01">00%</span>
+              <span class="mini-progress__num" id="pct-act-01">0%</span>
             </div>
           </div>
         </div>
@@ -211,26 +199,23 @@
     </section>
 
     <!-- ===================================================================
-         ACT 02 — FOURIER EPICYCLES + LIVE D3.JS DELAUNAY/VORONOI (PAPER ACT)
+         ACT 02 — FOURIER EPICYCLES + D3.JS VORONOI (WARM PAPER ACT)
          =================================================================== -->
     <section class="act act--tall act--paper" id="act-02" data-theme="light">
       <div class="act-sticky">
         <div class="split-stage">
           <div class="split-stage__editorial">
-            <div class="eyebrow">
-              <span class="eyebrow__num">ACT 02</span>
-              <span class="eyebrow__sep">—</span>
-              <span>D3.JS DELAUNAY + DISCRETE FOURIER TRANSFORM</span>
+            <div class="split-stage__top">
+              <div class="eyebrow">
+                <span class="eyebrow__num">02</span>
+                <span>Mathematical motion · D3.js</span>
+              </div>
+              <h2 class="act-heading act-heading--xl">Fourier and Voronoi</h2>
+              <p class="editorial-body">
+                A live <code>d3.Delaunay</code> Voronoi mesh shifts across the plane while scroll
+                accumulates Discrete Fourier harmonics from 1 to 40, converging into a closed geometric emblem.
+              </p>
             </div>
-            <h2 class="act-heading act-heading--xl">
-              Fourier<br /><em class="serif-italic">&amp; Voronoi</em>
-            </h2>
-            <p class="editorial-body">
-              <strong>Dual mathematical engine on archival stock:</strong> real-time
-              <code>d3.Delaunay</code> computes a breathing Voronoi cellular mesh behind the complex plane,
-              while scroll scrubs Discrete Fourier Transform harmonics from <code>N = 1</code> to <code>N = 40</code>—converging
-              phasor circles into an architectural studio emblem.
-            </p>
 
             <div class="math-readout">
               <div class="math-readout__eq">
@@ -238,32 +223,32 @@
               </div>
               <div class="math-metrics">
                 <div>
-                  <span>HARMONICS (N)</span>
-                  <strong id="fourier-n">01</strong>
+                  <span>Harmonics</span>
+                  <strong id="fourier-n">1</strong>
                 </div>
                 <div>
-                  <span>VORONOI CELLS</span>
+                  <span>Voronoi cells</span>
                   <strong id="fourier-cells">48</strong>
                 </div>
                 <div>
-                  <span>CONVERGENCE</span>
-                  <strong id="fourier-conv">00%</strong>
+                  <span>Convergence</span>
+                  <strong id="fourier-conv">0%</strong>
                 </div>
               </div>
             </div>
 
             <div class="spec-strip">
-              <span>D3.JS v7 DELAUNAY</span>
-              <span>DFT PHASORS</span>
-              <span>TIER S (99%) · H1</span>
+              <span>D3.js v7 Delaunay</span>
+              <span>DFT phasors</span>
+              <span>99% reliability · H1</span>
             </div>
           </div>
 
           <div class="split-stage__viewport">
-            <canvas id="canvas-fourier" class="stage-canvas" aria-label="D3.js Voronoi Mesh and Fourier Epicycles Live Drawing"></canvas>
+            <canvas id="canvas-fourier" class="stage-canvas" aria-label="D3.js Voronoi mesh and Fourier epicycles"></canvas>
             <div class="viewport-ruler" aria-hidden="true">
-              <span>D3.DELAUNAY / RE(z)</span>
-              <span>IM(z)</span>
+              <span>Re(z)</span>
+              <span>Im(z)</span>
             </div>
           </div>
         </div>
@@ -275,42 +260,39 @@
          =================================================================== -->
     <section class="act act--tall" id="act-03" data-theme="dark">
       <div class="act-sticky">
-        <canvas id="canvas-physics" class="stage-canvas" aria-label="Matter.js Interactive Rigid Body Physics and 2-Bone IK Acrobat"></canvas>
+        <canvas id="canvas-physics" class="stage-canvas" aria-label="Matter.js rigid-body physics and 2-bone IK acrobat"></canvas>
 
         <div class="stage-overlay stage-overlay--corners">
           <div class="corner corner--tl">
             <div class="eyebrow">
-              <span class="eyebrow__num">ACT 03</span>
-              <span class="eyebrow__sep">—</span>
-              <span>MATTER.JS ENGINE · 2-BONE IK · VERLET CLOTH</span>
+              <span class="eyebrow__num">03</span>
+              <span>Physics and kinematics · Matter.js</span>
             </div>
-            <h2 class="act-heading">Rigid Body<br /><em class="serif-italic">&amp; Kinematics</em></h2>
+            <h2 class="act-heading">Rigid bodies and 2-bone IK</h2>
             <div class="interactive-bar">
-              <button type="button" class="stage-btn" id="physics-drop-btn" data-cursor="SPAWN">DROP MONOLITH +</button>
-              <button type="button" class="stage-btn stage-btn--ghost" id="physics-zero-btn" data-cursor="ZERO-G">PULSE ZERO-G</button>
+              <button type="button" class="stage-btn" id="physics-drop-btn">Drop block</button>
+              <button type="button" class="stage-btn stage-btn--ghost" id="physics-zero-btn">Zero-G pulse</button>
             </div>
           </div>
 
           <div class="corner corner--tr mono-specs">
-            <div><span>ENGINE</span><strong>MATTER.JS 0.20 + ANALYTIC IK</strong></div>
-            <div><span>GRAVITY VEC</span><strong id="phys-grav">(0.00, +1.00)g</strong></div>
-            <div><span>RIGID BODIES</span><strong id="phys-count">26 ACTIVE</strong></div>
-            <div><span>INTERACTION</span><strong>DRAG &amp; THROW BLOCKS</strong></div>
+            <div><span>Engine</span><strong>Matter.js · Analytic IK</strong></div>
+            <div><span>Gravity</span><strong id="phys-grav">(0.00, +1.00)g</strong></div>
+            <div><span>Bodies</span><strong id="phys-count">23 active</strong></div>
           </div>
 
           <div class="corner corner--bl stage-caption">
             <p>
-              <strong>Real <code>Matter.js</code> rigid-body simulation:</strong> drag and fling the Swiss typography
-              monoliths and vermilion steel spheres directly with your pointer, or scroll to tilt the world gravity
-              vector while our 2-bone IK acrobat vaults overhead with a Verlet cloth scarf.
+              Drag and throw blocks on desktop or tap the controls above. Scrolling rotates the gravity
+              vector while an analytic 2-bone IK runner vaults overhead with a Verlet cloth scarf.
             </p>
           </div>
 
           <div class="corner corner--br">
             <div class="mini-progress">
-              <span class="mini-progress__label">GRAVITY</span>
+              <span class="mini-progress__label">Gravity</span>
               <div class="mini-progress__bar"><i id="prog-act-03"></i></div>
-              <span class="mini-progress__num" id="pct-act-03">00%</span>
+              <span class="mini-progress__num" id="pct-act-03">0%</span>
             </div>
           </div>
         </div>
@@ -318,48 +300,44 @@
     </section>
 
     <!-- ===================================================================
-         ACT 04 — TONE.JS POLYPHONIC SYNTH + THREE.JS GLSL 3D AUDIO TERRAIN
+         ACT 04 — TONE.JS SYNTH + THREE.JS GLSL 3D AUDIO TERRAIN + CYMATICS
          =================================================================== -->
     <section class="act act--tall" id="act-04" data-theme="dark">
       <div class="act-sticky">
-        <canvas id="canvas-audio-3d" class="stage-canvas" aria-label="Three.js GLSL Vertex-Displaced Audio Terrain"></canvas>
-        <canvas id="canvas-audio-2d" class="stage-canvas" aria-label="CRT Lissajous and Chladni Cymatics Overlay"></canvas>
+        <canvas id="canvas-audio-3d" class="stage-canvas" aria-label="Three.js GLSL vertex-displaced audio terrain"></canvas>
+        <canvas id="canvas-audio-2d" class="stage-canvas" aria-label="CRT Lissajous and Chladni cymatics"></canvas>
 
         <div class="stage-overlay stage-overlay--corners">
           <div class="corner corner--tl">
             <div class="eyebrow">
-              <span class="eyebrow__num">ACT 04</span>
-              <span class="eyebrow__sep">—</span>
-              <span>TONE.JS SYNTH · THREE.JS GLSL SHADER · CYMATICS</span>
+              <span class="eyebrow__num">04</span>
+              <span>Audio DSP · Tone.js · GLSL</span>
             </div>
-            <h2 class="act-heading">Signal to<br /><em class="serif-italic">Resonance</em></h2>
-            <button type="button" class="audio-btn" id="audio-toggle" data-cursor="TONE.JS">
-              <span class="audio-btn__led"></span>
-              <span id="audio-toggle-text">ENABLE TONE.JS LIVE SYNTH</span>
+            <h2 class="act-heading">Signal to resonance</h2>
+            <button type="button" class="audio-btn" id="audio-toggle">
+              <span class="audio-btn__led" aria-hidden="true"></span>
+              <span id="audio-toggle-text">Enable live synth</span>
             </button>
           </div>
 
           <div class="corner corner--tr mono-specs">
-            <div><span>MODE</span><strong id="audio-mode">01 / LISSAJOUS CRT</strong></div>
-            <div><span>CHORD / FREQ</span><strong id="audio-freq">Dmin9 · 146.8 Hz</strong></div>
-            <div><span>DSP SOURCE</span><strong id="audio-src">SYNTHETIC FFT</strong></div>
-            <div><span>RENDERER</span><strong>THREE.JS GLSL + CANVAS</strong></div>
+            <div><span>Mode</span><strong id="audio-mode">01 Lissajous CRT</strong></div>
+            <div><span>Chord</span><strong id="audio-freq">Dmin9 · 146.8 Hz</strong></div>
+            <div><span>Source</span><strong id="audio-src">Synthetic FFT</strong></div>
           </div>
 
           <div class="corner corner--bl stage-caption">
             <p>
-              Powered by <strong>Tone.js</strong> (PolySynth + Studio Reverb + real-time FFT Analyser).
-              Scroll crossfades cleanly across <strong>(I)</strong> CRT Lissajous Oscilloscope,
-              <strong>(II)</strong> 2,200-grain Chladni Plate Cymatics, and
-              <strong>(III)</strong> a real <strong>Three.js GLSL vertex-displaced 3D spectral mountain terrain</strong>.
+              Scroll shifts across a CRT Lissajous oscilloscope, a 2,200-grain Chladni cymatics plate,
+              and a vertex-displaced Three.js GLSL spectral terrain driven by Tone.js.
             </p>
           </div>
 
           <div class="corner corner--br">
             <div class="mode-pills" id="audio-mode-pills">
-              <span class="is-active">I. CRT</span>
-              <span>II. CYMATICS</span>
-              <span>III. 3D GLSL</span>
+              <span class="is-active">Lissajous</span>
+              <span>Cymatics</span>
+              <span>3D GLSL</span>
             </div>
           </div>
         </div>
@@ -367,130 +345,122 @@
     </section>
 
     <!-- ===================================================================
-         ACT 05 — GSAP PINNED HORIZONTAL FILMSTRIP (7 LIVE LIBRARY STUDIES)
+         ACT 05 — HORIZONTAL SHOWREEL FILMSTRIP (7 LIVE ENGINES)
          =================================================================== -->
     <section class="act act--horizontal" id="act-05" data-theme="dark">
       <div class="act-sticky act-sticky--reel">
         <div class="reel-header">
           <div class="eyebrow">
-            <span class="eyebrow__num">ACT 05</span>
-            <span class="eyebrow__sep">—</span>
-            <span class="hide-xs">MULTI-ENGINE SHOWREEL FILMSTRIP (7 LIVE ENGINES)</span>
-            <span class="show-xs">SHOWREEL &times;7</span>
+            <span class="eyebrow__num">05</span>
+            <span class="hide-xs">Seven-engine horizontal showreel</span>
+            <span class="show-xs">Showreel · 7 engines</span>
           </div>
           <div class="reel-header__right">
             <div class="reel-dots" id="reel-dots" aria-hidden="true">
               <i class="is-active"></i><i></i><i></i><i></i><i></i><i></i><i></i>
             </div>
-            <strong class="mono-bright" id="reel-index">01 / 07</strong>
+            <strong class="mono-bright" id="reel-index">1 / 7</strong>
           </div>
         </div>
 
         <div class="reel-viewport">
           <div class="reel-track" id="reel-track">
-            <!-- Study 01: REAL LOTTIE-WEB Scroll-Scrubbed Vector -->
-            <article class="study-card" data-cursor="LOTTIE">
+            <article class="study-card">
               <div class="study-card__head">
-                <span>STUDY 01 / LOTTIE-WEB</span>
-                <span>TIER S · 98% · H1</span>
+                <span>01 · Lottie-Web</span>
+                <span>98% · H1</span>
               </div>
               <div class="study-card__canvas-wrap study-card__lottie-wrap">
                 <div id="lottie-container" class="lottie-stage"></div>
-                <div class="lottie-badge" id="lottie-frame-readout">FRAME 000 / 120</div>
+                <div class="lottie-badge" id="lottie-frame-readout">0 / 120</div>
               </div>
               <div class="study-card__foot">
-                <h3>Lottie-Web Bodymovin Vector</h3>
-                <p>Real <code>lottie-web</code> SVG runtime executing a custom multi-layer Bodymovin JSON scrubbed frame-by-frame by scroll.</p>
+                <h3>Bodymovin vector scrub</h3>
+                <p>Lightweight <code>lottie_light</code> SVG runtime scrubbed directly by scroll progress.</p>
               </div>
             </article>
 
-            <!-- Study 02: REAL THREE.JS Matrix4 Exploded 3D CAD Assembly -->
-            <article class="study-card" data-cursor="THREE 3D">
+            <article class="study-card">
               <div class="study-card__head">
-                <span>STUDY 02 / THREE.JS 3D</span>
-                <span>TIER A · 97% · H1–H2</span>
+                <span>02 · Three.js math</span>
+                <span>97% · H1–H2</span>
               </div>
               <div class="study-card__canvas-wrap">
                 <canvas id="canvas-study-iso" class="study-canvas"></canvas>
               </div>
               <div class="study-card__foot">
-                <h3>Three.js Exploded 3D CAD</h3>
-                <p>Real <code>THREE.Matrix4</code> &amp; <code>Vector3</code> orthographic projection exploding chassis, vermilion PCB, and optics at locked 60 FPS.</p>
+                <h3>Exploded 3D CAD assembly</h3>
+                <p>Orthographic <code>THREE.Matrix4</code> projection with Lambertian face shading and outward normals.</p>
               </div>
             </article>
 
-            <!-- Study 03: REAL D3.JS Animated Reliability Bar Race -->
-            <article class="study-card" data-cursor="D3.JS">
+            <article class="study-card">
               <div class="study-card__head">
-                <span>STUDY 03 / D3.JS v7</span>
-                <span>TIER S · 99% · H1</span>
+                <span>03 · D3.js v7</span>
+                <span>99% · H1</span>
               </div>
               <div class="study-card__canvas-wrap study-card__d3-wrap">
                 <svg id="svg-study-d3" class="study-svg" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet"></svg>
               </div>
               <div class="study-card__foot">
-                <h3>D3.js Reliability Bar Race</h3>
-                <p>Live <code>d3.scaleLinear</code> &amp; SVG data-join animating CPU Baseline (&rarr; Workstation Studio) capability jumps on scroll.</p>
+                <h3>Reliability bar comparison</h3>
+                <p>Live <code>d3.scaleLinear</code> comparison shifting from CPU baseline to full workstation studio.</p>
               </div>
             </article>
 
-            <!-- Study 04: 16-Bit Pixel Palette Cycling -->
-            <article class="study-card" data-cursor="PIXEL">
+            <article class="study-card">
               <div class="study-card__head">
-                <span>STUDY 04 / KAT. 04</span>
-                <span>TIER S · 98% · H1</span>
+                <span>04 · Pixel engine</span>
+                <span>98% · H1</span>
               </div>
               <div class="study-card__canvas-wrap">
                 <canvas id="canvas-study-pixel" class="study-canvas"></canvas>
               </div>
               <div class="study-card__foot">
-                <h3>16-Bit Pixel &amp; Palette Cycling</h3>
-                <p>Integer-scaled nearest-neighbor skyline, Bayer 4&times;4 ordered dithering, and classic 90s color-register waterfall.</p>
+                <h3>16-bit palette cycling</h3>
+                <p>Integer-scaled nearest-neighbor skyline, Bayer 4&times;4 dithering, and indexed water registers.</p>
               </div>
             </article>
 
-            <!-- Study 05: Gray-Scott Reaction-Diffusion -->
-            <article class="study-card" data-cursor="TURING">
+            <article class="study-card">
               <div class="study-card__head">
-                <span>STUDY 05 / KAT. 08</span>
-                <span>TIER S · 99% · H1</span>
+                <span>05 · Chemical PDE</span>
+                <span>99% · H1</span>
               </div>
               <div class="study-card__canvas-wrap">
                 <canvas id="canvas-study-turing" class="study-canvas"></canvas>
               </div>
               <div class="study-card__foot">
-                <h3>Gray-Scott Reaction-Diffusion</h3>
-                <p>Live chemical PDE morphogenesis solver growing organic coral &amp; labyrinthine Turing structures per frame.</p>
+                <h3>Gray-Scott reaction-diffusion</h3>
+                <p>Real-time morphogenesis solver growing organic Turing lattices directly in a pixel buffer.</p>
               </div>
             </article>
 
-            <!-- Study 06: Scanimation Optical Barrier-Grid -->
-            <article class="study-card" data-cursor="OPTICAL">
+            <article class="study-card">
               <div class="study-card__head">
-                <span>STUDY 06 / KAT. 14</span>
-                <span>TIER S · 99% · H1</span>
+                <span>06 · Optical illusion</span>
+                <span>99% · H1</span>
               </div>
               <div class="study-card__canvas-wrap">
                 <canvas id="canvas-study-scanimation" class="study-canvas"></canvas>
               </div>
               <div class="study-card__foot">
-                <h3>Scanimation Barrier-Grid</h3>
-                <p>Genuine pre-cinema optical illusion: scroll physically slides an acetate slit grille across 6 interlaced static frames.</p>
+                <h3>Scanimation barrier-grid</h3>
+                <p>Pre-cinema optical slit animation driven by sliding a static acetate mask on scroll.</p>
               </div>
             </article>
 
-            <!-- Study 07: 3D Z-Buffered ASCII Torus -->
-            <article class="study-card" data-cursor="ASCII">
+            <article class="study-card">
               <div class="study-card__head">
-                <span>STUDY 07 / KAT. 14</span>
-                <span>TIER S · 100% · H1</span>
+                <span>07 · Terminal 3D</span>
+                <span>100% · H1</span>
               </div>
               <div class="study-card__canvas-wrap">
                 <canvas id="canvas-study-ascii" class="study-canvas"></canvas>
               </div>
               <div class="study-card__foot">
-                <h3>Real-Time 3D ASCII Terminal</h3>
-                <p>Z-buffered parametric torus shaded exclusively with 12-level typographic luminance glyphs (<code>.,-~:;=!*#$@</code>).</p>
+                <h3>Z-buffered ASCII torus</h3>
+                <p>Parametric 3D torus shaded in 12 luminance glyphs (<code>.,-~:;=!*#$@</code>) at 24 fps.</p>
               </div>
             </article>
           </div>
@@ -499,42 +469,39 @@
     </section>
 
     <!-- ===================================================================
-         ACT 06 — THREE.JS GPU 3,600-PARTICLE 3D SIMPLEX CURL MANIFOLD
+         ACT 06 — THREE.JS GPU 3D SIMPLEX CURL TO CUBE LATTICE
          =================================================================== -->
     <section class="act act--tall" id="act-06" data-theme="dark">
       <div class="act-sticky">
-        <canvas id="canvas-flow" class="stage-canvas" aria-label="Three.js GPU 3,600-Particle 3D Simplex Noise Manifold"></canvas>
+        <canvas id="canvas-flow" class="stage-canvas" aria-label="Three.js GPU 3D Simplex noise particles to cube lattice"></canvas>
 
         <div class="stage-overlay stage-overlay--corners">
           <div class="corner corner--tl">
             <div class="eyebrow">
-              <span class="eyebrow__num">ACT 06</span>
-              <span class="eyebrow__sep">—</span>
-              <span>THREE.JS BUFFERGEOMETRY · SIMPLEX-NOISE 3D</span>
+              <span class="eyebrow__num">06</span>
+              <span>Generative systems · Simplex 3D</span>
             </div>
-            <h2 class="act-heading">3D Simplex<br /><em class="serif-italic">to Lattice</em></h2>
+            <h2 class="act-heading">3D Simplex to lattice</h2>
           </div>
 
           <div class="corner corner--tr mono-specs">
-            <div><span>ENGINE</span><strong>THREE.JS GLSL POINTS + SIMPLEX3D</strong></div>
-            <div><span>PARTICLES</span><strong>3,600 GPU 3D POINTS</strong></div>
-            <div><span>PHASE</span><strong id="flow-state">3D CURL TURBULENCE</strong></div>
-            <div><span>TIER / HW</span><strong>S (99%) · H2–H3</strong></div>
+            <div><span>Points</span><strong>2,197 WebGL vertices</strong></div>
+            <div><span>Phase</span><strong id="flow-state">Simplex curl</strong></div>
+            <div><span>Reliability</span><strong>99% · H2–H3</strong></div>
           </div>
 
           <div class="corner corner--bl stage-caption">
             <p>
-              <strong>3,600 true 3D particles</strong> rendered via custom GLSL <code>ShaderMaterial</code>
-              driven by <code>simplex-noise</code> 3D fields—morphing seamlessly on scroll from chaotic 3D curl turbulence
-              &rarr; golden-angle double helix &rarr; rotating 3D Swiss architectural cube lattice.
+              2,197 GPU points shift from 3D Simplex turbulence through a double helix and settle into
+              a rotating 13&times;13&times;13 architectural lattice.
             </p>
           </div>
 
           <div class="corner corner--br">
             <div class="mini-progress">
-              <span class="mini-progress__label">LATTICE</span>
+              <span class="mini-progress__label">Order</span>
               <div class="mini-progress__bar"><i id="prog-act-06"></i></div>
-              <span class="mini-progress__num" id="pct-act-06">00%</span>
+              <span class="mini-progress__num" id="pct-act-06">0%</span>
             </div>
           </div>
         </div>
@@ -542,61 +509,60 @@
     </section>
 
     <!-- ===================================================================
-         ACT 07 — INTERACTIVE 171-TYPE MASTER LEDGER (ARCHIVAL PAPER)
+         ACT 07 — INTERACTIVE 171-TYPE MOTION LEDGER (WARM PAPER)
          =================================================================== -->
     <section class="act act--index act--paper" id="act-07" data-theme="light">
       <div class="index-shell">
         <header class="index-header">
           <div class="index-header__top">
             <div class="eyebrow">
-              <span class="eyebrow__num">ACT 07</span>
-              <span class="eyebrow__sep">—</span>
-              <span>COMPLETE CAPABILITY ARCHIVE · SOURCE: LIST_ANIMATION.MD</span>
+              <span class="eyebrow__num">07</span>
+              <span>Capability archive · LIST_ANIMATION.md</span>
             </div>
             <div class="index-stats">
-              <div><strong>14</strong><span>DISCIPLINES</span></div>
-              <div><strong>171</strong><span>ANIMATION TYPES</span></div>
-              <div><strong>8</strong><span>LIVE LIBRARIES</span></div>
-              <div><strong>94%</strong><span>STUDIO AVG</span></div>
+              <div><strong>14</strong><span>Disciplines</span></div>
+              <div><strong>171</strong><span>Animation types</span></div>
+              <div><strong>H1–H5</strong><span>Hardware tiers</span></div>
+              <div><strong>94%</strong><span>Studio average</span></div>
             </div>
           </div>
 
           <div class="index-header__title-row">
-            <h2 class="act-heading act-heading--xl">
-              The Complete<br /><em class="serif-italic">Motion Ledger</em>
-            </h2>
+            <h2 class="act-heading act-heading--xl">The motion ledger</h2>
             <p class="editorial-body">
-              Every animation discipline from WebGL2 PBR &amp; GSAP choreography to Houdini FLIP/Pyro,
-              Unreal Engine 5, Blender Grease Pencil, and 3D-guided AI pipelines—indexed with statistical
-              reliability (<strong>CPU Baseline &rarr; Full Workstation</strong>), hardware tier (`H1–H5`),
-              and CLI/API software stack.
+              Select any row to open its full documentation page with real verified animation examples,
+              hardware tables, 6-stage pipelines, and starter CLI code.
             </p>
           </div>
 
           <div class="index-controls">
             <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter animation disciplines">
-              <button type="button" class="filter-btn is-active" data-filter="all" data-cursor="ALL">ALL 14</button>
-              <button type="button" class="filter-btn" data-filter="web" data-cursor="WEB">WEB / UI / TYPE</button>
-              <button type="button" class="filter-btn" data-filter="2d" data-cursor="2D">2D / PIXEL / MOTION</button>
-              <button type="button" class="filter-btn" data-filter="3d" data-cursor="3D">3D / CGI / VFX</button>
-              <button type="button" class="filter-btn" data-filter="math" data-cursor="MATH">MATH / DSP / GEN</button>
-              <button type="button" class="filter-btn" data-filter="hybrid" data-cursor="AI+VR">AI HYBRID / OPTICAL</button>
+              <button type="button" class="filter-btn is-active" data-filter="all">All 14</button>
+              <button type="button" class="filter-btn" data-filter="web">Web &amp; type</button>
+              <button type="button" class="filter-btn" data-filter="2d">2D &amp; pixel</button>
+              <button type="button" class="filter-btn" data-filter="3d">3D &amp; VFX</button>
+              <button type="button" class="filter-btn" data-filter="math">Math &amp; DSP</button>
+              <button type="button" class="filter-btn" data-filter="hybrid">AI &amp; optical</button>
             </div>
 
             <div class="search-wrap">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="search-icon">
+                <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10.5 10.5L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
               <label for="ledger-search" class="sr-only">Search 171 animation types</label>
-              <input type="search" id="ledger-search" class="ledger-search" placeholder="Filter by technique, software (Blender, Three.js, Houdini, H4)..." autocomplete="off" />
+              <input type="search" id="ledger-search" class="ledger-search" placeholder="Search 171 types, software, or tier" autocomplete="off" />
               <span class="search-count" id="search-count">14 / 14</span>
             </div>
           </div>
         </header>
 
         <div class="hw-strip">
-          <div class="hw-cell"><strong>H1</strong><span>CPU 4–8c · 8GB · Web/2D/Cairo/Manim</span></div>
-          <div class="hw-cell"><strong>H2</strong><span>CPU 8–12c · 16GB · WebGL/EEVEE/4K 2D</span></div>
-          <div class="hw-cell"><strong>H3</strong><span>RTX 8–12GB · 32GB · Cycles/NPR/Resolve</span></div>
-          <div class="hw-cell"><strong>H4</strong><span>RTX 16–24GB · 64GB · UE5/Houdini/ComfyUI</span></div>
-          <div class="hw-cell"><strong>H5</strong><span>RTX 24–48GB+ · 128GB · FLIP/Pyro/8K VR</span></div>
+          <div class="hw-cell"><strong>H1</strong><span>4–8c CPU · 8 GB · 2D, vector, Manim</span></div>
+          <div class="hw-cell"><strong>H2</strong><span>8–12c CPU · 16 GB · WebGL, EEVEE, 4K 2D</span></div>
+          <div class="hw-cell"><strong>H3</strong><span>RTX 8–12 GB · 32 GB · Cycles, NPR, Resolve</span></div>
+          <div class="hw-cell"><strong>H4</strong><span>RTX 16–24 GB · 64 GB · UE5, Houdini, ComfyUI</span></div>
+          <div class="hw-cell"><strong>H5</strong><span>RTX 24–48 GB+ · 128 GB · FLIP, Pyro, 8K VR</span></div>
         </div>
 
         <div class="ledger-list" id="ledger-list" aria-live="polite"></div>
@@ -605,42 +571,46 @@
   </main>
 
   <!-- =====================================================================
-       ACT 08 — COLOPHON / LIVE STACK TELEMETRY
+       ACT 08 — COLOPHON
        ===================================================================== -->
   <footer class="colophon" id="act-08" data-theme="dark">
     <div class="colophon__inner">
       <div class="colophon__top">
         <div class="eyebrow">
-          <span class="eyebrow__num">ACT 08</span>
-          <span class="eyebrow__sep">—</span>
-          <span>COLOPHON &amp; PRODUCTION STACK</span>
+          <span class="eyebrow__num">08</span>
+          <span>Colophon</span>
         </div>
-        <a href="#act-00" class="back-top-btn" data-cursor="TOP">RETURN TO FRAME 0000 &uarr;</a>
+        <a href="#act-00" class="back-top-btn">
+          <span>Back to top</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 13V3m0 0L4.5 6.5M8 3l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
       </div>
 
       <div class="colophon__giant">
-        <span>NO LIMITS.</span>
-        <span><em class="serif-italic">full-stack</em> MOTION.</span>
+        <span>Built in code,</span>
+        <span>frame by frame</span>
       </div>
 
       <div class="colophon__grid">
         <div>
-          <span class="colophon__k">3D &amp; SHADER STACK</span>
-          <p><code>three</code> (WebGL2 PBR <code>MeshPhysicalMaterial</code>, <code>RoomEnvironment</code>, <code>InstancedMesh</code>, custom GLSL <code>ShaderMaterial</code>) + <code>simplex-noise</code> 3D curl particle fields.</p>
+          <span class="colophon__k">3D and shaders</span>
+          <p><code>three</code> WebGL2 matte PBR, <code>RoomEnvironment</code> lighting, custom GLSL shaders, and <code>simplex-noise</code> 3D point fields.</p>
         </div>
         <div>
-          <span class="colophon__k">CHOREOGRAPHY, PHYSICS &amp; DATA</span>
-          <p><code>gsap</code> + <code>ScrollTrigger</code> synced directly to <code>lenis</code> inertial scroll, <code>matter-js</code> interactive rigid-body physics, <code>d3</code> Delaunay/Voronoi &amp; data races, <code>lottie-web</code> scrubbed Bodymovin vectors, and <code>tone</code> polyphonic Web Audio synthesis.</p>
+          <span class="colophon__k">Choreography and data</span>
+          <p><code>gsap</code> ScrollTrigger synced to <code>lenis</code>, <code>matter-js</code> rigid bodies, <code>d3</code> Delaunay and scales, <code>lottie-web</code>, and <code>tone</code> synthesis.</p>
         </div>
         <div>
-          <span class="colophon__k">BUILD &amp; PORTABILITY</span>
-          <p>Authored in modular ES Vite architecture (<code>/root/motion-studio/</code>) and compiled with <code>vite-plugin-singlefile</code> into a self-contained zero-CORS production artifact at <code>/sdcard/animate/portfolio/index.html</code>.</p>
+          <span class="colophon__k">Archive and distribution</span>
+          <p>171 dedicated documentation routes derived from <code>LIST_ANIMATION.md</code>, bundled via Vite into a portable single-file build.</p>
         </div>
       </div>
 
       <div class="colophon__bottom">
-        <span>KINETIC.INDEX v2 — UNRESTRICTED MOTION ENGINEERING PORTFOLIO</span>
-        <span id="colophon-clock">STUDIO READY · 60Hz</span>
+        <span>Kinetic Index — Motion engineering portfolio</span>
+        <span id="colophon-clock">60 fps</span>
       </div>
     </div>
   </footer>
@@ -648,11 +618,16 @@
   <!-- =====================================================================
        DEDICATED 171-PAGE TECHNICAL DOCUMENTATION VIEW (#/docs/<id>)
        ===================================================================== -->
-  <div class="doc-overlay" id="doc-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Animation Technical Documentation" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch>
+  <div class="doc-overlay" id="doc-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Animation technical documentation" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch>
     <div class="doc-topbar">
-      <button type="button" class="doc-back-btn" id="doc-close-btn" data-cursor="BACK">&larr; BACK TO PORTFOLIO</button>
+      <button type="button" class="doc-back-btn" id="doc-close-btn">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M12.5 8h-9m0 0L7 4.5M3.5 8L7 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Back to ledger</span>
+      </button>
       <div class="doc-breadcrumb" id="doc-breadcrumb"></div>
-      <button type="button" class="doc-copy-btn" id="doc-copy-url" data-cursor="COPY">COPY LINK</button>
+      <button type="button" class="doc-copy-btn" id="doc-copy-url">Copy link</button>
     </div>
     <div class="doc-scroll" id="doc-scroll" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch>
       <div class="doc-content" id="doc-content"></div>

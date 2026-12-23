@@ -52,8 +52,8 @@ export function setupAct04AudioToneThree() {
           toneState.active = true;
           toneState.lastChordIdx = -1;
           btnAudio.classList.add("is-on");
-          if (btnText) btnText.textContent = "MUTE TONE.JS LIVE SYNTH";
-          if (elSrc) elSrc.textContent = "TONE.JS FFT LIVE";
+          if (btnText) btnText.textContent = "Mute live synth";
+          if (elSrc) elSrc.textContent = "Tone.js live FFT";
         } catch {
           // Audio blocked by browser policy
         }
@@ -61,8 +61,8 @@ export function setupAct04AudioToneThree() {
         toneState.active = false;
         toneState.synth?.releaseAll();
         btnAudio.classList.remove("is-on");
-        if (btnText) btnText.textContent = "ENABLE TONE.JS LIVE SYNTH";
-        if (elSrc) elSrc.textContent = "SYNTHETIC FFT";
+        if (btnText) btnText.textContent = "Enable live synth";
+        if (elSrc) elSrc.textContent = "Synthetic FFT";
       }
     });
   }
@@ -79,7 +79,7 @@ export function setupAct04AudioToneThree() {
       let threePack = null;
       if (renderer) {
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x080807);
+        scene.background = new THREE.Color(0x161513);
 
         const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 60);
         camera.position.set(0, 3.2, 6.4);
@@ -121,8 +121,8 @@ export function setupAct04AudioToneThree() {
             varying float vDist;
             void main() {
               float hi = smoothstep(0.65, 1.75, vElev);
-              vec3 paper = vec3(0.94, 0.92, 0.88);
-              vec3 vermilion = vec3(0.90, 0.22, 0.10);
+              vec3 paper = vec3(0.937, 0.914, 0.871);
+              vec3 vermilion = vec3(0.788, 0.196, 0.094);
               vec3 col = mix(paper * 0.55, vermilion, hi);
               float fade = 1.0 - smoothstep(4.2, 6.2, vDist);
               gl_FragColor = vec4(col, fade * (0.28 + hi * 0.72));
@@ -187,7 +187,7 @@ export function setupAct04AudioToneThree() {
 
       if (modeIdx === 2 && threePack) {
         // MODE III: REAL THREE.JS GLSL 3D SPECTRAL MOUNTAIN TERRAIN
-        if (elMode) elMode.textContent = "03 / THREE.JS GLSL 3D TERRAIN";
+        if (elMode) elMode.textContent = "03 Three.js 3D terrain";
         canvas3d.style.opacity = "1";
         const { renderer, scene, camera, terrain, terrainMat } = threePack;
         const localP = mapRange(p, 0.67, 1.0, 0, 1);
@@ -200,7 +200,7 @@ export function setupAct04AudioToneThree() {
         renderer.render(scene, camera);
       } else {
         canvas3d.style.opacity = "0";
-        ctx2d.fillStyle = "#080807";
+        ctx2d.fillStyle = "#161513";
         ctx2d.fillRect(0, 0, w, h);
 
         if (modeIdx === 0) {
@@ -209,10 +209,10 @@ export function setupAct04AudioToneThree() {
           const fx = 2 + Math.floor(localP * 3);
           const fy = 3 + Math.floor(localP * 4);
           const delta = st.time * 0.95 + localP * Math.PI * 3;
-          if (elMode) elMode.textContent = "01 / LISSAJOUS CRT";
+          if (elMode) elMode.textContent = "01 Lissajous CRT";
 
           const cx = w * 0.5, cy = h * 0.5, R = Math.min(w, h) * 0.31;
-          ctx2d.strokeStyle = "rgba(239,234,224,0.08)";
+          ctx2d.strokeStyle = "rgba(239,233,222,0.08)";
           ctx2d.lineWidth = 1;
           ctx2d.strokeRect(cx - R * 1.25, cy - R * 1.15, R * 2.5, R * 2.3);
           ctx2d.beginPath();
@@ -228,7 +228,7 @@ export function setupAct04AudioToneThree() {
               const y = cy + Math.sin(fy * t) * R * 0.95;
               if (i === 0) ctx2d.moveTo(x, y); else ctx2d.lineTo(x, y);
             }
-            ctx2d.strokeStyle = pass === 0 ? "rgba(230,57,26,0.38)" : "#efeae0";
+            ctx2d.strokeStyle = pass === 0 ? "rgba(201,50,24,0.36)" : "#efe9de";
             ctx2d.lineWidth = pass === 0 ? 7 : 1.8;
             ctx2d.stroke();
           }
@@ -237,10 +237,10 @@ export function setupAct04AudioToneThree() {
           const localP = mapRange(p, 0.34, 0.67, 0, 1);
           const pairs = [[1, 3], [2, 5], [3, 4], [4, 7]];
           const [m, n] = pairs[Math.min(pairs.length - 1, Math.floor(localP * pairs.length))];
-          if (elMode) elMode.textContent = `02 / CHLADNI (${m},${n})`;
+          if (elMode) elMode.textContent = `02 Chladni (${m},${n})`;
 
           const cx = w * 0.5, cy = h * 0.5, half = Math.min(w, h) * 0.33;
-          ctx2d.strokeStyle = "rgba(239,234,224,0.16)";
+          ctx2d.strokeStyle = "rgba(239,233,222,0.16)";
           ctx2d.strokeRect(cx - half, cy - half, half * 2, half * 2);
 
           const PI = Math.PI;
@@ -265,12 +265,12 @@ export function setupAct04AudioToneThree() {
               hotX.push(sx); hotY.push(sy);
             }
           }
-          ctx2d.fillStyle = "#efeae0";
+          ctx2d.fillStyle = "#efe9de";
           ctx2d.fill();
 
           ctx2d.beginPath();
           for (let i = 0; i < hotX.length; i++) ctx2d.rect(hotX[i], hotY[i], 2, 2);
-          ctx2d.fillStyle = "rgba(230,57,26,0.58)";
+          ctx2d.fillStyle = "rgba(201,50,24,0.58)";
           ctx2d.fill();
         }
       }

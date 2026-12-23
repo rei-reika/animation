@@ -42,7 +42,7 @@ export function setupAct07Ledger(onLayoutChange) {
       const rowsHtml = matchedItems.map((it) => {
         const { base, studio } = parseProbPair(it.prob);
         return `
-        <tr data-doc-id="${escapeHtml(it.id)}" data-cursor="OPEN DOC">
+        <tr data-doc-id="${escapeHtml(it.id)}" data-cursor="Open doc">
           <td data-label="#">${escapeHtml(it.id)}</td>
           <td class="td-name" data-label="Type">${escapeHtml(it.name)}</td>
           <td data-label="Spec">${escapeHtml(it.spec)}</td>
@@ -55,25 +55,25 @@ export function setupAct07Ledger(onLayoutChange) {
               </div>
             </div>
           </td>
-          <td data-label="HW"><span class="hw-tag">${escapeHtml(it.hw)}</span></td>
+          <td data-label="Hardware"><span class="hw-tag">${escapeHtml(it.hw)}</span></td>
           <td data-label="Stack">${escapeHtml(it.stack)}</td>
-          <td data-label="Docs"><a href="#/docs/${escapeHtml(it.id)}" class="doc-open-pill" data-doc-id="${escapeHtml(it.id)}">DOCS &rarr;</a></td>
+          <td data-label="Docs"><a href="#/docs/${escapeHtml(it.id)}" class="doc-open-pill" data-doc-id="${escapeHtml(it.id)}">Open</a></td>
         </tr>`;
       }).join("");
 
       htmlParts.push(`
         <div class="ledger-row${isOpen ? " is-open" : ""}" data-cat="${cat.num}">
-          <button type="button" class="ledger-trigger" aria-expanded="${isOpen}" data-cursor="EXPAND">
+          <button type="button" class="ledger-trigger" aria-expanded="${isOpen}" data-cursor="Expand">
             <span class="ledger-num">${cat.code}</span>
             <span class="ledger-name">${escapeHtml(cat.title)}</span>
-            <span class="ledger-meta">${matchedItems.length} TYPES</span>
+            <span class="ledger-meta">${matchedItems.length} types</span>
             <span class="ledger-prob">${escapeHtml(cat.avgProb)}</span>
             <span class="ledger-meta">${escapeHtml(cat.hw)}</span>
             <span class="ledger-plus" aria-hidden="true">+</span>
           </button>
           <div class="ledger-panel">
             <table class="sub-table">
-              <thead><tr><th>#</th><th>Animation Type</th><th>Technical Specification</th><th>Reliability</th><th>HW (Min/Rec)</th><th>CLI / API Stack</th><th>Guide</th></tr></thead>
+              <thead><tr><th>#</th><th>Animation type</th><th>Technical specification</th><th>Reliability</th><th>Hardware</th><th>CLI / API stack</th><th>Docs</th></tr></thead>
               <tbody>${rowsHtml}</tbody>
             </table>
           </div>
@@ -82,12 +82,12 @@ export function setupAct07Ledger(onLayoutChange) {
 
     listEl.innerHTML = htmlParts.length
       ? htmlParts.join("")
-      : `<div style="padding:36px 0;font-family:var(--font-mono);font-size:12px;opacity:.6;">NO MATCHING ANIMATION DISCIPLINES FOR "${escapeHtml(query)}".</div>`;
+      : `<div style="padding:36px 0;font-family:var(--font-mono);font-size:13px;color:var(--ink-muted);">No animation types match "${escapeHtml(query)}".</div>`;
 
     if (searchCount) {
       searchCount.textContent = q
-        ? `${visibleItems} ITEMS / ${visibleCats} CATS`
-        : `${visibleCats} / ${CATEGORIES.length} · ${visibleItems} TYPES`;
+        ? `${visibleItems} types · ${visibleCats} categories`
+        : `${visibleCats} / ${CATEGORIES.length} · ${visibleItems} types`;
     }
     if (onLayoutChange) onLayoutChange();
   }

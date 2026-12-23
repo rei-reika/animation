@@ -206,7 +206,7 @@ export function setupAct03PhysicsMatter() {
       const ch = s.user.cssH;
 
       if (progBar) progBar.style.transform = `scaleX(${p.toFixed(4)})`;
-      if (pctLabel) pctLabel.textContent = `${String(Math.round(p * 100)).padStart(2, "0")}%`;
+      if (pctLabel) pctLabel.textContent = `${Math.round(p * 100)}%`;
 
       // Scroll smoothly tilts gravity vector & scroll velocity applies gentle kinetic impulse
       s.user.decZeroPulse(st.dt);
@@ -216,24 +216,24 @@ export function setupAct03PhysicsMatter() {
       engine.gravity.x = gx;
       engine.gravity.y = gy;
 
-      if (elGrav) elGrav.textContent = zp > 0 ? "ZERO-G PULSE" : `(${gx >= 0 ? "+" : ""}${gx.toFixed(2)}, ${gy >= 0 ? "+" : ""}${gy.toFixed(2)})g`;
-      if (elCount) elCount.textContent = `${dynBodies.length + chainNodes.length} ACTIVE`;
+      if (elGrav) elGrav.textContent = zp > 0 ? "Zero-G pulse" : `(${gx >= 0 ? "+" : ""}${gx.toFixed(2)}, ${gy >= 0 ? "+" : ""}${gy.toFixed(2)})g`;
+      if (elCount) elCount.textContent = `${dynBodies.length + chainNodes.length} active`;
 
       Matter.Engine.update(engine, Math.min(st.dt * 1000, 20));
 
       ctx.save();
       ctx.scale(dpr, dpr);
-      ctx.fillStyle = "#080807";
+      ctx.fillStyle = "#161513";
       ctx.fillRect(0, 0, cw, ch);
 
       // Architectural structural grid
-      ctx.strokeStyle = "rgba(239,234,224,0.06)";
+      ctx.strokeStyle = "rgba(239,233,222,0.05)";
       ctx.lineWidth = 1;
       for (let x = 0; x < cw; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, ch); ctx.stroke(); }
       for (let y = 0; y < ch; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke(); }
 
       // Draw Pendulum Chain Constraints
-      ctx.strokeStyle = "rgba(239,234,224,0.35)";
+      ctx.strokeStyle = "rgba(239,233,222,0.32)";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(anchor.x, anchor.y);
@@ -241,13 +241,13 @@ export function setupAct03PhysicsMatter() {
       ctx.stroke();
 
       for (const n of chainNodes) {
-        ctx.fillStyle = n.renderMeta.bob ? "#e6391a" : "#efeae0";
+        ctx.fillStyle = n.renderMeta.bob ? "#c93218" : "#efe9de";
         ctx.beginPath();
         ctx.arc(n.position.x, n.position.y, n.renderMeta.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Draw Matter.js Rigid Bodies (Swiss Typography Blocks & Steel Spheres)
+      // Draw Matter.js Rigid Bodies
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       for (const b of dynBodies) {
@@ -257,26 +257,25 @@ export function setupAct03PhysicsMatter() {
         ctx.rotate(b.angle);
 
         if (meta.kind === "sphere") {
-          ctx.fillStyle = meta.accent ? "#e6391a" : "#1c1b19";
-          ctx.strokeStyle = meta.accent ? "#efeae0" : "rgba(239,234,224,0.52)";
+          ctx.fillStyle = meta.accent ? "#c93218" : "#262421";
+          ctx.strokeStyle = meta.accent ? "#efe9de" : "rgba(239,233,222,0.45)";
           ctx.lineWidth = 1.5;
           ctx.beginPath();
           ctx.arc(0, 0, meta.r, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
-          // Orientation hairline
           ctx.beginPath();
           ctx.moveTo(0, 0);
           ctx.lineTo(meta.r, 0);
           ctx.stroke();
         } else {
-          ctx.fillStyle = meta.accent ? "#e6391a" : "#151513";
-          ctx.strokeStyle = meta.accent ? "#efeae0" : "rgba(239,234,224,0.42)";
+          ctx.fillStyle = meta.accent ? "#c93218" : "#1c1a18";
+          ctx.strokeStyle = meta.accent ? "#efe9de" : "rgba(239,233,222,0.34)";
           ctx.lineWidth = 1.25;
           ctx.fillRect(-meta.w * 0.5, -meta.h * 0.5, meta.w, meta.h);
           ctx.strokeRect(-meta.w * 0.5, -meta.h * 0.5, meta.w, meta.h);
-          ctx.fillStyle = "#efeae0";
-          ctx.font = "600 12px 'IBM Plex Mono', monospace";
+          ctx.fillStyle = "#efe9de";
+          ctx.font = "500 12px 'IBM Plex Mono', monospace";
           ctx.fillText(meta.label, 0, 1);
         }
         ctx.restore();
@@ -284,7 +283,7 @@ export function setupAct03PhysicsMatter() {
 
       // Overhead Beam + Scroll-Driven 2-Bone IK Acrobat + Verlet Scarf
       const beamY = ch * 0.36;
-      ctx.strokeStyle = "rgba(239,234,224,0.22)";
+      ctx.strokeStyle = "rgba(239,233,222,0.2)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0, beamY);
@@ -329,7 +328,7 @@ export function setupAct03PhysicsMatter() {
       ctx.beginPath();
       ctx.moveTo(scarf[0].x, scarf[0].y);
       for (let i = 1; i < scarf.length; i++) ctx.lineTo(scarf[i].x, scarf[i].y);
-      ctx.strokeStyle = "#e6391a";
+      ctx.strokeStyle = "#c93218";
       ctx.lineWidth = 5;
       ctx.lineCap = "round";
       ctx.stroke();
@@ -341,12 +340,12 @@ export function setupAct03PhysicsMatter() {
         ctx.moveTo(x0, y0); ctx.lineTo(ik.jx, ik.jy); ctx.lineTo(ik.ex, ik.ey);
         ctx.stroke();
       };
-      drawLimb(rx, hipY, legR, "#6f6b62");
-      ctx.strokeStyle = "#efeae0"; ctx.lineWidth = 5.5;
+      drawLimb(rx, hipY, legR, "#6f6a61");
+      ctx.strokeStyle = "#efe9de"; ctx.lineWidth = 5.5;
       ctx.beginPath(); ctx.moveTo(rx, hipY); ctx.lineTo(shX, shY); ctx.stroke();
-      ctx.fillStyle = "#efeae0";
+      ctx.fillStyle = "#efe9de";
       ctx.beginPath(); ctx.arc(shX + 4, shY - unit * 0.34, unit * 0.21, 0, Math.PI * 2); ctx.fill();
-      drawLimb(rx, hipY, legL, "#efeae0");
+      drawLimb(rx, hipY, legL, "#efe9de");
 
       ctx.restore();
     }

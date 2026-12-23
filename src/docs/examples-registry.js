@@ -355,16 +355,16 @@ export function getExampleForItem(item, cat) {
   const refs = [];
   const seen = new Set();
   if (live) {
-    refs.push({ label: live.label, url: live.url, kind: "LIVE INTERACTIVE DEMO" });
+    refs.push({ label: live.label, url: live.url, kind: "Live interactive demo" });
     seen.add(live.url);
   }
   if (gif) {
-    refs.push({ label: gif.title, url: gif.url, kind: "VERIFIED ANIMATED GIF" });
+    refs.push({ label: gif.title, url: gif.url, kind: "Verified animated GIF" });
     seen.add(gif.url);
   }
   for (const r of catDef.refs || []) {
     if (!seen.has(r.url)) {
-      refs.push({ label: r.label, url: r.url, kind: "OFFICIAL GALLERY" });
+      refs.push({ label: r.label, url: r.url, kind: "Official gallery" });
       seen.add(r.url);
     }
   }

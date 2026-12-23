@@ -23,7 +23,7 @@ export function setupAct06SimplexGPU() {
       if (!renderer) return;
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x080807);
+      scene.background = new THREE.Color(0x161513);
 
       const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 40);
       camera.position.set(0, 0, 7.2);
@@ -70,9 +70,9 @@ export function setupAct06SimplexGPU() {
         positions[i * 3 + 2] = basePos[i * 3 + 2];
 
         const isAccent = i % 17 === 0;
-        colors[i * 3] = isAccent ? 0.902 : 0.937;
-        colors[i * 3 + 1] = isAccent ? 0.224 : 0.918;
-        colors[i * 3 + 2] = isAccent ? 0.102 : 0.878;
+        colors[i * 3] = isAccent ? 0.788 : 0.937;
+        colors[i * 3 + 1] = isAccent ? 0.196 : 0.914;
+        colors[i * 3 + 2] = isAccent ? 0.094 : 0.871;
         sizes[i] = isAccent ? 4.4 : 2.3;
       }
 
@@ -131,9 +131,9 @@ export function setupAct06SimplexGPU() {
       const t = st.time * 0.35;
 
       if (progBar) progBar.style.transform = `scaleX(${p.toFixed(4)})`;
-      if (pctLabel) pctLabel.textContent = `${String(Math.round(p * 100)).padStart(2, "0")}%`;
+      if (pctLabel) pctLabel.textContent = `${Math.round(p * 100)}%`;
       if (elState) {
-        elState.textContent = p < 0.35 ? "3D SIMPLEX CURL" : p < 0.72 ? "GOLDEN DOUBLE HELIX" : "3D SWISS CUBE LATTICE";
+        elState.textContent = p < 0.35 ? "Simplex curl" : p < 0.72 ? "Double helix" : "Cube lattice";
       }
 
       const helixMix = smoothstep(0.18, 0.54, p);

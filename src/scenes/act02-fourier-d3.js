@@ -70,7 +70,7 @@ export function setupAct02FourierD3() {
       const p = s.progress;
       const { coeffs, seeds } = s.user;
 
-      ctx.fillStyle = "#e5dfd3";
+      ctx.fillStyle = "#efe9df";
       ctx.fillRect(0, 0, w, h);
 
       // 1. REAL D3.DELAUNAY VORONOI CELLULAR MESH REACTING TO SCROLL & POINTER
@@ -90,22 +90,22 @@ export function setupAct02FourierD3() {
 
       ctx.beginPath();
       voronoi.render(ctx);
-      ctx.strokeStyle = "rgba(8,8,7,0.11)";
+      ctx.strokeStyle = "rgba(23,22,20,0.1)";
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // Highlight pointer cell in soft vermilion wash
+      // Highlight pointer cell in soft ember wash
       if (st.pointerActive) {
         ctx.beginPath();
         voronoi.renderCell(0, ctx);
-        ctx.fillStyle = "rgba(230,57,26,0.09)";
+        ctx.fillStyle = "rgba(176,41,18,0.08)";
         ctx.fill();
       }
 
       // Principal axes
       const cx = w * 0.5, cy = h * 0.5;
       const scale = Math.min(w, h) * 0.36;
-      ctx.strokeStyle = "rgba(8,8,7,0.22)";
+      ctx.strokeStyle = "rgba(23,22,20,0.2)";
       ctx.beginPath();
       ctx.moveTo(0, cy); ctx.lineTo(w, cy);
       ctx.moveTo(cx, 0); ctx.lineTo(cx, h);
@@ -116,7 +116,7 @@ export function setupAct02FourierD3() {
       const activeN = Math.max(1, Math.round(1 + p * (maxTerms - 1)));
       const theta = p * Math.PI * 4.2 + st.time * 0.55;
 
-      if (elN) elN.textContent = String(activeN).padStart(2, "0");
+      if (elN) elN.textContent = String(activeN);
       if (elCells) elCells.textContent = String(seeds.length);
       if (elConv) elConv.textContent = `${Math.round((activeN / maxTerms) * 100)}%`;
 
@@ -135,7 +135,7 @@ export function setupAct02FourierD3() {
         const sx = cx + tx * scale, sy = cy + ty * scale;
         if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
       }
-      ctx.strokeStyle = "rgba(8,8,7,0.18)";
+      ctx.strokeStyle = "rgba(23,22,20,0.18)";
       ctx.lineWidth = Math.max(1.2, w * 0.0016);
       ctx.stroke();
 
@@ -154,7 +154,7 @@ export function setupAct02FourierD3() {
         const sx = cx + tx * scale, sy = cy + ty * scale;
         if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
       }
-      ctx.strokeStyle = "#080807";
+      ctx.strokeStyle = "#171614";
       ctx.lineWidth = Math.max(2.4, w * 0.003);
       ctx.stroke();
 
@@ -169,19 +169,19 @@ export function setupAct02FourierD3() {
         if (r > 2) {
           ctx.beginPath();
           ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.strokeStyle = k < 4 ? "rgba(230,57,26,0.38)" : "rgba(8,8,7,0.14)";
+          ctx.strokeStyle = k < 4 ? "rgba(176,41,18,0.34)" : "rgba(23,22,20,0.14)";
           ctx.lineWidth = 1;
           ctx.stroke();
         }
         ctx.beginPath();
         ctx.moveTo(x, y); ctx.lineTo(nx, ny);
-        ctx.strokeStyle = k === 0 ? "#e6391a" : "rgba(8,8,7,0.52)";
+        ctx.strokeStyle = k === 0 ? "#b02912" : "rgba(23,22,20,0.52)";
         ctx.lineWidth = k < 3 ? 1.6 : 1;
         ctx.stroke();
         x = nx; y = ny;
       }
 
-      ctx.fillStyle = "#e6391a";
+      ctx.fillStyle = "#b02912";
       ctx.beginPath();
       ctx.arc(x, y, Math.max(5, w * 0.006), 0, Math.PI * 2);
       ctx.fill();

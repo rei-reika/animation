@@ -245,7 +245,7 @@ function buildStarterSnippet(item, cat) {
   const stackLower = (item.stack + " " + item.name).toLowerCase();
   if (stackLower.includes("blender")) {
     return {
-      lang: "PYTHON · BLENDER CLI (BPY)",
+      lang: "Python · Blender CLI (bpy)",
       code: `# Run headless: blender --background --python render_${item.id.replace(".", "_")}.py
 import bpy, math
 
@@ -269,7 +269,7 @@ bpy.ops.render.render(animation=True)`
   }
   if (stackLower.includes("houdini")) {
     return {
-      lang: "PYTHON · HOUDINI CLI (HYTHON)",
+      lang: "Python · Houdini CLI (hython)",
       code: `# Run headless: hython sim_${item.id.replace(".", "_")}.py
 import hou
 
@@ -288,15 +288,15 @@ rop.render()`
   }
   if (stackLower.includes("manim")) {
     return {
-      lang: "PYTHON · MANIM CLI",
+      lang: "Python · Manim CLI",
       code: `# Run CLI: manim -qh scene_${item.id.replace(".", "_")}.py KineticProof
 from manim import *
 
 class KineticProof(Scene):
     def construct(self):
-        self.camera.background_color = "#080807"
-        eq = MathTex(r"z(t) = \\sum_{k=1}^{N} A_k e^{i(\\omega_k t + \\phi_k)}", color="#EFEAE0")
-        ring = Circle(radius=2.1, color="#E6391A", stroke_width=3)
+        self.camera.background_color = "#161513"
+        eq = MathTex(r"z(t) = \\sum_{k=1}^{N} A_k e^{i(\\omega_k t + \\phi_k)}", color="#EFE9DE")
+        ring = Circle(radius=2.1, color="#C93218", stroke_width=3)
         self.play(Write(eq), Create(ring), run_time=1.8)
         self.play(eq.animate.to_edge(UP), ring.animate.scale(1.25), run_time=1.2)
         self.wait(0.8)`
@@ -304,7 +304,7 @@ class KineticProof(Scene):
   }
   if (stackLower.includes("remotion")) {
     return {
-      lang: "TSX · REMOTION CLI",
+      lang: "TSX · Remotion CLI",
       code: `// Render CLI: npx remotion render src/index.ts Comp_${item.id.replace(".", "_")} out.mp4 --crf=16
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 
@@ -314,8 +314,8 @@ export const Scene: React.FC = () => {
   const enter = spring({ frame, fps, config: { damping: 16, stiffness: 140 } });
   const y = interpolate(enter, [0, 1], [64, 0]);
   return (
-    <AbsoluteFill style={{ backgroundColor: "#080807", justifyContent: "center", alignItems: "center" }}>
-      <h1 style={{ color: "#EFEAE0", transform: \`translateY(\${y}px)\`, fontSize: 96 }}>${item.name}</h1>
+    <AbsoluteFill style={{ backgroundColor: "#161513", justifyContent: "center", alignItems: "center" }}>
+      <h1 style={{ color: "#EFE9DE", transform: \`translateY(\${y}px)\`, fontSize: 96 }}>${item.name}</h1>
     </AbsoluteFill>
   );
 };`
@@ -323,7 +323,7 @@ export const Scene: React.FC = () => {
   }
   if (stackLower.includes("three") || stackLower.includes("webgl") || stackLower.includes("glsl")) {
     return {
-      lang: "JAVASCRIPT · THREE.JS / WEBGL2",
+      lang: "JavaScript · Three.js / WebGL2",
       code: `// Real-time 60 FPS Three.js setup for ${item.name}
 import * as THREE from "three";
 
@@ -334,16 +334,16 @@ const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 10
 camera.position.z = 5;
 
 const mesh = new THREE.Mesh(
-  new THREE.TorusKnotGeometry(1.1, 0.32, 180, 32),
-  new THREE.MeshPhysicalMaterial({ color: 0x151513, metalness: 0.92, roughness: 0.14, clearcoat: 1 })
+  new THREE.TorusGeometry(1.15, 0.24, 32, 96),
+  new THREE.MeshStandardMaterial({ color: 0x262421, metalness: 0.72, roughness: 0.34 })
 );
-scene.add(mesh, new THREE.DirectionalLight(0xefeae0, 3), new THREE.PointLight(0xe6391a, 24));
-renderer.setAnimationLoop((t) => { mesh.rotation.y = t * 0.0008; renderer.render(scene, camera); });`
+scene.add(mesh, new THREE.DirectionalLight(0xefe9de, 2.4), new THREE.PointLight(0xc93218, 12));
+renderer.setAnimationLoop((t) => { mesh.rotation.y = t * 0.0006; renderer.render(scene, camera); });`
     };
   }
   if (stackLower.includes("comfyui") || stackLower.includes("sam2") || stackLower.includes("rife")) {
     return {
-      lang: "BASH · LOCAL GPU AI + FFMPEG PIPELINE",
+      lang: "Bash · Local GPU AI + FFmpeg",
       code: `# 1. Extract 3D/Video Control Passes -> Run ComfyUI Headless API -> Upscale & RIFE 60fps
 python3 run_comfy_api.py --workflow workflows/${item.id.replace(".", "_")}.json --seed 42 --out ./frames_raw/
 
@@ -355,7 +355,7 @@ ffmpeg -y -framerate 60 -i ./frames_raw/%05d.png -i master_audio.wav \\
   }
   if (stackLower.includes("css") || stackLower.includes("svg") || stackLower.includes("lottie") || stackLower.includes("gsap")) {
     return {
-      lang: "JAVASCRIPT · GSAP SCROLLTRIGGER / SVG",
+      lang: "JavaScript · GSAP ScrollTrigger / SVG",
       code: `// GPU-only 60/120 FPS choreography for ${item.name}
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -370,7 +370,7 @@ gsap.to(".kinetic-target", {
     };
   }
   return {
-    lang: "PYTHON + FFMPEG · PROCEDURAL PIPE",
+    lang: "Python + FFmpeg · Procedural pipe",
     code: `# Multi-core procedural frame generator piped directly into FFmpeg (Zero disk bloat)
 # Usage: python3 render_${item.id.replace(".", "_")}.py | ffmpeg -y -f rawvideo -pix_fmt rgb24 -s 1920x1080 -r 24 -i - \\
 #   -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart out_${item.id.replace(".", "_")}.mp4
@@ -400,10 +400,10 @@ function parseHwCodes(hwStr) {
 }
 
 function getTierFromStudio(studioPct) {
-  if (studioPct >= 95) return { code: "TIER S", label: "NATIVE MASTERY" };
-  if (studioPct >= 80) return { code: "TIER A", label: "STUDIO PRODUCTION" };
-  if (studioPct >= 60) return { code: "TIER B", label: "HYBRID / ITERATIVE" };
-  return { code: "TIER C", label: "EXPERIMENTAL" };
+  if (studioPct >= 95) return { code: "Tier S", label: "Native mastery" };
+  if (studioPct >= 80) return { code: "Tier A", label: "Studio production" };
+  if (studioPct >= 60) return { code: "Tier B", label: "Hybrid / iterative" };
+  return { code: "Tier C", label: "Experimental" };
 }
 
 function matchTools(stackStr) {
@@ -425,11 +425,11 @@ function matchTools(stackStr) {
 
 // Seeded 14-Discipline Live Mini-Canvas Preview Renderer (60 FPS, <0.3ms/frame, unique per item.id!)
 function renderDocPreview(ctx, w, h, t, catNum, seed) {
-  ctx.fillStyle = "#080807";
+  ctx.fillStyle = "#12110f";
   ctx.fillRect(0, 0, w, h);
 
   // Subtle registration grid
-  ctx.strokeStyle = "rgba(239,234,224,0.06)";
+  ctx.strokeStyle = "rgba(239,233,222,0.06)";
   ctx.lineWidth = 1;
   for (let x = 32; x < w; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
   for (let y = 32; y < h; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
@@ -438,7 +438,6 @@ function renderDocPreview(ctx, w, h, t, catNum, seed) {
   const s = (seed % 17) * 0.37;
 
   if (catNum === 1 || catNum === 2) {
-    // 3D Kinetic Typography / Motion Graphics planes
     for (let i = 4; i >= 0; i--) {
       const ang = t * 0.8 + i * 0.25 + s;
       const sc = 0.55 + (4 - i) * 0.14;
@@ -446,46 +445,43 @@ function renderDocPreview(ctx, w, h, t, catNum, seed) {
       ctx.translate(cx + Math.sin(ang) * 28, cy + Math.cos(ang * 0.7) * 14);
       ctx.rotate(Math.sin(ang * 0.5) * 0.22);
       ctx.scale(sc, sc);
-      ctx.strokeStyle = i === 0 ? "#e6391a" : `rgba(239,234,224,${0.18 + (4 - i) * 0.18})`;
+      ctx.strokeStyle = i === 0 ? "#c93218" : `rgba(239,233,222,${0.18 + (4 - i) * 0.18})`;
       ctx.lineWidth = i === 0 ? 2.4 : 1.2;
       ctx.strokeRect(-90, -34, 180, 68);
       if (i === 0) {
-        ctx.fillStyle = "#efeae0";
-        ctx.font = "800 34px 'Syne', sans-serif";
+        ctx.fillStyle = "#efe9de";
+        ctx.font = "600 30px 'Instrument Sans', sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(catNum === 1 ? "KINETIC" : "MOTION", 0, 2);
+        ctx.fillText(catNum === 1 ? "Kinetic" : "Motion", 0, 2);
       }
       ctx.restore();
     }
   } else if (catNum === 3) {
-    // 2D IK Rigging & Arc Swing
     const a1 = Math.sin(t * 2.2 + s) * 0.75;
     const a2 = Math.cos(t * 2.2 + s) * 0.9;
     const x1 = cx + Math.sin(a1) * 58, y1 = cy - 40 + Math.cos(a1) * 58;
     const x2 = x1 + Math.sin(a1 + a2) * 54, y2 = y1 + Math.cos(a1 + a2) * 54;
-    ctx.strokeStyle = "rgba(239,234,224,0.22)";
+    ctx.strokeStyle = "rgba(239,233,222,0.22)";
     ctx.beginPath(); ctx.arc(cx, cy - 40, 112, 0.3, Math.PI - 0.3); ctx.stroke();
-    ctx.strokeStyle = "#efeae0"; ctx.lineWidth = 4; ctx.lineCap = "round";
+    ctx.strokeStyle = "#efe9de"; ctx.lineWidth = 4; ctx.lineCap = "round";
     ctx.beginPath(); ctx.moveTo(cx, cy - 40); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-    for (const [px, py, c] of [[cx, cy - 40, "#e6391a"], [x1, y1, "#e6391a"], [x2, y2, "#efeae0"]]) {
+    for (const [px, py, c] of [[cx, cy - 40, "#c93218"], [x1, y1, "#c93218"], [x2, y2, "#efe9de"]]) {
       ctx.fillStyle = c; ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
     }
   } else if (catNum === 4) {
-    // Crisp 16-bit Pixel Grid Wave
     const cell = 12;
     const cols = Math.floor(w / cell), rows = Math.floor(h / cell);
     for (let r = 2; r < rows - 2; r++) {
       for (let c = 3; c < cols - 3; c++) {
         const v = Math.sin(c * 0.45 + t * 3 + s) + Math.cos(r * 0.55 - t * 2);
         if (v > 0.75) {
-          ctx.fillStyle = v > 1.35 ? "#e6391a" : "#efeae0";
+          ctx.fillStyle = v > 1.35 ? "#c93218" : "#efe9de";
           ctx.fillRect(c * cell + 1, r * cell + 1, cell - 3, cell - 3);
         }
       }
     }
   } else if (catNum === 5 || catNum === 6) {
-    // 3D Wireframe / Toon Shaded Orbiting Polyhedron
     const R = Math.min(w, h) * 0.33;
     const rings = 10, segs = 16;
     const ry = t * 0.7 + s, rx = 0.45 + Math.sin(t * 0.5) * 0.25;
@@ -502,32 +498,29 @@ function renderDocPreview(ctx, w, h, t, catNum, seed) {
         const px = cx + x1 * R * sc, py = cy + y2 * R * sc;
         if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       }
-      ctx.strokeStyle = i === 5 ? "#e6391a" : "rgba(239,234,224,0.42)";
+      ctx.strokeStyle = i === 5 ? "#c93218" : "rgba(239,233,222,0.42)";
       ctx.lineWidth = i === 5 ? 2 : 1;
       ctx.stroke();
     }
   } else if (catNum === 7) {
-    // Physics / Particle Explosion & Gravity Orbit
     for (let i = 0; i < 48; i++) {
       const a = (i / 48) * Math.PI * 2 + s;
       const ph = (t * 0.55 + (i % 7) * 0.14) % 1;
       const dist = ph * Math.min(w, h) * 0.42;
       const px = cx + Math.cos(a) * dist;
       const py = cy - 12 + Math.sin(a) * dist * 0.7 + ph * ph * 48;
-      ctx.fillStyle = i % 5 === 0 ? "#e6391a" : `rgba(239,234,224,${(1 - ph).toFixed(2)})`;
+      ctx.fillStyle = i % 5 === 0 ? "#c93218" : `rgba(239,233,222,${(1 - ph).toFixed(2)})`;
       ctx.fillRect(px - 2.5, py - 2.5, 5, 5);
     }
   } else if (catNum === 9) {
-    // Audio Spectrum + Lissajous Wave
     const bars = 28, bw = (w - 80) / bars;
     for (let i = 0; i < bars; i++) {
       const env = Math.sin((i / (bars - 1)) * Math.PI);
       const bh = (18 + Math.abs(Math.sin(t * 4.2 + i * 0.45 + s)) * 90) * env;
-      ctx.fillStyle = i === Math.floor(bars * 0.5) ? "#e6391a" : "#efeae0";
+      ctx.fillStyle = i === Math.floor(bars * 0.5) ? "#c93218" : "#efe9de";
       ctx.fillRect(40 + i * bw + 2, cy - bh * 0.5, Math.max(2, bw - 5), bh);
     }
   } else if (catNum === 10 || catNum === 8) {
-    // Mathematical Parametric / Fourier Spirograph
     ctx.beginPath();
     const k1 = 3 + (seed % 4), k2 = 5 + (seed % 3);
     const R = Math.min(w, h) * 0.34;
@@ -537,54 +530,49 @@ function renderDocPreview(ctx, w, h, t, catNum, seed) {
       const y = cy + (Math.sin(a) * 0.65 - Math.sin(k2 * a - t * 0.8 + s) * 0.35) * R;
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = "#efeae0"; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.strokeStyle = "#efe9de"; ctx.lineWidth = 1.6; ctx.stroke();
     const headA = (t * 1.4) % (Math.PI * 2);
     const hx = cx + (Math.cos(headA) * 0.65 + Math.cos(k1 * headA + t + s) * 0.35) * R;
     const hy = cy + (Math.sin(headA) * 0.65 - Math.sin(k2 * headA - t * 0.8 + s) * 0.35) * R;
-    ctx.fillStyle = "#e6391a"; ctx.beginPath(); ctx.arc(hx, hy, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#c93218"; ctx.beginPath(); ctx.arc(hx, hy, 5, 0, Math.PI * 2); ctx.fill();
   } else if (catNum === 11) {
-    // Spring UI Micro-Interaction Cards
     for (let i = 0; i < 3; i++) {
       const yOff = Math.sin(t * 2.8 + i * 1.1 + s) * 14;
       const x = cx + (i - 1) * 96;
-      ctx.strokeStyle = i === 1 ? "#e6391a" : "rgba(239,234,224,0.5)";
+      ctx.strokeStyle = i === 1 ? "#c93218" : "rgba(239,233,222,0.5)";
       ctx.lineWidth = 1.5;
       ctx.strokeRect(x - 36, cy - 26 + yOff, 72, 52);
-      ctx.fillStyle = i === 1 ? "#e6391a" : "#efeae0";
+      ctx.fillStyle = i === 1 ? "#c93218" : "#efe9de";
       ctx.fillRect(x - 22, cy - 4 + yOff, 44, 4);
     }
   } else if (catNum === 12 || catNum === 13) {
-    // Split-Screen Depth / Optical VFX Pass Comparison
     const splitX = cx + Math.sin(t * 1.3 + s) * (w * 0.28);
-    // Left: Wireframe / Depth Pass
     ctx.save();
     ctx.beginPath(); ctx.rect(0, 0, splitX, h); ctx.clip();
-    ctx.strokeStyle = "#efeae0"; ctx.lineWidth = 1.2;
+    ctx.strokeStyle = "#efe9de"; ctx.lineWidth = 1.2;
     for (let r = 20; r < 110; r += 16) { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke(); }
     ctx.restore();
-    // Right: Stylized Vermilion Pass
     ctx.save();
     ctx.beginPath(); ctx.rect(splitX, 0, w - splitX, h); ctx.clip();
-    ctx.fillStyle = "rgba(230,57,26,0.22)";
+    ctx.fillStyle = "rgba(201,50,24,0.2)";
     ctx.beginPath(); ctx.arc(cx, cy, 94, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "#e6391a"; ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#c93218"; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(cx, cy, 62, 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
-    ctx.strokeStyle = "#e6391a"; ctx.lineWidth = 2;
+    ctx.strokeStyle = "#c93218"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(splitX, 16); ctx.lineTo(splitX, h - 16); ctx.stroke();
   } else {
-    // Cat 14: Optical Barrier-Grid / Polar Disc
     const segs = 12;
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(t * 0.9 + s);
     for (let i = 0; i < segs; i++) {
       ctx.rotate((Math.PI * 2) / segs);
-      ctx.fillStyle = i % 3 === 0 ? "#e6391a" : "#efeae0";
+      ctx.fillStyle = i % 3 === 0 ? "#c93218" : "#efe9de";
       ctx.fillRect(28, -3, 56, 6);
     }
     ctx.restore();
-    ctx.strokeStyle = "rgba(239,234,224,0.35)";
+    ctx.strokeStyle = "rgba(239,233,222,0.35)";
     ctx.beginPath(); ctx.arc(cx, cy, 92, 0, Math.PI * 2); ctx.stroke();
   }
 }
@@ -683,7 +671,7 @@ export function setupDocumentationRouter() {
     const ex = getExampleForItem(item, cat);
 
     if (crumbEl) {
-      crumbEl.innerHTML = `<span>CAT ${cat.code}</span><i>/</i><strong>${escapeHtml(item.id)} · ${escapeHtml(item.name)}</strong>`;
+      crumbEl.innerHTML = `<span>Category ${cat.code}</span><i>/</i><strong>${escapeHtml(item.id)} · ${escapeHtml(item.name)}</strong>`;
     }
 
     const siblingsHtml = cat.items
@@ -705,7 +693,7 @@ export function setupDocumentationRouter() {
             <span>${escapeHtml(t.license)}</span>
           </div>
           <p>${escapeHtml(t.role)}</p>
-          <div class="doc-tool-card__gpu">ACCEL: ${escapeHtml(t.gpu)}</div>
+          <div class="doc-tool-card__gpu">Acceleration: ${escapeHtml(t.gpu)}</div>
         </div>`
       )
       .join("");
@@ -729,7 +717,7 @@ export function setupDocumentationRouter() {
         <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="doc-ref-card">
           <span class="doc-ref-card__kind">${escapeHtml(r.kind)}</span>
           <strong>${escapeHtml(r.label)}</strong>
-          <em>OPEN SOURCE &nearr;</em>
+          <em>Open source &nearr;</em>
         </a>`
       )
       .join("");
@@ -739,17 +727,17 @@ export function setupDocumentationRouter() {
         <!-- Left Desktop TOC & Sibling Navigator -->
         <aside class="doc-sidebar">
           <div class="doc-sidebar__section">
-            <span class="doc-k">ON THIS PAGE</span>
-            <a href="#doc-sec-overview" class="doc-toc-link">01 · Overview &amp; Real Example</a>
-            <a href="#doc-sec-refs" class="doc-toc-link">01B · Live Demos &amp; Sources</a>
-            <a href="#doc-sec-hw" class="doc-toc-link">02 · Hardware Matrix (${hwMinCode}–${hwRecCode})</a>
-            <a href="#doc-sec-stack" class="doc-toc-link">03 · Software &amp; CLI Stack</a>
-            <a href="#doc-sec-pipeline" class="doc-toc-link">04 · 6-Stage Production Pipeline</a>
-            <a href="#doc-sec-code" class="doc-toc-link">05 · CLI / Code Starter</a>
-            <a href="#doc-sec-export" class="doc-toc-link">06 · Export &amp; Color Standards</a>
+            <span class="doc-k">On this page</span>
+            <a href="#doc-sec-overview" class="doc-toc-link">01 · Overview and real example</a>
+            <a href="#doc-sec-refs" class="doc-toc-link">01B · Live demos and sources</a>
+            <a href="#doc-sec-hw" class="doc-toc-link">02 · Hardware matrix (${hwMinCode}–${hwRecCode})</a>
+            <a href="#doc-sec-stack" class="doc-toc-link">03 · Software and CLI stack</a>
+            <a href="#doc-sec-pipeline" class="doc-toc-link">04 · 6-stage production pipeline</a>
+            <a href="#doc-sec-code" class="doc-toc-link">05 · CLI / code starter</a>
+            <a href="#doc-sec-export" class="doc-toc-link">06 · Export and color standards</a>
           </div>
           <div class="doc-sidebar__section">
-            <span class="doc-k">CAT ${cat.code} (${cat.items.length} TYPES)</span>
+            <span class="doc-k">Category ${cat.code} (${cat.items.length} types)</span>
             <div class="doc-sib-list">${siblingsHtml}</div>
           </div>
         </aside>
@@ -760,13 +748,13 @@ export function setupDocumentationRouter() {
             <div class="doc-hero__meta">
               <span class="doc-badge doc-badge--sig">${tier.code} · ${tier.label}</span>
               <span class="doc-badge">ID ${escapeHtml(item.id)}</span>
-              <span class="doc-badge">MIN ${hwMinCode} / REC ${hwRecCode}</span>
-              <span class="doc-badge">INDEX ${index + 1} OF ${FLAT_ITEMS.length}</span>
+              <span class="doc-badge">Min ${hwMinCode} · Rec ${hwRecCode}</span>
+              <span class="doc-badge">${index + 1} of ${FLAT_ITEMS.length}</span>
             </div>
 
             <div class="doc-hero__grid">
               <div>
-                <p class="doc-cat-label">KATEGORI ${cat.code} — ${escapeHtml(cat.title)}</p>
+                <p class="doc-cat-label">Kategori ${cat.code} — ${escapeHtml(cat.title)}</p>
                 <h1 class="doc-title">${escapeHtml(item.name)}</h1>
                 <p class="doc-spec-lead">${escapeHtml(item.spec)}</p>
               </div>
@@ -775,12 +763,12 @@ export function setupDocumentationRouter() {
                   <img id="doc-real-gif" class="doc-real-gif" src="${escapeHtml(ex.gif.url)}" alt="${escapeHtml(ex.gif.title)}" referrerpolicy="no-referrer" />
                   <canvas id="doc-preview-canvas" width="440" height="240" style="display:none"></canvas>
                   <div id="doc-iframe-slot" class="doc-iframe-slot" style="display:none"></div>
-                  <span class="doc-preview-tag" id="doc-preview-tag">REAL EXAMPLE · ${escapeHtml(ex.gif.title)}</span>
+                  <span class="doc-preview-tag" id="doc-preview-tag">Verified GIF · ${escapeHtml(ex.gif.title)}</span>
                 </div>
                 <div class="doc-stage-tabs" id="doc-stage-tabs">
-                  <button type="button" class="doc-stage-tab is-active" data-mode="gif">REAL GIF</button>
-                  ${ex.live ? `<button type="button" class="doc-stage-tab" data-mode="live">&blacktriangleright; LIVE INTERACTIVE</button>` : ""}
-                  <button type="button" class="doc-stage-tab" data-mode="canvas">PROCEDURAL</button>
+                  <button type="button" class="doc-stage-tab is-active" data-mode="gif">Real GIF</button>
+                  ${ex.live ? `<button type="button" class="doc-stage-tab" data-mode="live">Live interactive</button>` : ""}
+                  <button type="button" class="doc-stage-tab" data-mode="canvas">Procedural</button>
                 </div>
               </div>
             </div>
@@ -788,17 +776,17 @@ export function setupDocumentationRouter() {
             <!-- Statistical Reliability Comparison Strip -->
             <div class="doc-prob-grid">
               <div class="doc-prob-box">
-                <span>CPU BASELINE (H1–H2)</span>
+                <span>CPU baseline (H1–H2)</span>
                 <strong>${base}%</strong>
                 <div class="doc-bar"><i style="width:${base}%"></i></div>
               </div>
               <div class="doc-prob-box doc-prob-box--studio">
-                <span>FULL WORKSTATION STUDIO (H3–H5)</span>
+                <span>Full workstation (H3–H5)</span>
                 <strong>${studio}% <em>+${delta}%</em></strong>
                 <div class="doc-bar doc-bar--sig"><i style="width:${studio}%"></i></div>
               </div>
               <div class="doc-prob-box">
-                <span>PRIMARY CLI / API STACK</span>
+                <span>Primary CLI / API stack</span>
                 <p class="doc-stack-inline">${escapeHtml(item.stack)}</p>
               </div>
             </div>
@@ -806,7 +794,7 @@ export function setupDocumentationRouter() {
 
           <!-- 01B Verified Real Examples & Live Interactive Demos -->
           <section class="doc-section" id="doc-sec-refs">
-            <div class="doc-sec-head"><span>01B</span><h2>Contoh Animasi Nyata &amp; Sumber Resmi (Tanpa Render Ulang)</h2></div>
+            <div class="doc-sec-head"><span>01B</span><h2>Contoh Animasi Nyata &amp; Sumber Resmi</h2></div>
             <div class="doc-refs-grid">${refsHtml}</div>
           </section>
 
@@ -815,7 +803,7 @@ export function setupDocumentationRouter() {
             <div class="doc-sec-head"><span>02</span><h2>Spesifikasi &amp; Dukungan Hardware</h2></div>
             <div class="doc-hw-grid">
               <div class="doc-hw-card">
-                <div class="doc-hw-card__head"><span>MINIMUM REQUIREMENT</span><strong>${hwMin.code} — ${escapeHtml(hwMin.tier)}</strong></div>
+                <div class="doc-hw-card__head"><span>Minimum requirement</span><strong>${hwMin.code} — ${escapeHtml(hwMin.tier)}</strong></div>
                 <dl>
                   <div><dt>CPU</dt><dd>${escapeHtml(hwMin.cpu)}</dd></div>
                   <div><dt>RAM</dt><dd>${escapeHtml(hwMin.ram)}</dd></div>
@@ -825,7 +813,7 @@ export function setupDocumentationRouter() {
                 <p class="doc-hw-note">${escapeHtml(hwMin.note)}</p>
               </div>
               <div class="doc-hw-card doc-hw-card--rec">
-                <div class="doc-hw-card__head"><span>RECOMMENDED STUDIO</span><strong>${hwRec.code} — ${escapeHtml(hwRec.tier)}</strong></div>
+                <div class="doc-hw-card__head"><span>Recommended studio</span><strong>${hwRec.code} — ${escapeHtml(hwRec.tier)}</strong></div>
                 <dl>
                   <div><dt>CPU</dt><dd>${escapeHtml(hwRec.cpu)}</dd></div>
                   <div><dt>RAM</dt><dd>${escapeHtml(hwRec.ram)}</dd></div>
@@ -854,7 +842,7 @@ export function setupDocumentationRouter() {
             <div class="doc-sec-head">
               <span>05</span>
               <h2>Starter Pipeline / CLI Blueprint</h2>
-              <button type="button" class="doc-copy-code" id="doc-copy-code-btn">COPY SNIPPET</button>
+              <button type="button" class="doc-copy-code" id="doc-copy-code-btn">Copy snippet</button>
             </div>
             <div class="doc-code-wrap">
               <div class="doc-code-lang">${escapeHtml(snippet.lang)}</div>
@@ -866,21 +854,21 @@ export function setupDocumentationRouter() {
           <section class="doc-section" id="doc-sec-export">
             <div class="doc-sec-head"><span>06</span><h2>Standar Output, Codec &amp; Color Space</h2></div>
             <div class="doc-export-box">
-              <strong>FORMAT REKOMENDASI:</strong>
+              <strong>Format rekomendasi</strong>
               <p>${escapeHtml(catMeta.output)}</p>
             </div>
           </section>
 
           <!-- Mobile Sibling Quick Jump -->
           <section class="doc-section doc-mobile-sibs">
-            <div class="doc-sec-head"><span>CAT ${cat.code}</span><h2>Teknik Lain dalam Kategori Ini</h2></div>
+            <div class="doc-sec-head"><span>Cat ${cat.code}</span><h2>Teknik Lain dalam Kategori Ini</h2></div>
             <div class="doc-sib-grid">${siblingsHtml}</div>
           </section>
 
           <!-- Sequential Prev / Next Footer across all 171 docs -->
           <nav class="doc-pager" aria-label="Previous and Next Documentation">
-            ${prevEntry ? `<a href="#/docs/${escapeHtml(prevEntry.item.id)}" class="doc-pager__btn" data-doc-id="${escapeHtml(prevEntry.item.id)}"><span>&larr; PREVIOUS (${escapeHtml(prevEntry.item.id)})</span><strong>${escapeHtml(prevEntry.item.name)}</strong></a>` : `<div></div>`}
-            ${nextEntry ? `<a href="#/docs/${escapeHtml(nextEntry.item.id)}" class="doc-pager__btn doc-pager__btn--next" data-doc-id="${escapeHtml(nextEntry.item.id)}"><span>NEXT (${escapeHtml(nextEntry.item.id)}) &rarr;</span><strong>${escapeHtml(nextEntry.item.name)}</strong></a>` : `<div></div>`}
+            ${prevEntry ? `<a href="#/docs/${escapeHtml(prevEntry.item.id)}" class="doc-pager__btn" data-doc-id="${escapeHtml(prevEntry.item.id)}"><span>&larr; Previous (${escapeHtml(prevEntry.item.id)})</span><strong>${escapeHtml(prevEntry.item.name)}</strong></a>` : `<div></div>`}
+            ${nextEntry ? `<a href="#/docs/${escapeHtml(nextEntry.item.id)}" class="doc-pager__btn doc-pager__btn--next" data-doc-id="${escapeHtml(nextEntry.item.id)}"><span>Next (${escapeHtml(nextEntry.item.id)}) &rarr;</span><strong>${escapeHtml(nextEntry.item.name)}</strong></a>` : `<div></div>`}
           </nav>
         </article>
       </div>
@@ -891,10 +879,10 @@ export function setupDocumentationRouter() {
     copyCodeBtn?.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(snippet.code);
-        copyCodeBtn.textContent = "COPIED ✓";
-        setTimeout(() => (copyCodeBtn.textContent = "COPY SNIPPET"), 1600);
+        copyCodeBtn.textContent = "Copied";
+        setTimeout(() => (copyCodeBtn.textContent = "Copy snippet"), 1600);
       } catch {
-        copyCodeBtn.textContent = "SELECT TO COPY";
+        copyCodeBtn.textContent = "Select to copy";
       }
     });
 
@@ -935,7 +923,7 @@ export function setupDocumentationRouter() {
         if (iframeSlot) { iframeSlot.innerHTML = ""; iframeSlot.style.display = "none"; }
         if (cvEl) cvEl.style.display = "none";
         if (gifEl) gifEl.style.display = "block";
-        if (tagEl) tagEl.textContent = `REAL EXAMPLE · ${ex.gif.title}`;
+        if (tagEl) tagEl.textContent = `Verified GIF · ${ex.gif.title}`;
       } else if (mode === "live" && ex.live) {
         stopPreviewLoop();
         if (gifEl) gifEl.style.display = "none";
@@ -944,12 +932,12 @@ export function setupDocumentationRouter() {
           iframeSlot.style.display = "block";
           iframeSlot.innerHTML = `<iframe src="${escapeHtml(ex.live.url)}" title="${escapeHtml(ex.live.label)}" loading="lazy" allow="webgl; autoplay" sandbox="allow-scripts allow-same-origin"></iframe>`;
         }
-        if (tagEl) tagEl.textContent = `LIVE DEMO · ${ex.live.label}`;
+        if (tagEl) tagEl.textContent = `Live demo · ${ex.live.label}`;
       } else {
         if (iframeSlot) { iframeSlot.innerHTML = ""; iframeSlot.style.display = "none"; }
         if (gifEl) gifEl.style.display = "none";
         if (cvEl) cvEl.style.display = "block";
-        if (tagEl) tagEl.textContent = `PROCEDURAL FALLBACK · #${item.id}`;
+        if (tagEl) tagEl.textContent = `Procedural preview · #${item.id}`;
         startPreviewLoop(cat.num, seed);
       }
     }
@@ -980,8 +968,8 @@ export function setupDocumentationRouter() {
     if (!activeEntry) return;
     try {
       await navigator.clipboard.writeText(location.href);
-      copyUrlBtn.textContent = "LINK COPIED ✓";
-      setTimeout(() => (copyUrlBtn.textContent = "COPY LINK"), 1500);
+      copyUrlBtn.textContent = "Link copied";
+      setTimeout(() => (copyUrlBtn.textContent = "Copy link"), 1500);
     } catch {
       copyUrlBtn.textContent = `#/docs/${activeEntry.item.id}`;
     }
